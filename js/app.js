@@ -5,13 +5,19 @@ var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客�
 var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function gaode(q){return "https://uri.amap.com/search?keyword="+encodeURIComponent(q)+"&src=yunxiao-trip";}
+function cleanQ(q){return q.replace(/\s*(美食|小吃|一带|周边|附近)(\s|$)/g," ").replace(/\s+/g," ").trim();}
+function gaode(q,r){
+  var city=(r==="廈門"||r==="同安")?"厦门市":"漳州市";
+  return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
+}
+function baidu(q){return "https://map.baidu.com/search/"+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
   return '<article class="card"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
-  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德地圖</a>'
+  +'<div class="gaode"><a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a>'
+  +'<a class="baidu" href="'+baidu(c.q)+'" target="_blank" rel="noopener">百度地圖</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
 function filters(){
@@ -370,7 +376,7 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
     var q=QUICK[b.dataset.quick];
     var list=CARDS.filter(q.pick).sort(q.sort||function(x,y){return x.drive-y.drive;}).slice(0,4);
     document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，建議路線（由近到遠）：</p><ol>"
-      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
+      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
       +"</ol><p class='count'>出發前用高德確認春節營業。</p>";
   });
 });
