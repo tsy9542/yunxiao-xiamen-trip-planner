@@ -23,27 +23,27 @@
 <div class="warn"><strong>先講清楚：</strong>2027 年 2/6 與 2/14 的金門水頭—廈門五通船班表，截至 2026 年 12 月尚未公布，本頁不編造船班時間，出發前請查官方公告再訂票。春節期間許多小店會休息，卡片上沒寫明營業時間的，一律標「春節營業未查證」，出發前用高德地圖或電話再確認。車程都是估算，春節車流大要再加緩衝。</div>
 </header>
 
-<nav class="tabs groups" id="groupTabs" aria-label="主要分類"></nav>
-<nav class="tabs subs" id="subTabs" aria-label="子分類"></nav>
+<nav class="tabs" id="tabs" aria-label="分類導覽：總覽行程、廈門行程、漳州行程、交通"></nav>
 
 <section class="tools" aria-label="搜尋與篩選">
   <div class="row">
-    <input type="search" id="q" placeholder="全站搜尋：市場、水面、夜市、海底撈…" aria-label="全站搜尋">
+    <input type="search" id="q" placeholder="全站搜尋：瑞幸、奶茶、市場、水面、夜市、海底撈…" aria-label="全站搜尋">
     <label>地區<select id="fRegion"><option value="">全部地區</option></select></label>
     <label>類型<select id="fType"><option value="">全部類型</option></select></label>
     <label>本地／觀光<select id="fAud"><option value="">全部</option><option value="local">本地人常去</option><option value="mixed">本地＋觀光客</option><option value="tourist">觀光客愛去</option></select></label>
     <label>價格帶<select id="fPrice"><option value="">全部</option><option value="1">¥ 便宜</option><option value="2">¥¥ 中等</option><option value="3">¥¥¥ 較貴</option></select></label>
     <label>時長<select id="fDur"><option value="">全部</option><option value="short">1–2 小時</option><option value="half">半日</option><option value="full">一日</option></select></label>
     <label>車程上限<select id="fDrive"><option value="">不限</option><option value="30">30 分鐘內</option><option value="60">1 小時內</option><option value="90">1.5 小時內</option></select></label>
+    <button type="button" class="clearbtn" id="clearFilters">清除搜尋與篩選</button>
   </div>
   <div class="quick">
     <p>臨時想出門？點一個情境，自動拼一條路線：</p>
     <button type="button" data-quick="afternoon">只剩一下午</button>
     <button type="button" data-quick="snack">想吃便宜小吃</button>
+    <button type="button" data-quick="drink">想喝飲料／瑞幸</button>
     <button type="button" data-quick="market">想逛市場挖寶</button>
     <button type="button" data-quick="sea">想看海</button>
     <button type="button" data-quick="rain">下雨天備案</button>
-    <button type="button" data-quick="drink">想喝飲料</button>
     <div id="quickOut" aria-live="polite"></div>
   </div>
 </section>
@@ -52,7 +52,7 @@
 
 <footer>
   <p>使用方式：每張卡片都有「高德搜尋」連結，點開可在高德地圖查即時營業時間、評價與導航；本頁不假裝有即時資料。價格帶是概念分級（¥ 便宜／¥¥ 中等／¥¥¥ 較貴），實際金額以現場為準。</p>
-  <p>金廈小三通旅遊企劃 v1.2.0 · 資料整理於 2026 年 12 月，出發前請再確認船班、車次與春節營業狀況。</p>
+  <p>金廈小三通旅遊企劃 v1.2.1 · 資料整理於 2026 年 12 月，出發前請再確認船班、車次與春節營業狀況。飲料店門市以高德與各品牌小程序的即時資訊為準。</p>
 </footer>
 </div>
 <script src="js/data.js"></script>

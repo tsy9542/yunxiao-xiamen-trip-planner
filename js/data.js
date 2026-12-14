@@ -1,37 +1,49 @@
-/* 金廈小三通旅遊企劃 — 內容資料
-   CATS：分類分頁；SPRING_*：春節營業風險文案；CARDS：92 張卡片
-   改推薦清單只要改這裡，不用動 app.js。欄位說明見 README「檔案結構」。 */
+/* 金廈小三通旅遊企劃 — 內容資料與導覽分類（CATS／SECTIONS／CARDS 103 張）
+   改推薦清單只要改 CARDS，不用動 app.js。欄位說明見 README「檔案結構」。 */
 "use strict";
+/* 導覽兩層，依行程切分，不全站混排：
+   第一層：總覽行程／廈門行程（初一住一晚）／漳州行程（初二後以竹港村為基地）／交通
+   廈門子分類：住宿推薦、市場・小吃・夜市、飲料店、零食・挖寶・餐廳
+   漳州子分類：雲霄縣城、陳岱、東山島、漳州古城、飲料店、零食・挖寶・餐廳、自然景觀
+   飲料店依地區拆進兩個行程各自的子分類；漳州的地區子分類含該區全部推薦（含飲料），
+   飲料店子分類則把漳州各區的飲料集中在一起方便比。 */
 var CATS=[
- ["overview","總覽行程"],["stay","廈門住宿"],["xiamen","廈門市場小吃"],["yunxiao","雲霄縣城"],
- ["chendai","陳岱"],["dongshan","東山島"],["zhangzhou","漳州古城"],["drinks","飲料店"],
- ["chains","零食・挖寶連鎖"],["nature","自然景觀"],["transport","交通"]
+ ["overview","總覽行程"],["transport","交通"],
+ ["xm-stay","住宿推薦"],["xm-food","市場・小吃・夜市"],["xm-drinks","飲料店"],["xm-shop","零食・挖寶・餐廳"],
+ ["zz-yunxiao","雲霄縣城"],["zz-chendai","陳岱"],["zz-dongshan","東山島"],["zz-gucheng","漳州古城"],
+ ["zz-drinks","飲料店"],["zz-shop","零食・挖寶・餐廳"],["zz-nature","自然景觀"]
 ];
-
-/* 導覽列：先分廈門／漳州兩大行程，點開底下再分各種推薦。
-   NAV_GROUPS 每組 [id, 顯示名稱, 一句話說明]；PAGES 是各子分類頁面：
-   special 為特殊頁（overview/stay/transport），其餘以 cat＋regions 篩 CARDS。 */
-var NAV_GROUPS=[
- ["plan","總覽行程","2/6–2/14 骨幹與回程倒推"],
- ["xiamen","廈門行程","初一住一晚：住宿、市場夜市、飲料挖寶"],
- ["zhangzhou","漳州行程","初二後以竹港村為基地：雲霄、陳岱、東山、古城"],
- ["move","交通","小三通、動車與回程銜接"]
+var SECTIONS=[
+ {id:"overview",label:"總覽行程",sub:"9 天骨幹先看這裡",subs:[]},
+ {id:"xiamen-trip",label:"廈門行程",sub:"初一住一晚",subs:["xm-stay","xm-food","xm-drinks","xm-shop"]},
+ {id:"zhangzhou-trip",label:"漳州行程",sub:"初二後以竹港村為基地",subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-drinks","zz-shop","zz-nature"]},
+ {id:"transport",label:"交通",sub:"船班・動車・接駁",subs:[]}
 ];
-var PAGES=[
- {id:"overview",label:"總覽行程",group:"plan",special:"overview"},
- {id:"xm-stay",label:"住宿推薦",group:"xiamen",special:"stay"},
- {id:"xm-food",label:"市場・小吃・夜市",group:"xiamen",cat:"xiamen"},
- {id:"xm-drinks",label:"飲料店",group:"xiamen",cat:"drinks",regions:["廈門"]},
- {id:"xm-chains",label:"零食・挖寶・餐廳",group:"xiamen",cat:"chains",regions:["廈門","多地"]},
- {id:"zz-yunxiao",label:"雲霄縣城",group:"zhangzhou",cat:"yunxiao"},
- {id:"zz-chendai",label:"陳岱",group:"zhangzhou",cat:"chendai"},
- {id:"zz-dongshan",label:"東山島",group:"zhangzhou",cat:"dongshan"},
- {id:"zz-ancient",label:"漳州古城",group:"zhangzhou",cat:"zhangzhou"},
- {id:"zz-drinks",label:"飲料店",group:"zhangzhou",cat:"drinks",regions:["雲霄","陳岱","東山島","漳州"]},
- {id:"zz-chains",label:"零食・挖寶・餐廳",group:"zhangzhou",cat:"chains",regions:["雲霄","漳州","多地"]},
- {id:"zz-nature",label:"自然景觀",group:"zhangzhou",cat:"nature"},
- {id:"transport",label:"交通",group:"move",special:"transport"}
-];
+var ZZ_REGIONS=["雲霄","陳岱","東山島","漳州"];
+function isDrink(c){return c.t==="咖啡"||c.t==="茶飲";}
+function isShopEat(c){return ["零食店","挖寶店","便宜百貨","餐廳"].indexOf(c.t)>=0;}
+function inCat(c,cat){
+  switch(cat){
+    case "xm-food": return c.r==="廈門"&&["市場","夜市","小吃","小吃街區","景觀","街區"].indexOf(c.t)>=0;
+    case "xm-drinks": return c.r==="廈門"&&isDrink(c);
+    case "xm-shop": return (c.r==="廈門"||c.r==="多地")&&isShopEat(c);
+    case "zz-yunxiao": return c.r==="雲霄";
+    case "zz-chendai": return c.r==="陳岱";
+    case "zz-dongshan": return c.r==="東山島";
+    case "zz-gucheng": return c.r==="漳州";
+    case "zz-drinks": return ZZ_REGIONS.indexOf(c.r)>=0&&isDrink(c);
+    case "zz-shop": return (ZZ_REGIONS.indexOf(c.r)>=0||c.r==="多地")&&isShopEat(c);
+    case "zz-nature": return c.cat==="nature";
+    default: return c.cat===cat;
+  }
+}
+function catLabel(cat){var f=CATS.filter(function(x){return x[0]===cat;});return f.length?f[0][1]:cat;}
+function sectionOf(cat){
+  for(var i=0;i<SECTIONS.length;i++){
+    if(SECTIONS[i].id===cat||SECTIONS[i].subs.indexOf(cat)>=0) return SECTIONS[i];
+  }
+  return SECTIONS[0];
+}
 /* 卡片欄位: n名稱 r地區 cat分類 t類型 a:local/mixed/tourist p價格1-3 d:short/half/full
    drive分鐘(估算) driveTxt車程說明 desc說明 tip提醒 spring春節風險 q高德搜尋詞 */
 var SPRING_H="春節營業未查證，出發前用高德／電話確認（小店初一至初三休息機率高）";
@@ -110,6 +122,38 @@ var CARDS=[
 {n:"MINISO 名創優品（漳州新華西路店）",r:"漳州",cat:"chains",t:"挖寶店",a:"local",p:1,d:"short",drive:100,driveTxt:"芗城區新華西路，古城步行範圍",desc:"古城一日遊順路挖寶，印象匯、世紀廣場一帶也有分店。比古城文創店便宜很多。",tip:"買小禮物給家人，這裡比景區商店划算。",spring:SPRING_L,q:"MINISO名创优品 漳州新华西路"},
 {n:"MINISO 名創優品（廈門中山路／SM 店）",r:"廈門",cat:"chains",t:"挖寶店",a:"mixed",p:1,d:"short",drive:15,driveTxt:"中山路步行街或 SM 城市廣場",desc:"初一在廈門就能先逛一輪，門市大、品項全。住思明去中山路店，住湖里去 SM 店。",tip:"春節商場照常營業，是最穩的挖寶行程。",spring:SPRING_L,q:"MINISO名创优品 厦门中山路"},
 {n:"德克士（雲霄店）",r:"雲霄",cat:"chains",t:"餐廳",a:"local",p:2,d:"short",drive:30,driveTxt:"縣城，竹港村出發約 25–35 分鐘",desc:"縣城連鎖速食，手槍腿是招牌，評價不錯。想換口味或帶小朋友吃飯時的備案。",tip:"春節營業未查證，先用高德確認。",spring:SPRING_L,q:"德克士 云霄店"},
+/* 飲料・咖啡（依地區；門市資料查證於 2026 年 12 月，春節營業與最近門市以高德／品牌小程序為準） */
+/* 廈門飲料 */
+{n:"瑞幸咖啡（廈門：中山路／SM／集美）",r:"廈門",cat:"xiamen",t:"咖啡",a:"mixed",p:1,d:"short",drive:15,driveTxt:"中山路步行街、SM 城市廣場、集美銀泰／萬達一帶都有門市",desc:"初一在廈門就喝得到瑞幸：住思明去中山路步行街店，住湖里去 SM 店，住集美在石鼓路與銀泰、萬達一帶找最近門市。生椰拿鐵、絲絨拿鐵、美式都是穩妥選擇，價格通常比星巴克親民很多。",tip:"先用瑞幸小程序下單看優惠與等候時間，春節熱門門市排隊久，提前下單再去拿。",spring:SPRING_L,q:"瑞幸咖啡 厦门中山路步行街"},
+{n:"一樹一葉・福建茶鋪（集美石鼓路／SM）",r:"廈門",cat:"xiamen",t:"茶飲",a:"local",p:2,d:"short",drive:15,driveTxt:"石鼓路 60-1 號一帶；SM 城市廣場也有門市",desc:"誕生於集美的福建本土茶飲，主打鮮奶茶與閩南茶底：茉莉青烏龍雪山、閩南青觀音雪山、閩北烏龍。住集美的話，這是初一最值得試的「離開福建喝不到」的一杯。",tip:"茶香明顯、甜度建議先點少糖；跟石鼓路小吃排同一趟。",spring:SPRING_M,q:"一树一叶 石鼓路 集美"},
+{n:"壺見（廈門中山路／集美）",r:"廈門",cat:"xiamen",t:"茶飲",a:"local",p:2,d:"short",drive:15,driveTxt:"中山路一帶有門市，集美也有分店",desc:"泉州起家的福建茶飲，品牌名諧音「福建」，以鐵觀音、大紅袍等閩南工夫茶為底，配阿達子、石花膏等本地小料。想喝有閩南味的奶茶，選這家。",tip:"招牌鐵觀音牛乳茶先試；中山路店逛街順路買。",spring:SPRING_L,q:"壶见 厦门中山路"},
+{n:"古茗／蜜雪冰城（集美石鼓路一帶）",r:"廈門",cat:"xiamen",t:"茶飲",a:"local",p:1,d:"short",drive:15,driveTxt:"石鼓路學生街一帶，集美住宿步行可達",desc:"學生街的平價雙雄：蜜雪冰城便宜大杯，古茗的楊枝甘露、芝士葡萄選擇多。初一晚上吃石鼓路小吃，順手帶一杯。",tip:"春節學生放假，部分門市可能休息，挑有開的就好。",spring:SPRING_M,q:"古茗 集美石鼓路"},
+/* 雲霄飲料 */
+{n:"瑞幸咖啡（雲霄縣城多家）",r:"雲霄",cat:"yunxiao",t:"咖啡",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城復興西路／雲漳路一帶有門市，竹港村出發約 25–35 分鐘",desc:"好消息：不用去廈門，雲霄縣城就有瑞幸，而且不只一家，復興西路、雲漳路一帶都查得到門市。去縣城逛街、吃水面或威惠廟夜市時順路買，回村前也可以帶幾杯給家人試試。",tip:"先用瑞幸小程序看最近門市與優惠再出發；陳岱目前未查證有瑞幸，想喝要進縣城。",spring:SPRING_L,q:"瑞幸咖啡 云霄复兴西路"},
+{n:"庫迪咖啡（雲霄縣城）",r:"雲霄",cat:"yunxiao",t:"咖啡",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城有門市資料，竹港村出發約 25–35 分鐘",desc:"瑞幸的平價對手，拿鐵與美式價格壓得很低。想換口味或瑞幸排隊太長時，這家是縣城裡的備案。",tip:"門市位置出發前用高德確認，不要專程跑空。",spring:SPRING_L,q:"库迪咖啡 云霄县"},
+{n:"古茗（雲霄縣城多家）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:2,d:"short",drive:30,driveTxt:"雲漳路一帶有門市，縣城多家分店",desc:"雲霄縣城茶飲密度最高的品牌之一，楊枝甘露、芝士葡萄、大叔奶茶、芋泥系列選擇多，是本地年輕人的日常。逛縣城幾乎轉角就有一家。",tip:"水果茶與芝士系列是強項；春節挑有開的門市就好。",spring:SPRING_M,q:"古茗 云霄云漳路"},
+{n:"蜜雪冰城（雲霄縣城多家）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"雲漳路、元光路、學生街一帶都有門市",desc:"便宜大杯的代表：冰鮮檸檬水、珍珠奶茶、冰淇淋都只要幾塊錢。縣城門市很多，買給家人和小朋友最不心疼。",tip:"2 月天涼，冰淇淋淺嚐就好；熱飲選擇先看菜單。",spring:SPRING_M,q:"蜜雪冰城 云霄云漳路"},
+{n:"茵菲樂（雲霄縣城）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城有門市，竹港村出發約 25–35 分鐘",desc:"漳州起家的本土茶飲，招牌是冬瓜青茶加水晶條：冬瓜糖現熬、茶底清爽，價格只要幾塊到十幾塊，是「離開福建喝不到」的古早味。冬瓜鮮奶可以做溫飲，適合帶給長輩。",tip:"第一次喝點冬瓜青茶＋水晶條，少糖就夠甜。",spring:SPRING_M,q:"茵菲乐 云霄县"},
+{n:"一點點（雲霄雲漳路／將軍大道）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:2,d:"short",drive:30,driveTxt:"雲漳路與將軍大道各有門市",desc:"台灣人熟悉的一點點，在雲霄縣城有兩家門市。想念台式手搖的味道，或帶家人試試珍珠奶茶、波霸奶綠，這裡最對味。",tip:"將軍大道店去將軍山、金典爵士牛排順路。",spring:SPRING_M,q:"一点点 云霄云漳路"},
+{n:"霸王茶姬（雲霄縣城）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:2,d:"short",drive:30,driveTxt:"縣城有門市資料，位置以高德／小程序為準",desc:"新式茶飲的代表，伯牙絕弦（茉莉雪芽鮮奶茶）是招牌，茶香清爽、不膩。縣城查得到門市，不用跑漳州或廈門。",tip:"先用小程序下單，春節熱門時段等候較久。",spring:SPRING_L,q:"霸王茶姬 云霄县"},
+{n:"喜茶（雲霄縣城）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:2,d:"short",drive:30,driveTxt:"縣城有門市資料，位置以高德／小程序為準",desc:"多肉葡萄、芝芝系列與鮮果茶是強項，現在價格比早年親民。縣城就有門市，想請家人喝一杯「有名氣的」選這家。",tip:"鮮果茶看當季水果；小程序先下單免排隊。",spring:SPRING_L,q:"喜茶 云霄县"},
+{n:"茶百道＋林里手打檸檬茶（雲霄學生街）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:2,d:"short",drive:30,driveTxt:"學生街寶元里一帶，兩家距離不遠",desc:"學生街是縣城年輕人的飲料一條街：茶百道的豆乳玉麒麟、楊枝甘露，林里的手打檸檬茶清爽解膩。吃完小吃來一杯檸檬茶剛剛好。",tip:"檸檬茶配燒烤、煎餃最對味；2 月點少冰。",spring:SPRING_M,q:"茶百道 云霄学生街"},
+{n:"益禾堂／快樂番薯／萃春瘋（雲霄平價茶飲）",r:"雲霄",cat:"yunxiao",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城各有門市資料，學生街一帶較集中",desc:"平價茶飲三選：益禾堂烤奶、廈門品牌快樂番薯的番薯圓奶茶、漳州品牌萃春瘋的大杯水果茶與冬瓜茶。都是十塊上下、本地學生常喝的店。",tip:"想試福建本土味先選萃春瘋與快樂番薯；位置用高德分別搜。",spring:SPRING_M,q:"萃春疯 云霄县"},
+/* 陳岱飲料 */
+{n:"蜜雪冰城（陳岱岱北街店）",r:"陳岱",cat:"chendai",t:"茶飲",a:"local",p:1,d:"short",drive:12,driveTxt:"531 縣道與岱北街交叉口一帶，竹港村出發約 10–15 分鐘",desc:"離竹港村最近的連鎖飲料店，逛陳岱集市、吃浮棗時順手帶一杯檸檬水或珍珠奶茶。陳岱目前只查證到蜜雪冰城，想喝瑞幸、古茗要進雲霄縣城。",tip:"回村前買幾杯給家人，價格便宜不用猶豫。",spring:SPRING_M,q:"蜜雪冰城 云霄陈岱岱北街"},
+/* 東山島飲料 */
+{n:"瑞幸咖啡（東山西埔）",r:"東山島",cat:"dongshan",t:"咖啡",a:"local",p:1,d:"short",drive:45,driveTxt:"西埔鎮白石街／龍泉路一帶有門市，竹港村出發約 40–50 分鐘",desc:"東山島也有瑞幸，集中在西埔鎮中心。去西埔中心市場買海鮮、探望大阿姨的路上順路買，不用專程跑銅陵景區。",tip:"小程序先下單；銅陵一帶門市未逐一查證，以小程序最近門市為準。",spring:SPRING_L,q:"瑞幸咖啡 东山西埔"},
+{n:"古茗／蜜雪冰城（東山：西埔＋銅陵）",r:"東山島",cat:"dongshan",t:"茶飲",a:"local",p:1,d:"short",drive:50,driveTxt:"西埔與銅陵都有門市；蜜雪冰城南門灣店在銅陵團結路一帶",desc:"東山島平價茶飲不缺：古茗多家、蜜雪冰城連南門灣附近都有店而且是平常價格。逛海邊口渴時不用買景區高價飲料。",tip:"南門灣散步前先在團結路買好，再去海堤。",spring:SPRING_M,q:"蜜雪冰城 东山南门湾"},
+{n:"一杯潮茶（東山銅陵）",r:"東山島",cat:"dongshan",t:"茶飲",a:"mixed",p:2,d:"short",drive:70,driveTxt:"銅陵鎮一帶，竹港村出發約 60–75 分鐘",desc:"東山在地感很強的茶飲，欣欣烏龍（白桃烏龍）、踏雪尋梅等茶底清香，杯身有東山島元素，適合打卡也好喝。東山縣內有多家門市。",tip:"跟銅陵人民市場、頂街排同一趟，買一杯邊逛邊喝。",spring:SPRING_M,q:"一杯潮茶 东山铜陵"},
+{n:"霸王茶姬／喜茶／一點點（東山島）",r:"東山島",cat:"dongshan",t:"茶飲",a:"local",p:2,d:"short",drive:50,driveTxt:"一點點在西埔龍泉路與銅陵團結路都有門市；霸王茶姬、喜茶縣內有門市資料",desc:"想喝連鎖新式茶飲，東山島不用將就：霸王茶姬、喜茶、一點點都查得到門市。西埔鎮中心選擇最集中。",tip:"位置以高德與小程序為準，先下單再去拿。",spring:SPRING_L,q:"霸王茶姬 东山县"},
+{n:"茵菲樂／快樂番薯／萃春瘋（東山島）",r:"東山島",cat:"dongshan",t:"茶飲",a:"local",p:1,d:"short",drive:50,driveTxt:"西埔與銅陵一帶有門市資料",desc:"福建本土平價茶飲在東山也齊全：茵菲樂冬瓜青茶、快樂番薯番薯圓、萃春瘋大杯水果茶。吃完海鮮小吃，來一杯冬瓜茶解膩。",tip:"三家位置用高德分別搜，挑順路的就好。",spring:SPRING_M,q:"茵菲乐 东山县"},
+/* 漳州飲料 */
+{n:"瑞幸咖啡（漳州古城／印象匯）",r:"漳州",cat:"zhangzhou",t:"咖啡",a:"mixed",p:1,d:"short",drive:100,driveTxt:"古城延安南路、文昌門一帶與印象匯都有門市",desc:"漳州古城一日遊的咖啡補給：延安南路就在古城邊，逛累了買一杯瑞幸繼續走。印象匯商圈也有門市，順路逛 MINISO。",tip:"小程序先下單，古城熱門門市春節等候久。",spring:SPRING_L,q:"瑞幸咖啡 漳州古城延安南路"},
+{n:"霸王茶姬（漳州古城店）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"mixed",p:2,d:"short",drive:100,driveTxt:"古城太古橋一帶",desc:"古城裡的霸王茶姬，伯牙絕弦配古城散步很搭。位置在太古橋一帶，跟壺見同一區，可以二選一或分食比較。",tip:"小程序先下單，取餐再繼續逛古城。",spring:SPRING_L,q:"霸王茶姬 漳州古城太古桥"},
+{n:"壺見（漳州古城太古橋店）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"local",p:2,d:"short",drive:100,driveTxt:"古城太古橋一帶",desc:"福建本土茶飲在古城的門市，鐵觀音牛乳茶配阿達子，是閩南味的一杯。跟霸王茶姬同區，喜歡茶底重的選壺見。",tip:"跟古城行程排一起，不用專程繞路。",spring:SPRING_L,q:"壶见 漳州古城太古桥"},
+{n:"茵菲樂（漳州古城店）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"local",p:1,d:"short",drive:100,driveTxt:"古城夜市旁新華西南一街一帶",desc:"茵菲樂是漳州起家的品牌，古城店是本地人從小喝到大的味道：冬瓜青茶加水晶條，清爽解膩，價格便宜。逛古城吃小吃，配這杯最對。",tip:"招牌冬瓜青茶＋水晶條，少糖；冬瓜鮮奶可溫飲給長輩。",spring:SPRING_M,q:"茵菲乐 漳州古城店"},
+{n:"萃春瘋（漳州古城店）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"local",p:1,d:"short",drive:100,driveTxt:"古城新華西南一帶",desc:"漳州本土品牌，主打大杯、料足：大一桶水果茶、冬瓜茶、芋泥系列，價格十塊上下。古城逛一圈口渴，買大杯分著喝最划算。",tip:"大杯適合家人分食；黃皮、芭樂等本地水果口味值得試。",spring:SPRING_M,q:"萃春疯 漳州古城店"},
+{n:"喜茶／奈雪／KOI（漳州商場一帶）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"mixed",p:2,d:"short",drive:100,driveTxt:"印象匯、碧湖萬達一帶",desc:"想喝商場系茶飲：喜茶在碧湖萬達與市區多家，奈雪、KOI 在印象匯。跟海底撈（萬達店）、MINISO 排同一趟商場行程。",tip:"價格比本土茶飲高一截，當犒賞就好。",spring:SPRING_L,q:"喜茶 漳州碧湖万达"},
 /* 自然 */
 {n:"漳江口紅樹林國家級自然保護區",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:25,driveTxt:"東廈鎮漳江入海口，竹港村出發約 20–30 分鐘（估算）",desc:"北回歸線以北面積最大的天然紅樹林，國際重要濕地，水鳥兩百多種。離竹港村很近，是家門口的世界級自然景觀，適合清晨或傍晚看鳥。",tip:"保護區參觀方式與開放範圍出發前查公告；帶望遠鏡更值。",spring:SPRING_L,q:"漳江口红树林国家级自然保护区"},
 {n:"佳洲島",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:30,driveTxt:"漳江入海口，竹港村出發約 25–35 分鐘（估算）",desc:"田園與紅樹林相映的小島，農民創業園、花田、趕海拾貝。跟紅樹林排同一條濱海半日線，人少安靜。",tip:"花季與活動依季節而定，現場看公告。",spring:SPRING_L,q:"云霄佳洲岛"},
@@ -120,23 +164,8 @@ var CARDS=[
 {n:"金湯灣海水溫泉",r:"雲霄",cat:"nature",t:"溫泉",a:"tourist",p:3,d:"half",drive:40,driveTxt:"竹港村出發約 35–45 分鐘（估算）",desc:"海水溫泉度假酒店，2 月天冷泡湯舒服，但價格是度假區等級。想犒賞家人可以排，預算有限就跳過。",tip:"春節價格與開放先查官方公告，帶泳衣。",spring:SPRING_L,q:"云霄金汤湾海水温泉"},
 {n:"東山灣紅樹林濕地",r:"東山島",cat:"nature",t:"自然",a:"local",p:1,d:"short",drive:45,driveTxt:"西埔灣一帶，竹港村出發約 40–50 分鐘",desc:"免費木棧道濕地公園，退潮時看招潮蟹與彈涂魚。去西埔市場的路上順遊，不用專程。",tip:"退潮時段最有趣，查潮汐表。",spring:SPRING_L,q:"东山湾红树林湿地公园"}
 ,
-/* 飲料店（門店數為公開資料整理約數，實際以高德／品牌小程序為準） */
-{n:"瑞幸咖啡（廈門）",r:"廈門",cat:"drinks",t:"咖啡",a:"local",p:1,d:"short",drive:10,driveTxt:"廈門住宿周邊步行可達（門店極多）",desc:"瑞幸總部就在廈門，全市約 400 家門店，集美學村、石鼓路、中山路、SM 廣場到處都有。生椰拿鐵、橙C美式是招牌，券後價格常在 9.9 元上下。",tip:"先在瑞幸小程序領券再下單，自取不用等；初一商場店最穩。",spring:SPRING_L,q:"瑞幸咖啡 厦门集美学村"},
-{n:"蜜雪冰城＋古茗（廈門）",r:"廈門",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:10,driveTxt:"廈門住宿周邊步行可達",desc:"蜜雪冰城廈門約 230 家、古茗約 180 家，是本地學生與上班族的日常。蜜雪主打 4 元檸檬水、冰淇淋；古茗果茶與奶茶約 10–16 元，石鼓路兩家都有。",tip:"逛石鼓路或中山路口渴直接買，不用專程排網紅店。",spring:SPRING_L,q:"蜜雪冰城 厦门石鼓路"},
-{n:"快樂番薯（廈門本土）",r:"廈門",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:15,driveTxt:"思明／集美都有店，住宿周邊找最近的",desc:"從廈門起家的本土茶飲品牌，全市約 100 家，主打便宜大杯的奶茶與果茶，是很多廈門人學生時代的味道。台灣喝不到，值得試一次。",tip:"價格比全國連鎖再便宜一點，適合買給全家人一人一杯。",spring:SPRING_L,q:"快乐番薯 厦门"},
-{n:"八婆婆燒仙草（集美學村店）",r:"廈門",cat:"drinks",t:"本地飲品",a:"local",p:1,d:"short",drive:15,driveTxt:"石鼓路一帶，住集美步行可達",desc:"廈門老牌燒仙草，蜂蜜或奶茶湯底加仙草、紅豆、花生、椰果，一杯約 10 元上下。集美學村店在石鼓路，吃完小吃來一杯剛好解膩。",tip:"2 月天冷可以問有沒有溫的；配石鼓路小吃一起排。",spring:SPRING_M,q:"八婆婆烧仙草 集美学村"},
-{n:"壺見（福建本土茶飲）",r:"廈門",cat:"drinks",t:"茶飲",a:"local",p:2,d:"short",drive:20,driveTxt:"廈門多家分店，住宿周邊用高德找最近的",desc:"泉州起家的福建本土品牌，名字是「福建」的諧音，主打閩南工夫茶底（鐵觀音、大紅袍）加石花、粉粿等閩南小料，石花老鹽楊桃清最有代表性。",tip:"想喝「只有福建才有」的茶飲選這家，均價約 14 元。",spring:SPRING_L,q:"壶见 厦门"},
-{n:"KOI Thé（廈門）",r:"廈門",cat:"drinks",t:"茶飲",a:"mixed",p:2,d:"short",drive:15,driveTxt:"中山路、SM 廣場、集美都有店",desc:"源自台灣 50 嵐體系的 KOI 在廈門約 60 家，黃金珍珠奶茶是招牌。想念台灣味或帶家人試試兩岸差異可以買，價格比蜜雪、古茗高一截。",tip:"商場店春節照常營業的機率高，初一晚上的穩妥選擇。",spring:SPRING_L,q:"KOI 厦门中山路"},
-{n:"瑞幸咖啡（雲霄縣城）",r:"雲霄",cat:"drinks",t:"咖啡",a:"local",p:1,d:"short",drive:30,driveTxt:"竹港村到縣城約 30 分鐘，縣城內多家門店",desc:"雲霄縣約 8 家瑞幸，縣城逛街、去市場的路上都遇得到。回村這幾天想喝咖啡不用忍到回台灣，券後 9.9 元的生椰拿鐵照樣有。",tip:"小程序先下單再去拿；買給阿公阿嬤試試橙C美式要先問甜度。",spring:SPRING_L,q:"瑞幸咖啡 云霄县"},
-{n:"古茗（雲霄縣城）",r:"雲霄",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"竹港村到縣城約 30 分鐘",desc:"古茗是雲霄門店最多的茶飲品牌，約 12 家，縣城與鄉鎮都有。果茶、楊枝甘露、奶茶約 10–16 元，是本地年輕人最常買的一家。",tip:"威惠廟夜市附近就有店，逛夜市順手帶一杯。",spring:SPRING_L,q:"古茗 云霄县"},
-{n:"蜜雪冰城（雲霄縣城）",r:"雲霄",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"竹港村到縣城約 30 分鐘",desc:"雲霄約 11 家蜜雪冰城，4 元檸檬水、2 元冰淇淋的價格在縣城最能打，校門口與市場周邊都有店。",tip:"買給小朋友或全家人最划算，冰淇淋春節也照賣。",spring:SPRING_L,q:"蜜雪冰城 云霄县"},
-{n:"益禾堂＋茵菲樂（雲霄）",r:"雲霄",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:30,driveTxt:"竹港村到縣城約 30 分鐘",desc:"益禾堂雲霄約 4 家，主打平價奶茶；茵菲樂是漳州在地品牌，雲霄約 4 家，冬瓜茶與青茶系列是閩南人的日常味，台灣比較少見。",tip:"想喝在地品牌選茵菲樂，想喝大杯便宜選益禾堂。",spring:SPRING_L,q:"茵菲乐 云霄"},
-{n:"雲霄其他連鎖一覽（霸王茶姬／喜茶／茶百道／一點點／庫迪）",r:"雲霄",cat:"drinks",t:"茶飲",a:"mixed",p:2,d:"short",drive:30,driveTxt:"竹港村到縣城約 30 分鐘",desc:"雲霄縣城的連鎖選擇比想像中全：霸王茶姬、喜茶、茶百道、茉莉奶白各約 1 家，一點點約 2 家，庫迪咖啡約 1 家。想喝伯牙絕弦或喜茶不用跑漳州。",tip:"單店品牌春節營業先用高德確認，別專程跑空。",spring:SPRING_M,q:"霸王茶姬 云霄县"},
-{n:"古茗（陳岱聚星路店）",r:"陳岱",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:15,driveTxt:"竹港村到陳岱約 15 分鐘，聚星路一帶",desc:"陳岱鎮上就有古茗，在聚星路。逛完陳岱集市、吃完浮棗，帶一杯果茶回村，是離家最近的連鎖飲料選擇。",tip:"陳岱其他品牌門市未逐一查證，現場用高德搜「奶茶」看還有什麼。",spring:SPRING_L,q:"古茗 陈岱聚星路"},
-{n:"瑞幸咖啡（東山島）",r:"東山島",cat:"drinks",t:"咖啡",a:"local",p:1,d:"short",drive:60,driveTxt:"竹港村到東山約 45–70 分鐘，銅陵／西埔都有店",desc:"東山縣約 4 家瑞幸，銅陵與西埔都找得到。去探望大阿姨、逛銅陵人民市場時，想喝咖啡不用在景區咖啡店花大錢。",tip:"景區咖啡店價格是瑞幸好幾倍，先小程序下單再去拿。",spring:SPRING_L,q:"瑞幸咖啡 东山铜陵"},
-{n:"古茗＋蜜雪冰城（東山島）",r:"東山島",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:60,driveTxt:"竹港村到東山約 45–70 分鐘",desc:"東山古茗約 8 家、蜜雪約 7 家，銅陵老街與西埔都有。海邊玩完買杯檸檬水或果茶，比景區飲料攤便宜一半以上。",tip:"南門灣、馬鑾灣周邊飲料攤觀光客價，往銅陵鎮上買。",spring:SPRING_L,q:"蜜雪冰城 东山铜陵"},
-{n:"快樂番薯＋一杯潮茶（東山島）",r:"東山島",cat:"drinks",t:"茶飲",a:"local",p:1,d:"short",drive:60,driveTxt:"竹港村到東山約 45–70 分鐘",desc:"廈門本土的快樂番薯在東山約 5 家，潮汕來的一杯潮茶約 4 家，都是閩南／潮汕在地品牌，價格親民、口味貼近本地人。",tip:"想試在地品牌選這兩家，全國連鎖回雲霄也喝得到。",spring:SPRING_L,q:"快乐番薯 东山县"},
-{n:"片仔癀草甘蔗汁（漳州古城）",r:"漳州",cat:"drinks",t:"本地飲品",a:"mixed",p:1,d:"short",drive:100,driveTxt:"竹港村到漳州古城約 100 分鐘",desc:"漳州古城的招牌飲品：現榨甘蔗汁加片仔癀草（白鳳菜，與片仔癀藥無關），一瓶約 7–8 元，清甜帶草本香。孔廟果汁一帶最集中，觀光客與本地人都買。",tip:"2 月喝冰的要有心理準備，可以問能不能少冰；別被「片仔癀」名字誤導成藥效。",spring:SPRING_M,q:"孔庙果汁 漳州古城"},
-{n:"四果湯（漳州古城）",r:"漳州",cat:"drinks",t:"本地飲品",a:"local",p:1,d:"short",drive:100,driveTxt:"竹港村到漳州古城約 100 分鐘",desc:"閩南人的消暑儀式：石花膏、阿達子、芋圓、綠豆、蓮子加水果，淋甘蔗糖水與刨冰，一碗約 7–10 元。小洪四果湯、公園後門四果湯都是老店。",tip:"2 月是淡季，部分店可能休息或縮短營業，先用高德確認。",spring:SPRING_H,q:"小洪四果汤 漳州"},
-{n:"瑞幸＋古茗＋蜜雪（漳州市區）",r:"漳州",cat:"drinks",t:"咖啡",a:"local",p:1,d:"short",drive:100,driveTxt:"竹港村到漳州市區約 100 分鐘",desc:"漳州全市蜜雪約 167 家、古茗約 157 家、瑞幸約 110 家，古城與萬達周邊密度最高。古城逛累了，連鎖飲料是最穩的休息站。",tip:"古城主街飲料攤偏觀光客價，走出古城買連鎖店更便宜。",spring:SPRING_L,q:"瑞幸咖啡 漳州古城"},
+{n:"八婆婆燒仙草（集美學村店）",r:"廈門",cat:"xiamen",t:"茶飲",a:"local",p:1,d:"short",drive:15,driveTxt:"石鼓路一帶，住集美步行可達",desc:"廈門老牌燒仙草，蜂蜜或奶茶湯底加仙草、紅豆、花生、椰果，一杯約 10 元上下。集美學村店在石鼓路，吃完小吃來一杯剛好解膩。",tip:"2 月天冷可以問有沒有溫的；配石鼓路小吃一起排。",spring:SPRING_M,q:"八婆婆烧仙草 集美学村"},
+{n:"KOI Thé（廈門）",r:"廈門",cat:"xiamen",t:"茶飲",a:"mixed",p:2,d:"short",drive:15,driveTxt:"中山路、SM 廣場、集美都有店",desc:"源自台灣 50 嵐體系的 KOI 在廈門約 60 家，黃金珍珠奶茶是招牌。想念台灣味或帶家人試試兩岸差異可以買，價格比蜜雪、古茗高一截。",tip:"商場店春節照常營業的機率高，初一晚上的穩妥選擇。",spring:SPRING_L,q:"KOI 厦门中山路"},
+{n:"片仔癀草甘蔗汁（漳州古城）",r:"漳州",cat:"zhangzhou",t:"茶飲",a:"mixed",p:1,d:"short",drive:100,driveTxt:"竹港村到漳州古城約 100 分鐘",desc:"漳州古城的招牌飲品：現榨甘蔗汁加片仔癀草（白鳳菜，與片仔癀藥無關），一瓶約 7–8 元，清甜帶草本香。孔廟果汁一帶最集中，觀光客與本地人都買。",tip:"2 月喝冰的要有心理準備，可以問能不能少冰；別被「片仔癀」名字誤導成藥效。",spring:SPRING_M,q:"孔庙果汁 漳州古城"}
 ];
+
