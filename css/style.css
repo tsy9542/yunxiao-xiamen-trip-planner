@@ -216,3 +216,9 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .card .addr{font-size:.85rem;color:var(--ink2);margin:4px 0}
 .card .closed{background:var(--warn-bg);border:1px solid #e3d3a8;border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.5;color:var(--warn-ink);margin:6px 0}
 .mapsrc{font-size:14px;fill:#7a7268;text-anchor:start}
+.mappanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);max-height:560px;overflow:auto}
+.mappanel h4{margin:0 0 8px}
+.panelitem{border-top:1px solid var(--line);padding:10px 0}
+.panelitem b{font-size:15px}
+.panelitem .tag{font-size:12px;background:var(--sage-soft);border-radius:999px;padding:2px 8px;margin-left:6px}
+.panelitem p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
