@@ -16,7 +16,7 @@ var CATS=[
  ["zz-drinks","飲料店"],["zz-super","超市・超商"],["zz-shop","零食・挖寶"],["zz-nature","自然景觀"],
  ["zz-sight-temple","古蹟・寺廟"],["zz-sight-nature","山海・自然"],["zz-sight-museum","博物館・展館"],["zz-sight-street","老街・市場夜市"],
  ["xm-sweet","甜點・烘焙"],["xm-streetfood","街頭小吃"],["zz-sweet","甜點・烘焙"],["zz-streetfood","街頭小吃"],
- ["xm-food-noodle","麵食・粉類"],["zz-food-noodle","麵食・粉類"], ["xm-food-bbq","燒烤・烤串"],["zz-food-bbq","燒烤・烤串"], ["xm-food-hotpot","火鍋"],["zz-food-hotpot","火鍋"], ["xm-food-seafood","海鮮・排檔"],["zz-food-seafood","海鮮・排檔"], ["xm-food-breakfast","早餐・麵點"],["zz-food-breakfast","早餐・麵點"], ["xm-food-minnan","閩南特色小吃"],["zz-food-minnan","閩南特色小吃"], ["xm-food-chain","連鎖品牌"],["zz-food-chain","連鎖品牌"], ["xm-food-family","家庭餐廳・小炒"],["zz-food-family","家庭餐廳・小炒"]
+ ["xm-food-noodle","麵食・粉類"],["zz-food-noodle","麵食・粉類"], ["xm-food-bbq","燒烤・烤串"],["zz-food-bbq","燒烤・烤串"], ["xm-food-hotpot","火鍋"],["zz-food-hotpot","火鍋"], ["xm-food-seafood","海鮮・排檔"],["zz-food-seafood","海鮮・排檔"], ["xm-food-breakfast","早餐・麵點"],["zz-food-breakfast","早餐・麵點"], ["xm-food-minnan","閩南特色小吃"],["zz-food-minnan","閩南特色小吃"], ["xm-food-chain","連鎖品牌"],["zz-food-chain","連鎖品牌"], ["xm-food-family","家庭餐廳・小炒・其他"],["zz-food-family","家庭餐廳・小炒・其他"]
 ];
 var SECTIONS=[
  {id:"overview",label:"總覽行程",sub:"9 天骨幹先看這裡",subs:[]},
@@ -55,16 +55,24 @@ function tasteOf(c){
 }
 function isStreetFood(c){return /狼牙土豆|蟹黃面|煎餅果子|雞蛋仔|烤冷面|車輪餅|章魚小丸子|臭豆腐|烤麵筋|糖葫蘆|缽仔糕|梅花糕|熱奶寶|竹筒|烤串|串串|缽缽雞|鐵板|炸串|烤腸|澱粉腸|手抓餅|蔥油餅|醬香餅|雞蛋灌餅|烤苕皮|冰粉|涼蝦|涼皮|肉夾饃/.test(c.n+c.desc);}
 function foodKind(c){
-  if(!isCheap(c))return null;
-  var t=c.n+c.desc;
-  if(/海底撈|麥當勞|肯德基|華萊士|塔斯汀|沙縣|蘭州拉麵|黃燜雞|姑奶奶|瑞幸|古茗|蜜雪|連鎖|分店|多家|全國/.test(t))return "chain";
-  if(/火鍋|涮|麻辣燙|串串香|缽缽雞/.test(t))return "hotpot";
-  if(/燒烤|烤串|烤肉|串串|鐵板燒|炭烤|烤魚/.test(t))return "bbq";
-  if(/海鮮|排檔|大排檔|漁港|生蠔|海蠣|蝦|蟹|魚丸|貓仔粥|海石花/.test(t))return "seafood";
-  if(/沙茶麵|沙嗲|滷麵|拌麵|麵線|螺螄粉|桂林米粉|湯粉|清湯粉|牛肉粉|鴨麵|蟹黃面|拉麵|刀削|餄餎|粉絲|米粉|粿條|腸粉/.test(t))return "noodle";
-  if(/薑母鴨|土筍凍|海蠣煎|蚵煎|五香|三角粿|三角餅|芋包|薄餅|扁食|肉粽|燒肉粽|浮棗|四果湯|花生湯|豆花|鍋邊糊|面煎粿|麻糍|肖米|燒腱靈|金錢肉|水晶粿|米梭|九門頭|豬腰|簸箕粄|芋子包|鹹飯|咸飯/.test(t))return "minnan";
-  if(/早餐|煎餃|水餃|水煎包|生煎|包子|饅頭|肉夾饃|蔥油餅|手抓餅|煎餅|雞蛋灌餅|豆漿|油條|粥|胡椒餅|餡餅/.test(t))return "breakfast";
-  if(/餐廳|飯店|酒樓|小炒|家常|食堂|快餐|套餐|炒菜|大排檔/.test(t))return "family";
+  /* 美食依種類：店名品項優先，描述只作備援；小吃街區與甜點烘焙不混入（各有專屬分類）。
+     店名有繁簡混用（沙茶面/鴨面），先正規化再比對，避免麵食被描述裡的海鮮字眼搶走。 */
+  if(c.t!=="小吃"&&c.t!=="餐廳")return null;
+  function norm(x){return x.replace(/面/g,"麵").replace(/云/g,"雲").replace(/蛎/g,"蠣").replace(/蚝/g,"蠔");}
+  var n=norm(c.n),t=norm(c.n+c.desc);
+  if(/蛋糕|烘焙|麵包|甜點|糖水|舒芙蕾|冰淇淋|刨冰|炒冰|雞蛋仔|車輪餅|缽仔糕|糖葫蘆|小蛋糕|可頌|吐司|餅乾|布丁|奶凍|芋圓|糕點|酥餅|鳳梨酥|蛋撻|千層|提拉米蘇|甜品|甜湯|冰品|飲品/.test(n))return null;
+  var rules=[
+    ["chain",/海底撈|麥當勞|肯德基|華萊士|塔斯汀|沙縣|蘭州拉麵|黃燜雞|姑奶奶|德克士|周麻婆|豬角|鎮三雲|正新|楊國福|張亮|蜜雪|古茗|瑞幸/],
+    ["hotpot",/火鍋|涮鍋|麻辣燙|串串香|缽缽雞|冒菜/],
+    ["bbq",/燒烤|烤串|烤肉|鐵板燒|炭烤|烤魚|串串|燒肉|烤吧|烤店/],
+    ["noodle",/沙茶麵|沙嗲麵|滷麵|拌麵|麵線|螺螄粉|米粉|湯粉|清湯粉|牛肉粉|鴨麵|蟹黃麵|拉麵|刀削麵|粉絲|粿條|麵館|麵店|粉店|水麵|牛肉麵|擔擔麵|熱乾麵|炸醬麵|陽春麵|米線|酸辣粉|麵食|湯麵|炒麵|燴麵|板麵|餄餎|手工麵|乾拌麵|麵$/],
+    ["minnan",/薑母鴨|土筍凍|海蠣煎|蠔煎|蚵仔煎|五香|三角粿|三角餅|芋包|薄餅|扁食|肉粽|燒肉粽|浮棗|鍋邊糊|麵煎粿|肖米|燒腱靈|金錢肉|水晶粿|米梭|九門頭|豬腰|簸箕粄|芋子包|鹹飯|咸飯|菜粿|菜頭粿|碗粿|米圓|魚丸|肉燕|鼎邊糊|花生湯|豆花|四果湯|麻糍|燒仙草|貓仔粥|海石花|肉丸|封肉|豬腳飯|鹹粿/],
+    ["breakfast",/早餐|煎餃|水餃|水煎包|生煎|包子|饅頭|肉夾饃|蔥油餅|手抓餅|煎餅|雞蛋灌餅|豆漿|油條|胡椒餅|燒餅|蒸餃|小籠包|湯包|鍋貼|餃子|雲吞|抄手|腸粉|雞蛋漢堡|餅店/],
+    ["seafood",/海鮮|排檔|大排檔|漁港|生蠔|海鮮飯店|海鮮餐廳|海鮮酒樓/]
+  ];
+  for(var i=0;i<rules.length;i++)if(rules[i][1].test(n))return rules[i][0];
+  for(var j=1;j<6;j++)if(rules[j][1].test(t))return rules[j][0];
+  if(/海鮮排檔|海鮮大排檔|現撈海鮮|海鮮現買/.test(t))return "seafood";
   return "family";
 }
 function inCat(c,cat){
