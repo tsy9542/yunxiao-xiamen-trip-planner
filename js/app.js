@@ -1,8 +1,6 @@
-/* 金廈小三通旅遊企劃 — 主程式
-   兩層導覽（廈門／漳州行程）、搜尋篩選、卡片渲染、總覽／住宿／交通頁、快速組合、回程倒推。
-   依賴 js/data.js，載入順序：data.js → app.js。 */
+/* 金廈小三通旅遊企劃 — 主程式（手機導覽：第一層原地展開子分類、選好才捲動、導覽收合） */
 "use strict";
-var state={cat:"overview"};
+var state={cat:"overview",navOpen:false};
 var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客愛去"};
 var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
@@ -13,7 +11,7 @@ function cardHTML(c){
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
-  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">在高德搜尋「'+esc(c.n.split("（")[0])+'」</a></div></article>';
+  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋「'+esc(c.n.split("（")[0])+'」</a></div></article>';
 }
 function filters(){
   return {q:document.getElementById("q").value.trim(),region:document.getElementById("fRegion").value,
@@ -33,18 +31,18 @@ function match(c,f){
 }
 function anyFilter(f){return f.q||f.region||f.type||f.aud||f.price||f.dur||f.drive;}
 var CATLEDE={
- "xm-food":"初一在廈門只有大半天到一晚：先吃市場與夜市，順路散步的景點也放在這裡。觀光客愛去的都標了標籤，自己取捨；住哪一區決定晚上去哪個夜市，見「住宿推薦」。",
- "xm-drinks":"廈門這一晚的飲料：瑞幸先喝起來，再試福建本土的一樹一葉與壺見。門市以高德與品牌小程序的即時資訊為準，春節先下單再去拿。",
- "xm-shop":"廈門的便宜餐廳、超市、超商、零食店與 MINISO。初一商場與超市多半照常營業，是最穩的挖寶行程；螺螄粉、肉夾饃、水煎包、烤串在「市場・小吃・夜市」也有專卡，搜尋框直接打品項名最快。查不到門市的標未查證，用高德連結現場確認。",
- "zz-yunxiao":"縣城是離竹港村最近的逛吃圈：水面早餐、威惠廟夜市、老街散步，飲料店與餐廳也都在這頁，半日就能來回，下午回村陪家人剛好。",
- "zz-chendai":"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服；飲料目前只查證到蜜雪冰城。",
- "zz-dongshan":"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的，飲料與餐廳也收在這頁。",
- "zz-gucheng":"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊；古城邊的飲料店也在這頁。",
- "zz-drinks":"漳州行程的飲料店集中在這裡，依雲霄縣城、陳岱、東山島、漳州古城分段。瑞幸在雲霄、東山、漳州都有門市；福建本土的茵菲樂、萃春瘋、快樂番薯也值得試。門市以高德與小程序為準。",
- "zz-shop":"漳州行程的便宜餐廳、超市、超商、零食店與 MINISO，依地區分段。螺螄粉、肉夾饃、水煎包、浮棗、四果湯、烤串在各區頁面都有專卡，搜尋框直接打品項名最快。查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
- "zz-nature":"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。",
- "xm-outer":"廈門不只島內：同安老城吃古早味、竹壩吃南洋風味，翔安大嶝／小嶝看海島與對台小額貿易，海滄嵩嶼、青礁慈濟宮、天竺山慢慢逛。初一只有一晚的話先收藏，適合下次來廈門或回程前多留半天；車程以廈門住宿出發估算。",
- "zz-around":"不只漳州古城：漳浦看海、詔安吃小吃看古城、龍海石碼吃五香沙茶麵、平和爬靈通山，南靖土樓與泉州、潮汕則是動車／長車程的一日遊。車程以竹港村出發估算，遠的誠實標遠，春節人潮風險高的也標了，挑一條最想去的排進 2/10–2/12 即可，不要全塞。"
+ "xm-food":"初一只有大半天到一晚，先吃市場與夜市；住哪區決定去哪個夜市（見住宿推薦）。",
+ "xm-drinks":"瑞幸先喝，再試福建本土的一樹一葉、壺見。春節先在小程序下單再去拿。",
+ "xm-shop":"便宜餐廳、超市超商、零食與 MINISO。初一商場超市多半照常，最穩；想吃螺螄粉等直接用上方搜尋。",
+ "zz-yunxiao":"離竹港村最近的逛吃圈，半日來回，下午回村剛好。飲料與餐廳也在這頁。",
+ "zz-chendai":"離家最近、價格最親民。沒行程的日子來晃半天；飲料只查證到蜜雪冰城。",
+ "zz-dongshan":"探望大阿姨順路玩：市場吃小吃，海灘挑免費、人少的，避開景區高價。",
+ "zz-gucheng":"古城逛氛圍，吃東西走出古城去市場。車程約 1.5 小時，排一日遊。",
+ "zz-drinks":"依雲霄、陳岱、東山、古城分段。瑞幸三地都有，茵菲樂、萃春瘋等本土茶飲也值得試。",
+ "zz-shop":"依地區分段。螺螄粉、肉夾饃、水煎包、烤串等直接用上方搜尋最快。",
+ "zz-nature":"紅樹林、烏山與海岸線。2 月海邊風大，散步看景剛好；登山先查天氣。",
+ "xm-outer":"同安、大嶝、海滄等島外探索。初一只有一晚先收藏，下次多留半天再去。",
+ "zz-around":"漳浦、詔安、石碼、泉州、潮汕等新地方。挑一條排進 2/10–2/12，不要全塞。"
 };
 var TYPE_GROUPS=[
  ["市場・夜市・小吃",["市場","夜市","小吃","小吃街區"]],
@@ -84,43 +82,43 @@ function groupedHTML(list,cat){
 function renderCards(cat){
   var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(anyFilter(f)||inCat(c,cat));});
   var sec=sectionOf(cat);
-  var title=anyFilter(f)?"搜尋／篩選結果（全站）":sec.label+"｜"+catLabel(cat);
+  var title=anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
   var html="<h2>"+esc(title)+"</h2>";
   if(!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
-  html+='<p class="count">共 '+list.length+' 張卡片。觀光客愛去的都已加標籤，價格與車程為概念估算。</p>';
+  html+='<p class="count">共 '+list.length+' 張</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
   else html+=groupedHTML(list,anyFilter(f)?"":cat);
   document.getElementById("main").innerHTML=html;
 }
 var SUBDESC={
- "xm-stay":"集美、思明老城、湖里三區怎麼選，首推集美學村",
- "xm-food":"八市、七市、殿前夜市、石鼓路與順路散步景點",
- "xm-drinks":"瑞幸、一樹一葉、壺見、古茗、蜜雪冰城",
- "xm-shop":"便宜餐廳、沃爾瑪／大潤發／永輝、見福超商、零食與 MINISO",
- "xm-outer":"同安老城、竹壩南洋味、大嶝小嶝、海滄嵩嶼與天竺山",
- "zz-yunxiao":"水面早餐、威惠廟夜市、老街，半日來回",
- "zz-chendai":"家附近的集市、浮棗與海邊，價格最親民",
- "zz-dongshan":"探望大阿姨順路玩，市場吃小吃避開景區高價",
- "zz-gucheng":"古城逛氛圍，市場吃本地價，排一日遊",
- "zz-drinks":"瑞幸、古茗、蜜雪、霸王茶姬、喜茶與福建本土茶飲",
- "zz-shop":"便宜餐廳、恒晟／大潤發／永輝、美宜佳超商、零食與 MINISO",
- "zz-nature":"紅樹林、烏山、佳洲島與海岸濕地",
- "zz-around":"漳浦、詔安、石碼、平和、南靖土樓、泉州與潮汕"
+ "xm-stay":"集美、思明、湖里怎麼選",
+ "xm-food":"八市、七市、夜市、石鼓路",
+ "xm-drinks":"瑞幸、一樹一葉、壺見",
+ "xm-shop":"便宜餐廳、超市超商、零食",
+ "xm-outer":"同安、大嶝、海滄、天竺山",
+ "zz-yunxiao":"水面、夜市、老街，半日來回",
+ "zz-chendai":"集市、浮棗、海邊",
+ "zz-dongshan":"市場吃小吃，避開景區高價",
+ "zz-gucheng":"逛氛圍，市場吃本地價",
+ "zz-drinks":"瑞幸、古茗、蜜雪與本土茶飲",
+ "zz-shop":"便宜餐廳、超市超商、零食",
+ "zz-nature":"紅樹林、烏山、海岸濕地",
+ "zz-around":"漳浦、詔安、石碼、泉州、潮汕"
 };
 function sectionHTML(secId){
   var sec=sectionOf(secId);
   var lede=secId==="xiamen-trip"
-    ?"初一早上松山飛金門、搭船到廈門五通，當天住一晚，初二再搭動車回雲霄。時間只有大半天到一晚：先定住哪一區，再決定晚上吃哪個市場或夜市，飲料先喝瑞幸與福建本土茶飲；同安、大嶝、海滄等島外探索也收在這裡，下次多留半天再去。"
-    :"初二回到竹港村後，以村裡為基地慢慢逛：陳岱與雲霄縣城是半日圈，東山島與漳州古城排一日遊，下午或晚上回來陪家人。點下面子分類看各區推薦，飲料店與餐廳超市另外集中成頁方便比；不想只逛漳州古城的話，「周邊一日遊」有漳浦、詔安、石碼、泉州、潮汕等沒去過的新地方。";
+    ?"初一住一晚，初二搭動車回雲霄。先定住宿，再選晚上吃哪個市場或夜市。點子分類看推薦。"
+    :"以竹港村為基地：陳岱、雲霄是半日圈，東山、古城排一日遊。點子分類看各區推薦。";
   var html="<h2>"+esc(sec.label)+"（"+esc(sec.sub)+"）</h2><p class='lede'>"+lede+"</p><div class='subcards'>";
   sec.subs.forEach(function(cat){
-    var n=cat==="xm-stay"?"3 個區域比較":CARDS.filter(function(c){return inCat(c,cat);}).length+" 張卡片";
+    var n=cat==="xm-stay"?"3 區比較":CARDS.filter(function(c){return inCat(c,cat);}).length+" 張";
     html+='<button type="button" class="subcard" data-go="'+cat+'"><b>'+esc(catLabel(cat))+'</b><span>'+esc(SUBDESC[cat]||"")+'</span><span class="n">'+n+' →</span></button>';
   });
   return html+"</div>";
 }
 function overviewHTML(){
-  return '<h2>總覽行程</h2><p class="lede">骨幹先定下來，細節用各分類卡片自由組合。2/8–2/13 不用每天排滿：挑 3–4 個半日／一日遊，其餘時間留在村裡陪家人。</p>'
+  return '<h2>總覽行程</h2><p class="lede">2/8–2/13 挑 3–4 個半日／一日遊就好，其餘時間留村裡陪家人。</p>'
   +'<div class="route" aria-label="路線示意">'
   +'<button class="node" data-go="transport"><b>松山機場</b><span>2/6 08:00 起飛</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="transport"><b>金門水頭</b><span>轉小三通船</span></button><span class="arrow">→</span>'
@@ -128,7 +126,7 @@ function overviewHTML(){
   +'<button class="node" data-go="transport"><b>廈門北站</b><span>2/7 動車</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="zz-yunxiao"><b>雲霄站</b><span>接駁回村</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="zz-chendai"><b>竹港村</b><span>探親基地</span></button></div>'
-  +'<p class="count">路線示意（非比例地圖），點節點跳到對應分類；實際導航請用卡片的高德連結。</p>'
+  +'<p class="count">點節點跳到對應分類；導航用卡片的高德連結。</p>'
   +'<table><thead><tr><th>日期</th><th>安排</th><th>重點</th></tr></thead><tbody>'
   +'<tr><td data-l="日期"><b>2/6（六）初一</b></td><td data-l="安排">08:00 松山飛金門 → 水頭搭船到廈門五通 → 入住廈門。下午：八市／七市或集美學村＋石鼓路；晚上：夜市或海底撈（先訂位）</td><td data-l="重點">船班表未公布，先確認再訂住宿區域；初一小店多休息，夜市與商場最穩</td></tr>'
   +'<tr><td data-l="日期"><b>2/7（日）初二</b></td><td data-l="安排">廈門北站搭動車到雲霄站（廈深鐵路，車程約 40–60 分鐘，以訂票為準），接駁回竹港村。下午在村裡陪家人，傍晚可去陳岱晃晃</td><td data-l="重點">春節車票熱門，開賣就訂；住集美離廈門北站最近</td></tr>'
@@ -138,7 +136,7 @@ function overviewHTML(){
   +'<tr><td data-l="日期"><b>2/13</b></td><td data-l="安排">將軍山傍晚看夕陽＋窯雞，或金典爵士牛排／姑奶奶家庭聚餐；買零食與伴手禮（好想來／糖巢／MINISO）</td><td data-l="重點">最後採買日，行李先整理</td></tr>'
   +'<tr><td data-l="日期"><b>2/14（日）初八</b></td><td data-l="安排">竹港村 → 廈門五通碼頭搭船 → 金門水頭 → 金門機場飛松山，20:00 抵達</td><td data-l="重點">用下方倒推工具算最晚出發時間，春節預留塞車與通關緩衝</td></tr>'
   +'</tbody></table>'
-  +'<h3>回程倒推（2/14）</h3><div class="calc"><p style="margin-top:0">船班與航班確認後填入，自動算出最晚從竹港村出發的時間。預設值只是範例，不是實際班表。</p>'
+  +'<h3>回程倒推（2/14）</h3><div class="calc"><p style="margin-top:0">填入確認後的船班，算最晚出發時間。預設只是範例。</p>'
   +'<div class="row"><label>五通碼頭開船時間<input type="time" id="boatTime" value="14:00"></label>'
   +'<label>竹港村到五通車程（分鐘）<input type="number" id="driveMin" value="150" min="60" max="300"></label>'
   +'<label>碼頭通關提前（分鐘）<input type="number" id="bufferMin" value="90" min="30" max="240"></label></div>'
@@ -153,13 +151,13 @@ function overviewHTML(){
   +'</tbody></table>';
 }
 function stayHTML(){
-  return '<h2>廈門行程｜住宿推薦：三個區域怎麼選</h2><p class="lede">只住初一一晚，選區域比選飯店重要。2027 春節房價現在查不到準確數字，下表只給價格帶概念，訂房時再比價；春節熱門區域建議提早訂、可取消的方案優先。</p>'
+  return '<h2>廈門行程｜住宿推薦：三個區域怎麼選</h2><p class="lede">只住一晚，選區域比選飯店重要。價格是概念帶，訂房時再比價，選可免費取消。</p>'
   +'<table><thead><tr><th>區域</th><th>優點</th><th>缺點</th><th>價格帶概念</th><th>適合</th></tr></thead><tbody>'
   +'<tr><td data-l="區域"><span class="rank">推薦 2</span><b>思明老城</b><br>中山路／八市周邊</td><td data-l="優點">逛吃最方便：八市、百家村、中山路步行可達，海底撈中山路店在這裡</td><td data-l="缺點">觀光客多、春節房價最高；初二去廈門北站要跨海，約 50–60 分鐘</td><td data-l="價格帶">¥¥¥ 春節明顯上漲</td><td data-l="適合">想把初一晚上吃好逛滿</td></tr>'
   +'<tr><td data-l="區域"><span class="rank">推薦 3</span><b>廈門站／湖里</b><br>殿前夜市、SM 廣場一帶</td><td data-l="優點">本地生活圈：殿前夜市、明發夜宵、SM 廣場；去五通碼頭與廈門站都折衷</td><td data-l="缺點">離老城景點與廈門北站都不算近，晚上逛街選擇以夜市為主</td><td data-l="價格帶">¥¥ 相對實在</td><td data-l="適合">想體驗本地夜市、預算優先</td></tr>'
   +'<tr><td data-l="區域"><span class="rank">推薦 1</span><b>集美學村／石鼓路</b></td><td data-l="優點">學生價小吃、學村與十里長堤散步舒服；離廈門北站近，初二搭動車去雲霄最從容</td><td data-l="缺點">進島去八市／中山路要搭地鐵約 40 分鐘；初一小店可能休息</td><td data-l="價格帶">¥–¥¥ 三區最便宜</td><td data-l="適合">重視初二動線與性價比（本行程首選）</td></tr>'
   +'</tbody></table>'
-  +'<div class="warn"><strong>推薦理由：</strong>這趟重點是探親與本地逛吃，廈門只停一晚。住集美，初一下午逛學村＋石鼓路吃學生價小吃，初二早上輕鬆到廈門北站搭動車；想吃八市與中山路，就改住思明老城，但要接受春節高房價與初二跨海趕車。五通碼頭到集美車程約 35–45 分鐘（估算），到思明老城約 30–40 分鐘，差異不大。</div>'
+  +'<div class="warn"><strong>首選集美：</strong>石鼓路學生價小吃，初二到廈門北站最從容。想吃八市、中山路改住思明，但房價高、初二要跨海趕車。五通到集美約 35–45 分、到思明約 30–40 分（估算）。</div>'
   +'<h3>訂房檢查清單</h3><table><tbody>'
   +'<tr><td>先確認 2/6 船班抵達五通的時間，再決定住宿區域與當晚行程</td></tr>'
   +'<tr><td>選可免費取消的方案，春節行程變數多</td></tr>'
@@ -168,7 +166,7 @@ function stayHTML(){
   +'</tbody></table>';
 }
 function transportHTML(){
-  return '<h2>交通</h2><p class="lede">骨幹：松山 → 金門 →（船）廈門五通 →（動車）雲霄站 → 竹港村。周邊半日／一日遊以自駕、包車或叫車估算，春節車流大，車程都要加緩衝。</p>'
+  return '<h2>交通</h2><p class="lede">松山 → 金門 → 船到五通 → 動車到雲霄站 → 竹港村。春節車程都加緩衝。</p>'
   +'<table><thead><tr><th>路段</th><th>方式</th><th>時間（估算）</th><th>提醒</th></tr></thead><tbody>'
   +'<tr><td data-l="路段">松山 → 金門</td><td data-l="方式">國內線航班</td><td data-l="時間">2/6 08:00 起飛，飛行約 1 小時</td><td data-l="提醒">春節機位熱門，提早訂票與報到</td></tr>'
   +'<tr><td data-l="路段">金門機場 → 水頭碼頭</td><td data-l="方式">計程車／接駁</td><td data-l="時間">約 20–30 分鐘</td><td data-l="提醒">預留提領行李時間，船班銜接不要抓太緊</td></tr>'
@@ -183,32 +181,79 @@ function transportHTML(){
   +'</tbody></table>'
   +'<div class="warn">證件提醒：小三通與動車訂票需要的證件（台胞證等）出發前逐一確認效期；春節期間碼頭與車站人潮大，重要銜接都提早到。</div>';
 }
-function goCat(cat,scroll){
-  state.cat=cat;render();
-  if(scroll)document.getElementById("main").scrollIntoView({block:"start"});
+function clearFilterInputs(){
+  ["q","fRegion","fType","fAud","fPrice","fDur","fDrive"].forEach(function(id){document.getElementById(id).value="";});
+}
+function scrollToMain(){
+  var main=document.getElementById("main"),tabs=document.getElementById("tabs");
+  main.style.scrollMarginTop=(tabs.offsetHeight+14)+"px";
+  main.scrollIntoView({block:"start"});
+}
+function isSectionWithSubs(cat){
+  return SECTIONS.some(function(s){return s.id===cat&&s.subs.length;});
+}
+/* 選定分類（子項或無子項的第一層）：捲到內容，導覽收合 */
+function goCat(cat){
+  clearFilterInputs();
+  state.cat=cat;
+  state.navOpen=isSectionWithSubs(cat);
+  render();
+  scrollToMain();
+}
+/* 點第一層：有子分類的只展開／收合子分類，不跳轉，讓使用者先細選 */
+function topClick(id){
+  var sec=sectionOf(id);
+  if(!sec.subs.length){goCat(id);return;}
+  if(sectionOf(state.cat).id===id){
+    state.navOpen=!state.navOpen;
+    buildNav();
+    return;
+  }
+  clearFilterInputs();
+  state.cat=id;
+  state.navOpen=true;
+  render();
 }
 function buildNav(){
   var sec=sectionOf(state.cat);
   var html='<div class="topnav" role="group" aria-label="行程分類">';
   SECTIONS.forEach(function(s){
-    html+='<button type="button" data-top="'+s.id+'" aria-pressed="'+(s.id===sec.id)+'"><b>'+esc(s.label)+'</b><span>'+esc(s.sub)+'</span></button>';
+    var cur=s.id===sec.id;
+    var chev=s.subs.length?'<span class="chev" aria-hidden="true">'+(cur&&state.navOpen?"▴":"▾")+"</span>":"";
+    html+='<button type="button" data-top="'+s.id+'" aria-pressed="'+cur+'"'
+      +(s.subs.length?' aria-expanded="'+(cur&&state.navOpen)+'"':"")
+      +'><b>'+esc(s.label)+chev+'</b><span class="subdesc">'+esc(s.sub)+'</span></button>';
   });
   html+="</div>";
-  if(sec.subs.length){
-    html+='<div class="subnav" role="group" aria-label="'+esc(sec.label)+'子分類"><span class="sublabel">'+esc(sec.label)+'裡面：</span>';
+  if(sec.subs.length&&state.navOpen){
+    html+='<div class="subnav" role="group" aria-label="'+esc(sec.label)+'子分類">';
     sec.subs.forEach(function(cat){
       var n=cat==="xm-stay"?"3區":CARDS.filter(function(c){return inCat(c,cat);}).length;
-      html+='<button type="button" data-sub="'+cat+'" aria-pressed="'+(cat===state.cat)+'">'+esc(catLabel(cat))+'<span class="n">'+n+'</span></button>';
+      html+='<button type="button" data-sub="'+cat+'" aria-pressed="'+(cat===state.cat)+'"><span>'+esc(catLabel(cat))+'</span><span class="n">'+n+'</span></button>';
     });
     html+="</div>";
+  }else if(sec.subs.length){
+    var curLabel=state.cat===sec.id?sec.label:sec.label+" › "+catLabel(state.cat);
+    html+='<div class="navsummary"><span>'+esc(curLabel)+'</span><button type="button" id="navToggle">'
+      +(state.cat===sec.id?"選分類":"換分類")+' ▾</button></div>';
   }
   var tabs=document.getElementById("tabs");
   tabs.innerHTML=html;
-  tabs.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.top,false);});});
-  tabs.querySelectorAll("[data-sub]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.sub,true);});});
+  tabs.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){topClick(b.dataset.top);});});
+  tabs.querySelectorAll("[data-sub]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.sub);});});
+  var toggle=document.getElementById("navToggle");
+  if(toggle)toggle.addEventListener("click",function(){state.navOpen=true;buildNav();});
+}
+function updateFilterStatus(){
+  var f=filters(),active=!!anyFilter(f);
+  var n=active?CARDS.filter(function(c){return match(c,f);}).length:0;
+  document.getElementById("filterStatus").textContent=active?"找到 "+n+" 張":"";
+  document.getElementById("jumpResults").classList.toggle("hidden",!active);
+  document.getElementById("clearFilters").classList.toggle("hidden",!active);
 }
 function render(){
   buildNav();
+  updateFilterStatus();
   if(anyFilter(filters())){renderCards(state.cat);return;}
   if(state.cat==="overview"){document.getElementById("main").innerHTML=overviewHTML();bindOverview();}
   else if(state.cat==="transport"){document.getElementById("main").innerHTML=transportHTML();}
@@ -217,7 +262,7 @@ function render(){
   else renderCards(state.cat);
 }
 function bindGo(){
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go,true);});});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go);});});
 }
 function bindOverview(){
   bindGo();
@@ -233,16 +278,16 @@ function calc(){
   document.getElementById("calcOut").innerHTML="若五通 <b>"+fmt(boat)+"</b> 開船、車程 "+drive+" 分鐘、提前 "+buf+" 分鐘通關：<b>最晚 "+fmt(leave)+" 從竹港村出發</b>。春節塞車風險高，建議再提早 30 分鐘。";
 }
 var QUICK={
- afternoon:{label:"只剩一下午（近程優先）",pick:function(c){return c.drive<=35&&c.d!=="full"&&c.r!=="廈門";}},
- snack:{label:"想吃便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市")&&c.r!=="廈門";}},
- drink:{label:"想喝飲料／瑞幸（以竹港村為起點，近的先；廈門的在廈門行程飲料店）",pick:function(c){return isDrink(c)&&c.r!=="廈門";},
+ afternoon:{label:"只剩一下午（近的先）",pick:function(c){return c.drive<=35&&c.d!=="full"&&c.r!=="廈門";}},
+ snack:{label:"便宜小吃（近的先）",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市")&&c.r!=="廈門";}},
+ drink:{label:"飲料／瑞幸（近的先）",pick:function(c){return isDrink(c)&&c.r!=="廈門";},
    sort:function(x,y){var rx=x.n.indexOf("瑞幸")>=0?0:1,ry=y.n.indexOf("瑞幸")>=0?0:1;return x.drive-y.drive||rx-ry;}},
- market:{label:"想逛市場挖寶",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨")&&c.r!=="廈門";}},
- sea:{label:"想看海",pick:function(c){return (c.t==="景觀"||c.t==="自然")&&c.r!=="廈門";}},
+ market:{label:"市場挖寶（近的先）",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨")&&c.r!=="廈門";}},
+ sea:{label:"看海（近的先）",pick:function(c){return (c.t==="景觀"||c.t==="自然")&&c.r!=="廈門";}},
  rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="超市"||c.t==="超商"||c.t==="溫泉"||isDrink(c);}},
- cheap:{label:"便宜餐廳／螺螄粉・肉夾饃・水煎包・烤串（以竹港村為起點，廈門的在廈門行程）",pick:function(c){return c.p<=2&&c.r!=="廈門"&&(c.t==="餐廳"||/螺螄粉|肉夾饃|水煎包|生煎|烤串|燒烤|四果湯|浮棗/.test(c.n+c.desc));}},
- super:{label:"逛超市／超商（以竹港村為起點，近的先）",pick:function(c){return (c.t==="超市"||c.t==="超商")&&c.r!=="廈門";}},
- newplace:{label:"沒去過的新地方（周邊一日遊，車程由近到遠）",pick:function(c){return c.cat==="zz-around";}}
+ cheap:{label:"便宜餐廳・螺螄粉・烤串（近的先）",pick:function(c){return c.p<=2&&c.r!=="廈門"&&(c.t==="餐廳"||/螺螄粉|肉夾饃|水煎包|生煎|烤串|燒烤|四果湯|浮棗/.test(c.n+c.desc));}},
+ super:{label:"超市／超商（近的先）",pick:function(c){return (c.t==="超市"||c.t==="超商")&&c.r!=="廈門";}},
+ newplace:{label:"沒去過的新地方（由近到遠）",pick:function(c){return c.cat==="zz-around";}}
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -250,11 +295,18 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
     var list=CARDS.filter(q.pick).sort(q.sort||function(x,y){return x.drive-y.drive;}).slice(0,4);
     document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，建議路線（由近到遠）：</p><ol>"
       +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋</a></li>';}).join("")
-      +"</ol><p class='count'>出發前用高德確認春節營業；下午出門建議挑前 2–3 站，傍晚回村陪家人。</p>";
+      +"</ol><p class='count'>出發前用高德確認春節營業。</p>";
   });
 });
+document.getElementById("filterToggle").addEventListener("click",function(){
+  var panel=document.getElementById("filterPanel");
+  var open=panel.classList.toggle("hidden")===false;
+  this.setAttribute("aria-expanded",open);
+  this.textContent=open?"篩選 ▴":"篩選 ▾";
+});
+document.getElementById("jumpResults").addEventListener("click",scrollToMain);
 document.getElementById("clearFilters").addEventListener("click",function(){
-  ["q","fRegion","fType","fAud","fPrice","fDur","fDrive"].forEach(function(id){document.getElementById(id).value="";});
+  clearFilterInputs();
   document.getElementById("quickOut").innerHTML="";
   render();
 });
