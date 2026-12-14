@@ -35,7 +35,7 @@ function gaode(c){
 function gmapsCard(c){
   var co=(typeof COORDS!=="undefined")?COORDS[c.n]:null;
   if(co) return "https://www.google.com/maps/search/?api=1&query="+co[0]+","+co[1];
-  return gmapsCard(c);
+  return gmaps(c.q);
 }
 function xhs(q){return "https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent(cleanQ(q));}
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
