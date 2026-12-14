@@ -1,5 +1,5 @@
 /* 金廈小三通旅遊企劃 — 內容資料
-   CATS：分類分頁；SPRING_*：春節營業風險文案；CARDS：93 張卡片
+   CATS：分類分頁；SPRING_*：春節營業風險文案；CARDS：92 張卡片
    改推薦清單只要改這裡，不用動 app.js。欄位說明見 README「檔案結構」。 */
 "use strict";
 var CATS=[
@@ -8,14 +8,29 @@ var CATS=[
  ["chains","零食・挖寶連鎖"],["nature","自然景觀"],["transport","交通"]
 ];
 
-/* 導覽列兩層結構：第一層先選「想做什麼」，第二層再選地區／主題，避免十個分類擠成一排。
-   每組 [id, 顯示名稱, 一句話說明, [子分類 id...]]，子分類名稱查 CATS。 */
+/* 導覽列：先分廈門／漳州兩大行程，點開底下再分各種推薦。
+   NAV_GROUPS 每組 [id, 顯示名稱, 一句話說明]；PAGES 是各子分類頁面：
+   special 為特殊頁（overview/stay/transport），其餘以 cat＋regions 篩 CARDS。 */
 var NAV_GROUPS=[
- ["plan","總覽","行程骨幹與回程倒推",["overview"]],
- ["places","依地區逛","住哪一晚、去哪一圈，就看哪一區",["xiamen","yunxiao","chendai","dongshan","zhangzhou"]],
- ["eat","吃喝挖寶","飲料、零食與連鎖店",["drinks","chains"]],
- ["nature","自然景觀","海、山、紅樹林",["nature"]],
- ["move","住宿交通","廈門住哪、怎麼移動",["stay","transport"]]
+ ["plan","總覽行程","2/6–2/14 骨幹與回程倒推"],
+ ["xiamen","廈門行程","初一住一晚：住宿、市場夜市、飲料挖寶"],
+ ["zhangzhou","漳州行程","初二後以竹港村為基地：雲霄、陳岱、東山、古城"],
+ ["move","交通","小三通、動車與回程銜接"]
+];
+var PAGES=[
+ {id:"overview",label:"總覽行程",group:"plan",special:"overview"},
+ {id:"xm-stay",label:"住宿推薦",group:"xiamen",special:"stay"},
+ {id:"xm-food",label:"市場・小吃・夜市",group:"xiamen",cat:"xiamen"},
+ {id:"xm-drinks",label:"飲料店",group:"xiamen",cat:"drinks",regions:["廈門"]},
+ {id:"xm-chains",label:"零食・挖寶・餐廳",group:"xiamen",cat:"chains",regions:["廈門","多地"]},
+ {id:"zz-yunxiao",label:"雲霄縣城",group:"zhangzhou",cat:"yunxiao"},
+ {id:"zz-chendai",label:"陳岱",group:"zhangzhou",cat:"chendai"},
+ {id:"zz-dongshan",label:"東山島",group:"zhangzhou",cat:"dongshan"},
+ {id:"zz-ancient",label:"漳州古城",group:"zhangzhou",cat:"zhangzhou"},
+ {id:"zz-drinks",label:"飲料店",group:"zhangzhou",cat:"drinks",regions:["雲霄","陳岱","東山島","漳州"]},
+ {id:"zz-chains",label:"零食・挖寶・餐廳",group:"zhangzhou",cat:"chains",regions:["雲霄","漳州","多地"]},
+ {id:"zz-nature",label:"自然景觀",group:"zhangzhou",cat:"nature"},
+ {id:"transport",label:"交通",group:"move",special:"transport"}
 ];
 /* 卡片欄位: n名稱 r地區 cat分類 t類型 a:local/mixed/tourist p價格1-3 d:short/half/full
    drive分鐘(估算) driveTxt車程說明 desc說明 tip提醒 spring春節風險 q高德搜尋詞 */
@@ -94,7 +109,6 @@ var CARDS=[
 {n:"MINISO 名創優品（雲霄復興西路店）",r:"雲霄",cat:"chains",t:"挖寶店",a:"local",p:1,d:"short",drive:30,driveTxt:"雲陵鎮復興西路，竹港村出發約 25–35 分鐘",desc:"門市資料顯示雲霄縣城有 MINISO，資料年份較舊，出發前用高德確認是否仍在營業。挖寶小物、IP 聯名、生活用品價格親民。",tip:"跟姑奶奶寶樓店同在復興西路一帶，可排同一趟。",spring:SPRING_L,q:"MINISO名创优品 云霄复兴西路"},
 {n:"MINISO 名創優品（漳州新華西路店）",r:"漳州",cat:"chains",t:"挖寶店",a:"local",p:1,d:"short",drive:100,driveTxt:"芗城區新華西路，古城步行範圍",desc:"古城一日遊順路挖寶，印象匯、世紀廣場一帶也有分店。比古城文創店便宜很多。",tip:"買小禮物給家人，這裡比景區商店划算。",spring:SPRING_L,q:"MINISO名创优品 漳州新华西路"},
 {n:"MINISO 名創優品（廈門中山路／SM 店）",r:"廈門",cat:"chains",t:"挖寶店",a:"mixed",p:1,d:"short",drive:15,driveTxt:"中山路步行街或 SM 城市廣場",desc:"初一在廈門就能先逛一輪，門市大、品項全。住思明去中山路店，住湖里去 SM 店。",tip:"春節商場照常營業，是最穩的挖寶行程。",spring:SPRING_L,q:"MINISO名创优品 厦门中山路"},
-{n:"蜜雪冰城／古茗（雲霄縣城）",r:"雲霄",cat:"chains",t:"飲料",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城多家分店，竹港村出發約 25–35 分鐘",desc:"雲霄縣城茶飲密度很高，蜜雪冰城與古茗各有十家左右。便宜大杯，逛縣城時隨手一杯，是本地年輕人的日常。",tip:"春節部分門市休息，挑有開的就好，不用專程找。",spring:SPRING_M,q:"蜜雪冰城 云霄县"},
 {n:"德克士（雲霄店）",r:"雲霄",cat:"chains",t:"餐廳",a:"local",p:2,d:"short",drive:30,driveTxt:"縣城，竹港村出發約 25–35 分鐘",desc:"縣城連鎖速食，手槍腿是招牌，評價不錯。想換口味或帶小朋友吃飯時的備案。",tip:"春節營業未查證，先用高德確認。",spring:SPRING_L,q:"德克士 云霄店"},
 /* 自然 */
 {n:"漳江口紅樹林國家級自然保護區",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:25,driveTxt:"東廈鎮漳江入海口，竹港村出發約 20–30 分鐘（估算）",desc:"北回歸線以北面積最大的天然紅樹林，國際重要濕地，水鳥兩百多種。離竹港村很近，是家門口的世界級自然景觀，適合清晨或傍晚看鳥。",tip:"保護區參觀方式與開放範圍出發前查公告；帶望遠鏡更值。",spring:SPRING_L,q:"漳江口红树林国家级自然保护区"},

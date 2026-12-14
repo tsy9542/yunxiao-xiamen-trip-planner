@@ -2,7 +2,7 @@
    搜尋與篩選、卡片渲染、總覽／住宿／交通頁、臨時想出門快速組合、回程倒推計算。
    依賴 js/data.js 的 CATS 與 CARDS，載入順序：data.js → app.js。 */
 "use strict";
-var state={group:"plan",cat:"overview"};
+var state={group:"plan",page:"overview"};
 var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客愛去"};
 var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
@@ -32,21 +32,28 @@ function match(c,f){
   return true;
 }
 function anyFilter(f){return f.q||f.region||f.type||f.aud||f.price||f.dur||f.drive;}
-var CATLEDE={
- xiamen:"初一在廈門只有大半天到一晚：先吃市場與夜市，觀光客景點都標了標籤，自己取捨。住哪一區決定晚上去哪個夜市，見「廈門住宿」。",
- yunxiao:"縣城是離竹港村最近的逛吃圈：水面早餐、威惠廟夜市、老街散步，半日就能來回，下午回村陪家人剛好。",
- chendai:"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服。",
- dongshan:"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的。",
- zhangzhou:"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊。",
- drinks:"瑞幸、蜜雪、古茗到處都有，雲霄縣城就有 8 家瑞幸；本地品牌快樂番薯、茵菲樂、壺見與四果湯、片仔癀草甘蔗汁才是台灣喝不到的。門店數為公開資料整理約數。",
- chains:"零食店、MINISO、海底撈的實際門市狀況：查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
- nature:"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。"
+var PAGELEDE={
+ "xm-food":"初一在廈門只有大半天到一晚：先吃市場與夜市，觀光客景點都標了標籤，自己取捨。住哪一區決定晚上去哪個夜市，見「住宿推薦」。",
+ "xm-drinks":"廈門是瑞幸的總部，全市約 400 家；本地品牌快樂番薯、八婆婆燒仙草、壺見才是台灣喝不到的。門店數為公開資料整理約數。",
+ "xm-chains":"初一晚上想吃海底撈、逛 MINISO 或買零食都在這裡；好想來、趙一鳴、糖巢在廈門與漳州都找得到。",
+ "zz-yunxiao":"縣城是離竹港村最近的逛吃圈：水面早餐、威惠廟夜市、老街散步，半日就能來回，下午回村陪家人剛好。",
+ "zz-chendai":"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服。",
+ "zz-dongshan":"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的。",
+ "zz-ancient":"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊。",
+ "zz-drinks":"雲霄縣城就有 8 家瑞幸，古茗 12 家、蜜雪 11 家；茵菲樂、四果湯、片仔癀草甘蔗汁是在地味。門店數為公開資料整理約數。",
+ "zz-chains":"零食店、MINISO、海底撈在雲霄與漳州的實際門市狀況：查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
+ "zz-nature":"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。"
 };
-function renderCards(cat){
-  var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(anyFilter(f)||c.cat===cat);});
-  var title=anyFilter(f)?"搜尋／篩選結果（全站）":CATS.filter(function(x){return x[0]===cat;})[0][1];
+function pageCards(page){
+  return CARDS.filter(function(c){
+    return c.cat===page.cat&&(!page.regions||page.regions.indexOf(c.r)>=0);
+  });
+}
+function renderCards(page){
+  var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(anyFilter(f)||pageCards(page).indexOf(c)>=0);});
+  var title=anyFilter(f)?"搜尋／篩選結果（全站）":page.label;
   var html="<h2>"+esc(title)+"</h2>";
-  if(!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
+  if(!anyFilter(f)&&PAGELEDE[page.id]) html+='<p class="lede">'+PAGELEDE[page.id]+"</p>";
   html+='<p class="count">共 '+list.length+' 張卡片。觀光客愛去的都已加標籤，價格與車程為概念估算。</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
   else html+='<div class="grid">'+list.map(cardHTML).join("")+"</div>";
@@ -57,10 +64,10 @@ function overviewHTML(){
   +'<div class="route" aria-label="路線示意">'
   +'<button class="node" data-go="transport"><b>松山機場</b><span>2/6 08:00 起飛</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="transport"><b>金門水頭</b><span>轉小三通船</span></button><span class="arrow">→</span>'
-  +'<button class="node" data-go="xiamen"><b>廈門五通</b><span>2/6 住一晚</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="xm-food"><b>廈門五通</b><span>2/6 住一晚</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="transport"><b>廈門北站</b><span>2/7 動車</span></button><span class="arrow">→</span>'
-  +'<button class="node" data-go="yunxiao"><b>雲霄站</b><span>接駁回村</span></button><span class="arrow">→</span>'
-  +'<button class="node" data-go="chendai"><b>竹港村</b><span>探親基地</span></button></div>'
+  +'<button class="node" data-go="zz-yunxiao"><b>雲霄站</b><span>接駁回村</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="zz-chendai"><b>竹港村</b><span>探親基地</span></button></div>'
   +'<p class="count">路線示意（非比例地圖），點節點跳到對應分類；實際導航請用卡片的高德連結。</p>'
   +'<table><thead><tr><th>日期</th><th>安排</th><th>重點</th></tr></thead><tbody>'
   +'<tr><td data-l="日期"><b>2/6（六）初一</b></td><td data-l="安排">08:00 松山飛金門 → 水頭搭船到廈門五通 → 入住廈門。下午：八市／七市或集美學村＋石鼓路；晚上：夜市或海底撈（先訂位）</td><td data-l="重點">船班表未公布，先確認再訂住宿區域；初一小店多休息，夜市與商場最穩</td></tr>'
@@ -116,13 +123,10 @@ function transportHTML(){
   +'</tbody></table>'
   +'<div class="warn">證件提醒：小三通與動車訂票需要的證件（台胞證等）出發前逐一確認效期；春節期間碼頭與車站人潮大，重要銜接都提早到。</div>';
 }
-function goCat(cat){
-  state.cat=cat;
-  NAV_GROUPS.forEach(function(g){if(g[3].indexOf(cat)>=0)state.group=g[0];});
-  render();
+function curPage(){return PAGES.filter(function(p){return p.id===state.page;})[0];}
+function goPage(id){
+  state.page=id;state.group=curPage().group;render();
 }
-function catLabel(cat){var f=CATS.filter(function(x){return x[0]===cat;});return f.length?f[0][1]:cat;}
-function catCount(cat){return CARDS.filter(function(c){return c.cat===cat;}).length;}
 function renderNav(){
   var groups=document.getElementById("groupTabs"),subs=document.getElementById("subTabs");
   groups.innerHTML="";subs.innerHTML="";
@@ -130,30 +134,35 @@ function renderNav(){
     var b=document.createElement("button");b.type="button";b.dataset.group=g[0];
     b.setAttribute("aria-pressed",g[0]===state.group?"true":"false");
     b.innerHTML="<b>"+esc(g[1])+"</b><span>"+esc(g[2])+"</span>";
-    b.addEventListener("click",function(){state.group=g[0];state.cat=g[3][0];render();});
+    b.addEventListener("click",function(){
+      state.group=g[0];
+      state.page=PAGES.filter(function(p){return p.group===g[0];})[0].id;
+      render();
+    });
     groups.appendChild(b);
   });
-  var cur=NAV_GROUPS.filter(function(g){return g[0]===state.group;})[0];
-  if(cur[3].length<2){subs.hidden=true;return;}
+  var pages=PAGES.filter(function(p){return p.group===state.group;});
+  if(pages.length<2){subs.hidden=true;return;}
   subs.hidden=false;
-  cur[3].forEach(function(cat){
-    var b=document.createElement("button");b.type="button";b.dataset.cat=cat;
-    b.setAttribute("aria-pressed",cat===state.cat?"true":"false");
-    var n=catCount(cat);
-    b.innerHTML=esc(catLabel(cat))+(n?' <span class="n">'+n+"</span>":"");
-    b.addEventListener("click",function(){state.cat=cat;render();});
+  pages.forEach(function(page){
+    var b=document.createElement("button");b.type="button";b.dataset.page=page.id;
+    b.setAttribute("aria-pressed",page.id===state.page?"true":"false");
+    var n=page.special?0:pageCards(page).length;
+    b.innerHTML=esc(page.label)+(n?' <span class="n">'+n+"</span>":"");
+    b.addEventListener("click",function(){state.page=page.id;render();});
     subs.appendChild(b);
   });
 }
 function render(){
   renderNav();
-  if(state.cat==="overview"&&!anyFilter(filters())){document.getElementById("main").innerHTML=overviewHTML();bindOverview();}
-  else if(state.cat==="stay"&&!anyFilter(filters())){document.getElementById("main").innerHTML=stayHTML();}
-  else if(state.cat==="transport"&&!anyFilter(filters())){document.getElementById("main").innerHTML=transportHTML();}
-  else renderCards(state.cat);
+  var page=curPage();
+  if(page.special==="overview"&&!anyFilter(filters())){document.getElementById("main").innerHTML=overviewHTML();bindOverview();}
+  else if(page.special==="stay"&&!anyFilter(filters())){document.getElementById("main").innerHTML=stayHTML();}
+  else if(page.special==="transport"&&!anyFilter(filters())){document.getElementById("main").innerHTML=transportHTML();}
+  else renderCards(page);
 }
 function bindOverview(){
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go);window.scrollTo(0,0);});});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goPage(b.dataset.go);window.scrollTo(0,0);});});
   ["boatTime","driveMin","bufferMin"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",calc);});
   calc();
 }
