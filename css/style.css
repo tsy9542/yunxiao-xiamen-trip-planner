@@ -1,14 +1,10 @@
 /* 金廈小三通旅遊企劃 — 全部樣式（米白底＋深墨綠＋紅磚、手機導覽、卡片） */
 :root{
+  color-scheme:light;
   --bg:#faf6ee; --panel:#fffdf8; --panel2:#f1e8d8; --ink:#2b2a24; --muted:#6f6a5c;
   --line:#e2d7c3; --accent:#1d5c4d; --accent-ink:#fffdf8; --brick:#b4502e; --gold:#9a7414;
   --local:#1d5c4d; --tourist:#b4502e; --mixed:#8a6414; --warn-bg:#fdf0dc; --warn-ink:#7a5410;
   --chip:#f3ecdd; --shadow:0 1px 3px rgba(90,70,40,.10);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#1c1a16;--panel:#26231d;--panel2:#322e26;--ink:#f2ecdf;--muted:#b8ae9a;--line:#454034;
-  --accent:#4db894;--accent-ink:#14201b;--brick:#e08a63;--gold:#d9b45c;--local:#6fd3ab;--tourist:#e08a63;--mixed:#d9b45c;
-  --warn-bg:#38300f;--warn-ink:#e8c87a;--chip:#353126;--shadow:none;}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
