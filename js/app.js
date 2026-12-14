@@ -87,6 +87,14 @@ var CATLEDE={
  "zz-shop":"好想來、趙一鳴、糖巢、MINISO 與挖寶小店，依地區分段。",
  "zz-nature":"紅樹林、烏山與海岸線。2 月海邊風大，散步看景剛好；登山先查天氣。",
  "xm-outer":"同安、大嶝、海滄等島外探索。初一只有一晚先收藏，下次多留半天再去。",
+ "xm-sight-temple":"南普陀、胡里山炮台等古蹟寺廟。",
+ "xm-sight-nature":"植物園、海灣、濕地與公園，散步看海。",
+ "xm-sight-museum":"博物館、科技館、樂園，多數週一閉館先看公休。",
+ "xm-sight-street":"老街、學村、市場與夜市，逛街型景點。",
+ "zz-sight-temple":"威惠廟、陳政墓園、土樓古堡等古蹟寺廟。",
+ "zz-sight-nature":"將軍山、紅樹林、海灣、溫泉與田園。",
+ "zz-sight-museum":"博物館、科技館、華僑展館，多數週一閉館。",
+ "zz-sight-street":"古城老街、古村、市場與夜市，逛街型景點。",
  "zz-around":"漳浦、詔安、石碼、泉州、潮汕等新地方。挑一條排進 2/10–2/12，不要全塞。"
 };
 var TYPE_GROUPS=[
@@ -155,6 +163,10 @@ var SUBDESC={
  "zz-super":"永輝、恒晟、大潤發、超商",
  "zz-shop":"零食連鎖、MINISO、挖寶",
  "zz-nature":"紅樹林、烏山、海岸濕地",
+ "xm-sight-temple":"南普陀、炮台、古蹟","xm-sight-nature":"植物園、海灣、公園",
+ "xm-sight-museum":"博物館、科技館、樂園","xm-sight-street":"老街、市場、夜市",
+ "zz-sight-temple":"威惠廟、墓園、土樓","zz-sight-nature":"將軍山、紅樹林、海灣",
+ "zz-sight-museum":"博物館、華僑展館","zz-sight-street":"古城、古村、市場夜市",
  "zz-around":"漳浦、詔安、石碼、泉州、潮汕"
 };
 function sectionHTML(secId){

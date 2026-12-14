@@ -10,18 +10,24 @@ var CATS=[
  ["overview","總覽行程"],["transport","交通"],
  ["xm-stay","住宿推薦"],["xm-food","市場・夜市"],["xm-cheap","平價小吃・餐廳"],["xm-school","校門前小吃"],
  ["xm-drinks","飲料店"],["xm-super","超市・超商"],["xm-shop","零食・挖寶"],["xm-outer","島外探索"],
+ ["xm-sight-temple","古蹟・寺廟"],["xm-sight-nature","山海・公園"],["xm-sight-museum","博物館・樂園"],["xm-sight-street","老街・市場夜市"],
  ["zz-yunxiao","雲霄縣城"],["zz-chendai","陳岱"],["zz-dongshan","東山島"],["zz-gucheng","漳州古城"],["zz-around","周邊一日遊"],
  ["zz-market","市場・夜市"],["zz-cheap","平價小吃・餐廳"],["zz-school","校門前小吃"],
- ["zz-drinks","飲料店"],["zz-super","超市・超商"],["zz-shop","零食・挖寶"],["zz-nature","自然景觀"]
+ ["zz-drinks","飲料店"],["zz-super","超市・超商"],["zz-shop","零食・挖寶"],["zz-nature","自然景觀"],
+ ["zz-sight-temple","古蹟・寺廟"],["zz-sight-nature","山海・自然"],["zz-sight-museum","博物館・展館"],["zz-sight-street","老街・市場夜市"]
 ];
 var SECTIONS=[
  {id:"overview",label:"總覽行程",sub:"9 天骨幹先看這裡",subs:[]},
  {id:"xiamen-trip",label:"廈門行程",sub:"初一住一晚",
-  subs:["xm-stay","xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop","xm-outer"]},
+  subs:["xm-stay","xm-sight-temple","xm-sight-nature","xm-sight-museum","xm-sight-street","xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop","xm-outer"],
+  groups:[["景點",["xm-sight-temple","xm-sight-nature","xm-sight-museum","xm-sight-street","xm-outer"]],
+          ["吃喝買",["xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop"]],
+          ["住宿",["xm-stay"]]]},
  {id:"zhangzhou-trip",label:"漳州行程",sub:"初二後以竹港村為基地",
-  subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around","zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop","zz-nature"],
+  subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around","zz-sight-temple","zz-sight-nature","zz-sight-museum","zz-sight-street","zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop"],
   groups:[["依地區",["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around"]],
-          ["依主題",["zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop","zz-nature"]]]},
+          ["景點依性質",["zz-sight-temple","zz-sight-nature","zz-sight-museum","zz-sight-street"]],
+          ["吃喝買",["zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop"]]]},
  {id:"transport",label:"交通",sub:"船班・動車・接駁",subs:[]}
 ];
 var ZZ_REGIONS=["雲霄","陳岱","東山島","漳州"];
@@ -31,6 +37,14 @@ function isCheap(c){return ["小吃","餐廳","小吃街區"].indexOf(c.t)>=0;}
 function isSchool(c){return /校門|學生街|學村|中學|師大|大學|職校/.test(c.n+c.desc);}
 function isSuper(c){return c.t==="超市"||c.t==="超商";}
 function isShop(c){return ["零食店","挖寶店","便宜百貨"].indexOf(c.t)>=0;}
+function sightKind(c){
+  var t=c.n+c.desc;
+  if(["景觀","街區","自然","溫泉"].indexOf(c.t)<0&&!isMarket(c))return null;
+  if(/博物館|科技館|美術館|紀念館|展示中心|人文館|探索中心|動物王國|海底世界|方特|影視城|樂園|圖書館|書院/.test(t))return "museum";
+  if(/寺|廟|宮|庵|祠|墓|遺址|古蹟|炮台|土樓|古堡|堡|樓$|塔|石刻|碑/.test(c.n))return "temple";
+  if(isMarket(c)||/老街|古城|古村|街區|巷|學村|漁村|小鎮|村落|老城|步行街|商圈/.test(t))return "street";
+  return "nature";
+}
 function inCat(c,cat){
   var zz=ZZ_REGIONS.indexOf(c.r)>=0, xm=c.r==="廈門"||c.r==="多地";
   switch(cat){
@@ -51,6 +65,14 @@ function inCat(c,cat){
     case "zz-super": return (zz||c.r==="多地")&&isSuper(c);
     case "zz-shop": return (zz||c.r==="多地")&&isShop(c);
     case "zz-nature": return c.cat==="nature";
+    case "xm-sight-temple": return c.r==="廈門"&&sightKind(c)==="temple";
+    case "xm-sight-nature": return c.r==="廈門"&&sightKind(c)==="nature";
+    case "xm-sight-museum": return c.r==="廈門"&&sightKind(c)==="museum";
+    case "xm-sight-street": return c.r==="廈門"&&sightKind(c)==="street";
+    case "zz-sight-temple": return zz&&sightKind(c)==="temple";
+    case "zz-sight-nature": return zz&&sightKind(c)==="nature";
+    case "zz-sight-museum": return zz&&sightKind(c)==="museum";
+    case "zz-sight-street": return zz&&sightKind(c)==="street";
     case "xm-outer": return c.cat==="xm-outer";
     case "zz-around": return c.cat==="zz-around";
     default: return c.cat===cat;
