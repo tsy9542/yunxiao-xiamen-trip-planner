@@ -32,15 +32,22 @@ function match(c,f){
 }
 function anyFilter(f){return f.q||f.region||f.type||f.aud||f.price||f.dur||f.drive;}
 var CATLEDE={
- "xm-food":"初一只有大半天到一晚，先吃市場與夜市；住哪區決定去哪個夜市（見住宿推薦）。",
+ "xm-food":"八市、七市與各夜市。住哪區決定去哪個夜市（見住宿推薦）。",
+ "xm-cheap":"螺螄粉、肉夾饃、水煎包、烤串等平價小吃與餐廳。",
+ "xm-school":"集美學村、廈大、一中周邊，學生價。",
+ "xm-super":"永輝、沃爾瑪、盒馬、見福等，初一多半照常。",
  "xm-drinks":"瑞幸先喝，再試福建本土的一樹一葉、壺見。春節先在小程序下單再去拿。",
- "xm-shop":"便宜餐廳、超市超商、零食與 MINISO。初一商場超市多半照常，最穩；想吃螺螄粉等直接用上方搜尋。",
+ "xm-shop":"零食連鎖、MINISO 與挖寶小店。",
  "zz-yunxiao":"離竹港村最近的逛吃圈，半日來回，下午回村剛好。飲料與餐廳也在這頁。",
  "zz-chendai":"離家最近、價格最親民。沒行程的日子來晃半天；飲料只查證到蜜雪冰城。",
  "zz-dongshan":"探望大阿姨順路玩：市場吃小吃，海灘挑免費、人少的，避開景區高價。",
  "zz-gucheng":"古城逛氛圍，吃東西走出古城去市場。車程約 1.5 小時，排一日遊。",
  "zz-drinks":"依雲霄、陳岱、東山、古城分段。瑞幸三地都有，茵菲樂、萃春瘋等本土茶飲也值得試。",
- "zz-shop":"依地區分段。螺螄粉、肉夾饃、水煎包、烤串等直接用上方搜尋最快。",
+ "zz-market":"雲霄、陳岱、東山、古城的市場與夜市集中看。",
+ "zz-cheap":"螺螄粉、肉夾饃、水煎包、浮棗、四果湯、烤串，依地區分段。",
+ "zz-school":"學生街與校門口，學生價；春節放假先確認。",
+ "zz-super":"永輝、恒晟、大潤發、見福、美宜佳，依地區分段。",
+ "zz-shop":"好想來、趙一鳴、糖巢、MINISO 與挖寶小店，依地區分段。",
  "zz-nature":"紅樹林、烏山與海岸線。2 月海邊風大，散步看景剛好；登山先查天氣。",
  "xm-outer":"同安、大嶝、海滄等島外探索。初一只有一晚先收藏，下次多留半天再去。",
  "zz-around":"漳浦、詔安、石碼、泉州、潮汕等新地方。挑一條排進 2/10–2/12，不要全塞。"
@@ -62,7 +69,7 @@ function groupedHTML(list,cat){
       var items=list.filter(function(c){return c.r===r;});
       if(items.length) groups.push([r,items]);
     });
-  }else if(cat==="zz-drinks"||cat==="zz-shop"){
+  }else if(["zz-drinks","zz-shop","zz-market","zz-cheap","zz-school","zz-super"].indexOf(cat)>=0){
     ["雲霄","陳岱","東山島","漳州","多地"].forEach(function(r){
       var items=list.filter(function(c){return c.r===r;});
       if(items.length) groups.push([r==="多地"?"多地連鎖（雲霄／漳州／廈門）":r,items]);
@@ -93,16 +100,23 @@ function renderCards(cat){
 }
 var SUBDESC={
  "xm-stay":"集美、思明、湖里怎麼選",
- "xm-food":"八市、七市、夜市、石鼓路",
+ "xm-food":"八市、七市、各夜市",
+ "xm-cheap":"螺螄粉、肉夾饃、水煎包、烤串",
+ "xm-school":"集美學村、廈大、一中周邊",
+ "xm-super":"永輝、沃爾瑪、盒馬、見福",
  "xm-drinks":"瑞幸、一樹一葉、壺見",
- "xm-shop":"便宜餐廳、超市超商、零食",
+ "xm-shop":"零食連鎖、MINISO、挖寶",
  "xm-outer":"同安、大嶝、海滄、天竺山",
  "zz-yunxiao":"水面、夜市、老街，半日來回",
  "zz-chendai":"集市、浮棗、海邊",
  "zz-dongshan":"市場吃小吃，避開景區高價",
  "zz-gucheng":"逛氛圍，市場吃本地價",
  "zz-drinks":"瑞幸、古茗、蜜雪與本土茶飲",
- "zz-shop":"便宜餐廳、超市超商、零食",
+ "zz-market":"農貿市場、集市、夜市",
+ "zz-cheap":"螺螄粉、浮棗、四果湯、烤串",
+ "zz-school":"學生街、校門口小吃",
+ "zz-super":"永輝、恒晟、大潤發、超商",
+ "zz-shop":"零食連鎖、MINISO、挖寶",
  "zz-nature":"紅樹林、烏山、海岸濕地",
  "zz-around":"漳浦、詔安、石碼、泉州、潮汕"
 };
@@ -112,9 +126,13 @@ function sectionHTML(secId){
     ?"初一住一晚，初二搭動車回雲霄。先定住宿，再選晚上吃哪個市場或夜市。點子分類看推薦。"
     :"以竹港村為基地：陳岱、雲霄是半日圈，東山、古城排一日遊。點子分類看各區推薦。";
   var html="<h2>"+esc(sec.label)+"（"+esc(sec.sub)+"）</h2><p class='lede'>"+lede+"</p><div class='subcards'>";
-  sec.subs.forEach(function(cat){
-    var n=cat==="xm-stay"?"3 區比較":CARDS.filter(function(c){return inCat(c,cat);}).length+" 張";
-    html+='<button type="button" class="subcard" data-go="'+cat+'"><b>'+esc(catLabel(cat))+'</b><span>'+esc(SUBDESC[cat]||"")+'</span><span class="n">'+n+' →</span></button>';
+  var groups=sec.groups||[[null,sec.subs]];
+  groups.forEach(function(g){
+    if(g[0])html+='<h3 class="grouphead">'+esc(g[0])+'</h3>';
+    g[1].forEach(function(cat){
+      var n=cat==="xm-stay"?"3 區比較":CARDS.filter(function(c){return inCat(c,cat);}).length+" 張";
+      html+='<button type="button" class="subcard" data-go="'+cat+'"><b>'+esc(catLabel(cat))+'</b><span>'+esc(SUBDESC[cat]||"")+'</span><span class="n">'+n+' →</span></button>';
+    });
   });
   return html+"</div>";
 }
@@ -228,9 +246,13 @@ function buildNav(){
   html+="</div>";
   if(sec.subs.length&&state.navOpen){
     html+='<div class="subnav" role="group" aria-label="'+esc(sec.label)+'子分類">';
-    sec.subs.forEach(function(cat){
-      var n=cat==="xm-stay"?"3區":CARDS.filter(function(c){return inCat(c,cat);}).length;
-      html+='<button type="button" data-sub="'+cat+'" aria-pressed="'+(cat===state.cat)+'"><span>'+esc(catLabel(cat))+'</span><span class="n">'+n+'</span></button>';
+    var groups=sec.groups||[[null,sec.subs]];
+    groups.forEach(function(g){
+      if(g[0])html+='<div class="subgroup">'+esc(g[0])+'</div>';
+      g[1].forEach(function(cat){
+        var n=cat==="xm-stay"?"3區":CARDS.filter(function(c){return inCat(c,cat);}).length;
+        html+='<button type="button" data-sub="'+cat+'" aria-pressed="'+(cat===state.cat)+'"><span>'+esc(catLabel(cat))+'</span><span class="n">'+n+'</span></button>';
+      });
     });
     html+="</div>";
   }else if(sec.subs.length){

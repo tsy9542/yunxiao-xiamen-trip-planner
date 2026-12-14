@@ -124,3 +124,6 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;color:v
 
 .gaode{display:flex;gap:8px;flex-wrap:wrap}
 .copybtn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+
+.subgroup{flex-basis:100%;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:4px}
+.grouphead{flex-basis:100%;margin:14px 0 2px;color:var(--muted);font-size:14px}

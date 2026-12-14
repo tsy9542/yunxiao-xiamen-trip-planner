@@ -1,4 +1,4 @@
-/* 金廈小三通旅遊企劃 — 內容資料與導覽分類（CATS／SECTIONS／CARDS 192 張） */
+/* 金廈小三通旅遊企劃 — 內容資料與導覽分類（CATS／SECTIONS／CARDS 198 張） */
 "use strict";
 /* 導覽兩層，依行程切分，不全站混排：
    第一層：總覽行程／廈門行程（初一住一晚）／漳州行程（初二後以竹港村為基地）／交通
@@ -8,30 +8,48 @@
    飲料店子分類則把漳州各區的飲料集中在一起方便比。 */
 var CATS=[
  ["overview","總覽行程"],["transport","交通"],
- ["xm-stay","住宿推薦"],["xm-food","市場・小吃・夜市"],["xm-drinks","飲料店"],["xm-shop","餐廳・超市・挖寶"],["xm-outer","島外探索"],
- ["zz-yunxiao","雲霄縣城"],["zz-chendai","陳岱"],["zz-dongshan","東山島"],["zz-gucheng","漳州古城"],
- ["zz-drinks","飲料店"],["zz-shop","餐廳・超市・挖寶"],["zz-nature","自然景觀"],["zz-around","周邊一日遊"]
+ ["xm-stay","住宿推薦"],["xm-food","市場・夜市"],["xm-cheap","平價小吃・餐廳"],["xm-school","校門前小吃"],
+ ["xm-drinks","飲料店"],["xm-super","超市・超商"],["xm-shop","零食・挖寶"],["xm-outer","島外探索"],
+ ["zz-yunxiao","雲霄縣城"],["zz-chendai","陳岱"],["zz-dongshan","東山島"],["zz-gucheng","漳州古城"],["zz-around","周邊一日遊"],
+ ["zz-market","市場・夜市"],["zz-cheap","平價小吃・餐廳"],["zz-school","校門前小吃"],
+ ["zz-drinks","飲料店"],["zz-super","超市・超商"],["zz-shop","零食・挖寶"],["zz-nature","自然景觀"]
 ];
 var SECTIONS=[
  {id:"overview",label:"總覽行程",sub:"9 天骨幹先看這裡",subs:[]},
- {id:"xiamen-trip",label:"廈門行程",sub:"初一住一晚",subs:["xm-stay","xm-food","xm-drinks","xm-shop","xm-outer"]},
- {id:"zhangzhou-trip",label:"漳州行程",sub:"初二後以竹港村為基地",subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-drinks","zz-shop","zz-nature","zz-around"]},
+ {id:"xiamen-trip",label:"廈門行程",sub:"初一住一晚",
+  subs:["xm-stay","xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop","xm-outer"]},
+ {id:"zhangzhou-trip",label:"漳州行程",sub:"初二後以竹港村為基地",
+  subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around","zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop","zz-nature"],
+  groups:[["依地區",["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around"]],
+          ["依主題",["zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop","zz-nature"]]]},
  {id:"transport",label:"交通",sub:"船班・動車・接駁",subs:[]}
 ];
 var ZZ_REGIONS=["雲霄","陳岱","東山島","漳州"];
 function isDrink(c){return c.t==="咖啡"||c.t==="茶飲";}
-function isShopEat(c){return ["零食店","挖寶店","便宜百貨","餐廳","超市","超商"].indexOf(c.t)>=0;}
+function isMarket(c){return c.t==="市場"||c.t==="夜市";}
+function isCheap(c){return ["小吃","餐廳","小吃街區"].indexOf(c.t)>=0;}
+function isSchool(c){return /校門|學生街|學村|中學|師大|大學|職校/.test(c.n+c.desc);}
+function isSuper(c){return c.t==="超市"||c.t==="超商";}
+function isShop(c){return ["零食店","挖寶店","便宜百貨"].indexOf(c.t)>=0;}
 function inCat(c,cat){
+  var zz=ZZ_REGIONS.indexOf(c.r)>=0, xm=c.r==="廈門"||c.r==="多地";
   switch(cat){
-    case "xm-food": return c.r==="廈門"&&["市場","夜市","小吃","小吃街區","景觀","街區"].indexOf(c.t)>=0;
+    case "xm-food": return c.r==="廈門"&&isMarket(c);
+    case "xm-cheap": return xm&&isCheap(c);
+    case "xm-school": return c.r==="廈門"&&isSchool(c);
     case "xm-drinks": return c.r==="廈門"&&isDrink(c);
-    case "xm-shop": return (c.r==="廈門"||c.r==="多地")&&isShopEat(c);
+    case "xm-super": return xm&&isSuper(c);
+    case "xm-shop": return xm&&isShop(c);
     case "zz-yunxiao": return c.r==="雲霄";
     case "zz-chendai": return c.r==="陳岱";
     case "zz-dongshan": return c.r==="東山島";
     case "zz-gucheng": return c.r==="漳州";
-    case "zz-drinks": return ZZ_REGIONS.indexOf(c.r)>=0&&isDrink(c);
-    case "zz-shop": return (ZZ_REGIONS.indexOf(c.r)>=0||c.r==="多地")&&isShopEat(c);
+    case "zz-market": return zz&&isMarket(c);
+    case "zz-cheap": return (zz||c.r==="多地")&&isCheap(c);
+    case "zz-school": return zz&&isSchool(c);
+    case "zz-drinks": return zz&&isDrink(c);
+    case "zz-super": return (zz||c.r==="多地")&&isSuper(c);
+    case "zz-shop": return (zz||c.r==="多地")&&isShop(c);
     case "zz-nature": return c.cat==="nature";
     case "xm-outer": return c.cat==="xm-outer";
     case "zz-around": return c.cat==="zz-around";
@@ -258,5 +276,12 @@ var CARDS=[
 {"n": "八婆婆燒仙草（集美學村店）", "r": "廈門", "cat": "xiamen", "t": "茶飲", "a": "local", "p": 1, "d": "short", "drive": 15, "driveTxt": "石鼓路一帶，住集美步行可達", "desc": "廈門老牌燒仙草，蜂蜜或奶茶湯底加仙草、紅豆、花生、椰果，一杯約10元。配石鼓路小吃解膩。", "tip": "2月可問有沒有溫的。", "spring": SPRING_M, "q": "八婆婆烧仙草 集美学村"},
 {"n": "KOI Thé（廈門）", "r": "廈門", "cat": "xiamen", "t": "茶飲", "a": "mixed", "p": 2, "d": "short", "drive": 15, "driveTxt": "中山路、SM、集美都有店", "desc": "源自台灣50嵐體系，廈門約60家，黃金珍珠奶茶招牌。價格比蜜雪、古茗高一截。", "tip": "商場店春節多半照常營業。", "spring": SPRING_L, "q": "KOI 厦门中山路"},
 {"n": "片仔癀草甘蔗汁（漳州古城）", "r": "漳州", "cat": "zhangzhou", "t": "茶飲", "a": "mixed", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村到漳州古城約100分鐘", "desc": "現榨甘蔗汁加片仔癀草（與片仔癀藥無關），一瓶約7–8元，孔廟果汁一帶最集中。", "tip": "可問能不能少冰。", "spring": SPRING_M, "q": "孔庙果汁 漳州古城"}
+,
+/* 校門前小吃・挖寶補充 */
+{"n": "雲霄一中校門口小吃一覽", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村到縣城約30分鐘", "desc": "校門口小吃攤與小店：煎餅、炸串、奶茶、麻辣燙，學生價。門市未逐一查證，傍晚放學時段最熱鬧，用高德搜雲霄一中周邊。", "tip": "春節學校放假，攤位可能少很多，先確認。", "spring": SPRING_H, "q": "云霄一中 校门口小吃"},
+{"n": "東山校門口小吃（銅陵／西埔）", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "學校周邊平價小吃與飲料店，避開南門灣景區價。門市未逐一查證，用高德搜東山一中周邊評價高的店。", "tip": "春節放假先確認營業。", "spring": SPRING_H, "q": "东山一中 校门口小吃"},
+{"n": "闽南師範大學學生街（漳州）", "r": "漳州", "cat": "zhangzhou", "t": "小吃街區", "a": "local", "p": 1, "d": "half", "drive": 100, "driveTxt": "竹港村到漳州市區約100分鐘", "desc": "闽师大学生街：桂林米粉螺螄粉、麻辣燙、烤串、奶茶，學生價吃到飽。古城一日遊順路去。", "tip": "春節學生放假，部分店休息。", "spring": SPRING_H, "q": "闽南师范大学学生街 漳州"},
+{"n": "雲霄小商品・兩元店挖寶一覽", "r": "雲霄", "cat": "yunxiao", "t": "挖寶店", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "縣城商場與老街周邊", "desc": "兩元店、小商品批發、雜貨店是縣城挖寶主場，文具、飾品、生活小物便宜。門市未逐一查證，用高德搜兩元店／小商品。", "tip": "買伴手禮小物先比價。", "spring": SPRING_M, "q": "两元店 云霄县"},
+{"n": "漳州商貿城挖寶（批發市場）", "r": "漳州", "cat": "zhangzhou", "t": "挖寶店", "a": "local", "p": 1, "d": "half", "drive": 100, "driveTxt": "竹港村到漳州市區約100分鐘", "desc": "商貿城批發市場：服飾、鞋包、雜貨批發價，慢慢逛能挖到便宜貨。清葉雞蛋漢堡就在商貿城大門入口。", "tip": "批發市場早上最熱鬧，記得議價。", "spring": SPRING_M, "q": "漳州商贸城 批发市场"},
+{"n": "東山銅陵雜貨・伴手禮挖寶", "r": "東山島", "cat": "dongshan", "t": "挖寶店", "a": "mixed", "p": 1, "d": "short", "drive": 70, "driveTxt": "銅陵鎮上步行逛", "desc": "銅陵市場與老街周邊雜貨、海產乾貨、伴手禮小店，比景區店便宜。門市未逐一查證，邊逛邊比價。", "tip": "海產乾貨先問斤價再買。", "spring": SPRING_M, "q": "铜陵市场 杂货 东山"}
 ];
-
