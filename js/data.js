@@ -1,4 +1,4 @@
-/* 金廈小三通旅遊企劃 — 內容資料與導覽分類（CATS／SECTIONS／CARDS 883 張） */
+/* 金廈小三通旅遊企劃 — 內容資料與導覽分類（CATS／SECTIONS／CARDS 924 張） */
 "use strict";
 /* 導覽兩層，依行程切分，不全站混排：
    第一層：總覽行程／廈門行程（初一住一晚）／漳州行程（初二後以竹港村為基地）／交通
@@ -14,20 +14,21 @@ var CATS=[
  ["zz-yunxiao","雲霄縣城"],["zz-chendai","陳岱"],["zz-dongshan","東山島"],["zz-gucheng","漳州古城"],["zz-around","周邊一日遊"],
  ["zz-market","市場・夜市"],["zz-cheap","平價小吃・餐廳"],["zz-school","校門前小吃"],
  ["zz-drinks","飲料店"],["zz-super","超市・超商"],["zz-shop","零食・挖寶"],["zz-nature","自然景觀"],
- ["zz-sight-temple","古蹟・寺廟"],["zz-sight-nature","山海・自然"],["zz-sight-museum","博物館・展館"],["zz-sight-street","老街・市場夜市"]
+ ["zz-sight-temple","古蹟・寺廟"],["zz-sight-nature","山海・自然"],["zz-sight-museum","博物館・展館"],["zz-sight-street","老街・市場夜市"],
+ ["xm-sweet","甜點・烘焙"],["xm-streetfood","街頭小吃"],["zz-sweet","甜點・烘焙"],["zz-streetfood","街頭小吃"]
 ];
 var SECTIONS=[
  {id:"overview",label:"總覽行程",sub:"9 天骨幹先看這裡",subs:[]},
  {id:"xiamen-trip",label:"廈門行程",sub:"初一住一晚",
-  subs:["xm-stay","xm-sight-temple","xm-sight-nature","xm-sight-museum","xm-sight-street","xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop","xm-outer"],
+  subs:["xm-stay","xm-sweet","xm-streetfood","xm-sight-temple","xm-sight-nature","xm-sight-museum","xm-sight-street","xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop","xm-outer"],
   groups:[["景點",["xm-sight-temple","xm-sight-nature","xm-sight-museum","xm-sight-street","xm-outer"]],
-          ["吃喝買",["xm-food","xm-cheap","xm-school","xm-drinks","xm-super","xm-shop"]],
+          ["吃喝買",["xm-food","xm-cheap","xm-streetfood","xm-sweet","xm-school","xm-drinks","xm-super","xm-shop"]],
           ["住宿",["xm-stay"]]]},
  {id:"zhangzhou-trip",label:"漳州行程",sub:"初二後以竹港村為基地",
-  subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around","zz-sight-temple","zz-sight-nature","zz-sight-museum","zz-sight-street","zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop"],
+  subs:["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around","zz-sight-temple","zz-sight-nature","zz-sight-museum","zz-sight-street","zz-sweet","zz-streetfood","zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop"],
   groups:[["依地區",["zz-yunxiao","zz-chendai","zz-dongshan","zz-gucheng","zz-around"]],
           ["景點依性質",["zz-sight-temple","zz-sight-nature","zz-sight-museum","zz-sight-street"]],
-          ["吃喝買",["zz-market","zz-cheap","zz-school","zz-drinks","zz-super","zz-shop"]]]},
+          ["吃喝買",["zz-market","zz-cheap","zz-streetfood","zz-sweet","zz-school","zz-drinks","zz-super","zz-shop"]]]},
  {id:"transport",label:"交通",sub:"船班・動車・接駁",subs:[]}
 ];
 var ZZ_REGIONS=["雲霄","陳岱","東山島","漳州"];
@@ -45,6 +46,13 @@ function sightKind(c){
   if(isMarket(c)||/老街|古城|古村|街區|巷|學村|漁村|小鎮|村落|老城|步行街|商圈/.test(t))return "street";
   return "nature";
 }
+function tasteOf(c){
+  var t=c.n+c.desc;
+  if(/甜點|蛋糕|烘焙|麵包|舒芙蕾|糖水|四果湯|燒仙草|冰淇淋|刨冰|炒冰|麻糍|湯圓|花生湯|豆花|雞蛋仔|車輪餅|缽仔糕|梅花糕|糖葫蘆|小蛋糕|可頌|吐司|餅乾|布丁|奶凍|仙草|芋圓|甜湯|糕點|酥餅|鳳梨酥/.test(t))return "sweet";
+  if(/螺螄粉|麻辣|烤串|燒烤|狼牙土豆|烤冷面|煎餅果子|臭豆腐|烤麵筋|蟹黃面|沙茶|薑母鴨|牛肉|海鮮|扁食|水餃|煎餃|包子|肉夾饃|水煎包|浮棗|五香|土筍凍|海蠣煎|麵線|滷麵|拌麵|炒|湯粉|清湯粉|豬腰|九門頭|芋子包|簸箕粄|章魚小丸子/.test(t))return "savory";
+  return "other";
+}
+function isStreetFood(c){return /狼牙土豆|蟹黃面|煎餅果子|雞蛋仔|烤冷面|車輪餅|章魚小丸子|臭豆腐|烤麵筋|糖葫蘆|缽仔糕|梅花糕|熱奶寶|竹筒|烤串|串串|缽缽雞|鐵板|炸串|烤腸|澱粉腸|手抓餅|蔥油餅|醬香餅|雞蛋灌餅|烤苕皮|冰粉|涼蝦|涼皮|肉夾饃/.test(c.n+c.desc);}
 function inCat(c,cat){
   var zz=ZZ_REGIONS.indexOf(c.r)>=0, xm=c.r==="廈門"||c.r==="多地";
   switch(cat){
@@ -73,6 +81,10 @@ function inCat(c,cat){
     case "zz-sight-nature": return zz&&sightKind(c)==="nature";
     case "zz-sight-museum": return zz&&sightKind(c)==="museum";
     case "zz-sight-street": return zz&&sightKind(c)==="street";
+    case "xm-sweet": return c.r==="廈門"&&tasteOf(c)==="sweet"&&isCheap(c);
+    case "zz-sweet": return zz&&tasteOf(c)==="sweet"&&isCheap(c);
+    case "xm-streetfood": return c.r==="廈門"&&isStreetFood(c);
+    case "zz-streetfood": return zz&&isStreetFood(c);
     case "xm-outer": return c.cat==="xm-outer";
     case "zz-around": return c.cat==="zz-around";
     default: return c.cat===cat;
@@ -975,5 +987,47 @@ var CARDS=[
 {"n": "誠至餐廳（龍岩）", "r": "龍岩", "cat": "zz-around", "t": "餐廳", "a": "local", "p": 2, "d": "short", "drive": 180, "driveTxt": "雲霄站動車約1.5小時＋接駁，全天或過夜", "desc": "新羅區龍川東路28號幾十年客家菜，招牌砂鍋鴨。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "诚至餐厅（龙岩） 龙岩"},
 {"n": "冬梅客家菜館", "r": "龍岩", "cat": "zz-around", "t": "餐廳", "a": "local", "p": 2, "d": "short", "drive": 180, "driveTxt": "雲霄站動車約1.5小時＋接駁，全天或過夜", "desc": "連城縣連航路125號白鴨湯、芋子包、九門頭，人均約74元。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "冬梅客家菜馆 龙岩"},
 {"n": "八喜院子（長汀）", "r": "龍岩", "cat": "zz-around", "t": "餐廳", "a": "local", "p": 2, "d": "short", "drive": 180, "driveTxt": "雲霄站動車約1.5小時＋接駁，全天或過夜", "desc": "長汀縣店頭街33號白斬河田雞、鹽酒雞、芋餃，人均約70元。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "八喜院子（长汀） 龙岩"}
+,
+{"n": "成都串串小攤（天蠶土豆）", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "明發商業廣場四川姐姐小攤，狼牙土豆一份約8元咸香微辣。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "成都串串小摊（天蚕土豆） 厦门"},
+{"n": "劉大叔家烤冷面", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "明發商業廣場東北夫妻店，烤冷面加里脊泡菜玉米約15元。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "刘大叔家烤冷面 厦门"},
+{"n": "阿姐烤冷面", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "廈大學生公寓門口，烤冷面一份約10元配料多。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "阿姐烤冷面 厦门"},
+{"n": "哈爾濱烤冷面（孫厝）", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "集美孫厝路口夫妻攤，加火腿大肉串雞蛋甜咸口常排隊。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "哈尔滨烤冷面（孙厝） 厦门"},
+{"n": "老馮山東雜糧煎餅", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "曾厝垵後厝67-1-105號，煎餅果子分量足。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "老冯山东杂粮煎饼 厦门"},
+{"n": "周之味小吃店雜糧煎餅", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "集美孫厝樂安南里69號學生街雜糧煎餅。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "周之味小吃店杂粮煎饼 厦门"},
+{"n": "晗媽・秀珍蟹面", "r": "廈門", "cat": "xiamen", "t": "餐廳", "a": "local", "p": 3, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "大學路105號沙坡尾蟹黃面，人均約58–64元。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "晗妈・秀珍蟹面 厦门"},
+{"n": "蟹上黃・蟹黃面・江南糖水", "r": "廈門", "cat": "xiamen", "t": "餐廳", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "思明南路1-103號中山路店，蟹黃面配江南糖水。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "蟹上黄・蟹黄面・江南糖水 厦门"},
+{"n": "蟹來蟹往・蟹黃面", "r": "廈門", "cat": "xiamen", "t": "餐廳", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "萬象城旁蟹黃撈面與蟹黃撈飯配薑茶。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "蟹来蟹往・蟹黄面 厦门"},
+{"n": "泰貪丸・章魚小丸子", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "中山路68-101號章魚小丸子專賣。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "泰贪丸・章鱼小丸子 厦门"},
+{"n": "生猛章魚燒", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "中山路173號-101步行街店章魚燒。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "生猛章鱼烧 厦门"},
+{"n": "整只章魚燒", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "曾厝垵曾氏宗祠門口，一整只小章魚加芝士拉絲常排隊。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "整只章鱼烧 厦门"},
+{"n": "周氏臭豆腐", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "湖里步行街興隆路24號一帶臭豆腐。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "周氏臭豆腐 厦门"},
+{"n": "中華老字號臭豆腐", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "江頭後埔506夜市臭豆腐攤。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "中华老字号臭豆腐 厦门"},
+{"n": "SM糖葫蘆小攤", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "烏石浦地鐵站4a口奶皮子糖葫蘆17:00–19:00售完、週一休。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "SM糖葫芦小摊 厦门"},
+{"n": "港芝悅", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "太平洋廣場329號港式缽仔糕抹茶椰香桂花三味。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "港芝悦 厦门"},
+{"n": "沙坡尾竹筒奶茶攤群", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "沙坡尾多家竹筒奶茶約25–30元打卡款。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "沙坡尾竹筒奶茶摊群 厦门"},
+{"n": "向陽坊（松柏店）", "r": "廈門", "cat": "xiamen", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "廈門市內約20-40分鐘", "desc": "蓮岳里210號連鎖蛋糕麵包店。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "向阳坊（松柏店） 厦门"},
+{"n": "古早萬丹", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "文昌門附近芋泥奶凍卷與車輪餅。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "古早万丹 漳州"},
+{"n": "蛋撻王（學生街）", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "漳州學生街雞蛋仔約5元、蛋撻約1元、芋泥奶凍卷。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "蛋挞王（学生街） 漳州"},
+{"n": "糯大師粑粑坊", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "大同路糯米小蛋糕芋泥咸蛋黃現烤。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "糯大师粑粑坊 漳州"},
+{"n": "麵包嘉年華（麗園君悅店）", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "新華東路650-49號蛋撻約4元、海鹽可頌約5元，下午五點最全。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "面包嘉年华（丽园君悦店） 漳州"},
+{"n": "原公園後門糖葫蘆", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "青年路下午冰糖葫蘆與醃水果。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "原公园后门糖葫芦 漳州"},
+{"n": "笃學路夜市車輪餅攤", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "笃學路夜市車輪餅甜咸口味，晚6點開攤。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "笃学路夜市车轮饼摊 漳州"},
+{"n": "羅家臭豆腐", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "漳大學生公寓一帶臭豆腐。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "罗家臭豆腐 漳州"},
+{"n": "漳大天橋烤冷面攤", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "漳州大學天橋底下烤冷面東北風味刷醬。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "漳大天桥烤冷面摊 漳州"},
+{"n": "鹭芳西餅屋", "r": "漳州", "cat": "gucheng", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 100, "driveTxt": "竹港村出發約100分鐘", "desc": "勝利路漳州三中旁在地28年西餅蛋糕。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "鹭芳西饼屋 漳州"},
+{"n": "POOLOO朴噜烘焙", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "元光路33-6號雲霄麵包店榜首西式糕點。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "POOLOO朴噜烘焙 云霄"},
+{"n": "好又香（寶城店）", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "君寶路與寶城路口在地面包蛋糕。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "好又香（宝城店） 云霄"},
+{"n": "向陽坊（雲霄元光店）", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "元光路一帶連鎖烘焙。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "向阳坊（云霄元光店） 云霄"},
+{"n": "麥稻香蛋糕店", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "雲漳路531號麵包甜點07:30–00:00。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "麦稻香蛋糕店 云霄"},
+{"n": "頂香麵包花園（寶城店）", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "寶城路42號咸吐司與歐式蛋糕。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "顶香面包花园（宝城店） 云霄"},
+{"n": "發達麵包坊", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "雲平路52號千層糕蛋撻棗糕吐司08:30–22:00。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "发达面包坊 云霄"},
+{"n": "雲霄燒烤（建元路店）", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "建元路64號炭烤麵筋、炭烤土豆，人均約36元。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "云霄烧烤（建元路店） 云霄"},
+{"n": "東方明珠豪庭美食街夜市攤群", "r": "雲霄", "cat": "yunxiao", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 30, "driveTxt": "竹港村出發約30分鐘", "desc": "縣城夜市拇指生煎、肉夾饃、手抓餅、鐵板燒，約19:30出攤。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "东方明珠豪庭美食街夜市摊群 云霄"},
+{"n": "甜蜜時光蛋糕坊", "r": "陳岱", "cat": "chendai", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 15, "driveTxt": "竹港村出發約10-20分鐘", "desc": "岱山路25號網紅款生日蛋糕，未交叉查證。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "甜蜜时光蛋糕坊 陈岱"},
+{"n": "靓媽媽雞蛋仔", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "銅陵夜市一帶雞蛋仔不甜膩。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "靓妈妈鸡蛋仔 东山岛"},
+{"n": "23cake", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "文峰街681號便當小蛋糕、抹茶千層、提拉米蘇10:00–22:00。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "23cake 东山岛"},
+{"n": "鑫發麵包", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 1, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "西埔東環路蛋撻、半熟芝士、爆漿小貝09:00–24:00。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "鑫发面包 东山岛"},
+{"n": "波比烘焙", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "西埔府後路可頌、葡式蛋撻、芋泥麵包、泡芙。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "波比烘焙 东山岛"},
+{"n": "十里方糖烘焙店", "r": "東山島", "cat": "dongshan", "t": "小吃", "a": "local", "p": 2, "d": "short", "drive": 70, "driveTxt": "竹港村到銅陵約70分鐘", "desc": "隆昌路8號生日蛋糕與甜品下午茶。", "tip": "公開網路分享整理，春節營業未查證，出發前高德確認。", "spring": SPRING_H, "q": "十里方糖烘焙店 东山岛"}
 ];
 var COORDS={"八市（第八市場）": [24.460957, 118.069711], "溪岸路花鳥市場＋美仁宮市場": [24.464262, 118.086365], "殿前夜市": [24.526593, 118.0996], "石鼓路（集美學村）": [24.577895, 118.095148], "沙坡尾": [24.43989, 118.082943], "明發商業廣場": [24.481803, 118.118695], "將軍山公園＋山腰窯雞": [23.952207, 117.314744], "雲山書院（文史公廟）": [23.957835, 117.338521], "馬鑾灣": [23.715818, 117.493889], "金鑾灣（鏡面沙灘）": [23.689294, 117.483023], "烏礁灣風車海灣": [23.62754, 117.443363], "風動石景區": [23.736937, 117.533535], "漳州古城": [24.509482, 117.648173], "壺見（廈門中山路／集美）": [24.46846, 118.084351], "見福便利店（福建本土超商）": [24.474916, 118.104209], "大潤發（漳州店・新華北路）熟食區": [24.519809, 117.655211], "小嶝島漁村散步": [24.559244, 118.384079], "嵩嶼碼頭＋海滄老街": [24.456675, 118.04087], "青礁慈濟宮": [24.488952, 117.969077], "泉州西街＋開元寺": [24.917327, 118.581074], "汕頭小公園＋龍眼南路美食": [23.359881, 116.706165], "黃則和花生湯（中山路）": [24.455994, 118.071086], "阿呆薑母鴨（大同路）": [24.45995, 118.075997], "洪姨糖水": [24.510117, 118.168265], "202特色排檔": [24.483225, 118.155196], "小眼鏡大排檔": [24.456671, 118.087352], "夏商民興超市": [24.464346, 118.086744], "見福便利店": [24.474916, 118.104209], "大潤發": [24.592062, 118.102116], "夏商生鮮超市": [24.450983, 118.05882], "蘇小糖": [24.451951, 118.064405], "白鷺洲公園": [24.475493, 118.083845], "海灣公園": [24.4761, 118.071442], "上李水庫公園": [24.446651, 118.123693], "鐵路文化公園": [24.456663, 118.088944], "集美菜市場": [24.619938, 118.071184], "文昌門": [24.511987, 117.653723], "伽藍廟": [24.507611, 117.647313], "阿嬌煎餃": [24.467652, 118.028399], "阿添煎餃": [24.467363, 118.028301], "銅山食堂": [23.737147, 117.531836], "田螺坑土樓群": [24.586866, 117.055829], "斯丹薑母鴨": [24.90735, 118.584529], "廈門園林博覽苑": [24.583103, 118.06855], "廈門市博物館": [24.438009, 118.084004], "胡里山炮台": [24.431541, 118.101582], "碧湖生態公園": [24.496165, 117.682672], "漳州市博物館": [24.499169, 117.631062], "云頂溫泉": [23.951853, 117.318104], "咖飛狮": [24.443672, 118.061676], "良筑": [24.462139, 118.082978], "JUICY BAKERY": [24.441214, 118.083618], "南普陀寺": [24.443258, 118.091503]};
