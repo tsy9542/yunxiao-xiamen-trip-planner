@@ -37,7 +37,6 @@ function gmapsCard(c){
   if(co) return "https://www.google.com/maps/search/?api=1&query="+co[0]+","+co[1];
   return gmaps(c.q);
 }
-function xhs(q){return "https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent(cleanQ(q));}
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
   return '<article class="card"><h3>'+esc(c.n)+'</h3>'
@@ -46,7 +45,6 @@ function cardHTML(c){
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
-  +'<a class="xhs" href="'+xhs(c.q)+'" target="_blank" rel="noopener">小紅書查筆記</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
 function filters(){
