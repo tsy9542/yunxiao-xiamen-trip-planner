@@ -207,3 +207,8 @@ nav.tabs{background:transparent;border:none;box-shadow:none;padding:4px 0;border
 nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 6px;margin:6px 0 4px}
 .subnav{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-top:8px}
 .tools{position:relative;z-index:1}
+
+/* v2.5.4 導覽取消 sticky，展開子分類在文流內推開內容，杜絕重疊 */
+nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
+.subnav .subgroup{grid-column:1/-1;font-family:var(--font-title);font-weight:700;font-size:.82rem;color:var(--accent-d);letter-spacing:.04em;margin-top:4px}
+.subnav button{background:var(--bg)}
