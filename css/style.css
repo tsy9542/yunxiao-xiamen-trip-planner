@@ -139,3 +139,4 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;color:v
 .mapstar{font-size:30px;fill:#b4502e;text-anchor:middle}
 .mapriver{fill:none;stroke:#7fb3c8;stroke-width:5;stroke-linecap:round}
 .gaode a.gmaps{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.gaode a.xhs{background:#fff1f2;color:#c9184a;border:1px solid #f3b8c6}

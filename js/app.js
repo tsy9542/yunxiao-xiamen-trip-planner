@@ -10,6 +10,7 @@ function gaode(q,r){
   var city=(r==="廈門"||r==="同安")?"厦门市":"漳州市";
   return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
 }
+function xhs(q){return "https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent(cleanQ(q));}
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
   return '<article class="card"><h3>'+esc(c.n)+'</h3>'
@@ -18,6 +19,7 @@ function cardHTML(c){
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
   +'<div class="gaode"><a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmaps(c.q)+'" target="_blank" rel="noopener">Google Maps</a>'
+  +'<a class="xhs" href="'+xhs(c.q)+'" target="_blank" rel="noopener">小紅書查筆記</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
 function filters(){
