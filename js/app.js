@@ -41,7 +41,10 @@ function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+enco
 function cardHTML(c){
   return '<article class="card" data-name="'+esc(c.n)+'"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
-  +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
+  +'<p>'+esc(c.desc)+'</p>'
+  +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
+  +(c.closed?'<p class="closed">公休／開放：'+esc(c.closed)+'</p>':"")
+  +'<p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'

@@ -212,3 +212,6 @@ nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 6px
 nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .subnav .subgroup{grid-column:1/-1;font-family:var(--font-title);font-weight:700;font-size:.82rem;color:var(--accent-d);letter-spacing:.04em;margin-top:4px}
 .subnav button{background:var(--bg)}
+
+.card .addr{font-size:.85rem;color:var(--ink2);margin:4px 0}
+.card .closed{background:var(--warn-bg);border:1px solid #e3d3a8;border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.5;color:var(--warn-ink);margin:6px 0}
