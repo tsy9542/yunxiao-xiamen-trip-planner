@@ -10,14 +10,14 @@ function gaode(q,r){
   var city=(r==="廈門"||r==="同安")?"厦门市":"漳州市";
   return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
 }
-function baidu(q){return "https://map.baidu.com/search/"+encodeURIComponent(cleanQ(q));}
+function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
   return '<article class="card"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
   +'<div class="gaode"><a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a>'
-  +'<a class="baidu" href="'+baidu(c.q)+'" target="_blank" rel="noopener">百度地圖</a>'
+  +'<a class="gmaps" href="'+gmaps(c.q)+'" target="_blank" rel="noopener">Google Maps</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
 function filters(){
