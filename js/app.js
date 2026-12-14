@@ -2,7 +2,7 @@
    搜尋與篩選、卡片渲染、總覽／住宿／交通頁、臨時想出門快速組合、回程倒推計算。
    依賴 js/data.js 的 CATS 與 CARDS，載入順序：data.js → app.js。 */
 "use strict";
-var state={cat:"overview"};
+var state={group:"plan",cat:"overview"};
 var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客愛去"};
 var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
@@ -38,6 +38,7 @@ var CATLEDE={
  chendai:"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服。",
  dongshan:"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的。",
  zhangzhou:"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊。",
+ drinks:"瑞幸、蜜雪、古茗到處都有，雲霄縣城就有 8 家瑞幸；本地品牌快樂番薯、茵菲樂、壺見與四果湯、片仔癀草甘蔗汁才是台灣喝不到的。門店數為公開資料整理約數。",
  chains:"零食店、MINISO、海底撈的實際門市狀況：查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
  nature:"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。"
 };
@@ -115,15 +116,44 @@ function transportHTML(){
   +'</tbody></table>'
   +'<div class="warn">證件提醒：小三通與動車訂票需要的證件（台胞證等）出發前逐一確認效期；春節期間碼頭與車站人潮大，重要銜接都提早到。</div>';
 }
+function goCat(cat){
+  state.cat=cat;
+  NAV_GROUPS.forEach(function(g){if(g[3].indexOf(cat)>=0)state.group=g[0];});
+  render();
+}
+function catLabel(cat){var f=CATS.filter(function(x){return x[0]===cat;});return f.length?f[0][1]:cat;}
+function catCount(cat){return CARDS.filter(function(c){return c.cat===cat;}).length;}
+function renderNav(){
+  var groups=document.getElementById("groupTabs"),subs=document.getElementById("subTabs");
+  groups.innerHTML="";subs.innerHTML="";
+  NAV_GROUPS.forEach(function(g){
+    var b=document.createElement("button");b.type="button";b.dataset.group=g[0];
+    b.setAttribute("aria-pressed",g[0]===state.group?"true":"false");
+    b.innerHTML="<b>"+esc(g[1])+"</b><span>"+esc(g[2])+"</span>";
+    b.addEventListener("click",function(){state.group=g[0];state.cat=g[3][0];render();});
+    groups.appendChild(b);
+  });
+  var cur=NAV_GROUPS.filter(function(g){return g[0]===state.group;})[0];
+  if(cur[3].length<2){subs.hidden=true;return;}
+  subs.hidden=false;
+  cur[3].forEach(function(cat){
+    var b=document.createElement("button");b.type="button";b.dataset.cat=cat;
+    b.setAttribute("aria-pressed",cat===state.cat?"true":"false");
+    var n=catCount(cat);
+    b.innerHTML=esc(catLabel(cat))+(n?' <span class="n">'+n+"</span>":"");
+    b.addEventListener("click",function(){state.cat=cat;render();});
+    subs.appendChild(b);
+  });
+}
 function render(){
-  document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.cat===state.cat?"true":"false");});
+  renderNav();
   if(state.cat==="overview"&&!anyFilter(filters())){document.getElementById("main").innerHTML=overviewHTML();bindOverview();}
   else if(state.cat==="stay"&&!anyFilter(filters())){document.getElementById("main").innerHTML=stayHTML();}
   else if(state.cat==="transport"&&!anyFilter(filters())){document.getElementById("main").innerHTML=transportHTML();}
   else renderCards(state.cat);
 }
 function bindOverview(){
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){state.cat=b.dataset.go;render();window.scrollTo(0,0);});});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go);window.scrollTo(0,0);});});
   ["boatTime","driveMin","bufferMin"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",calc);});
   calc();
 }
@@ -140,7 +170,8 @@ var QUICK={
  snack:{label:"想吃便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市")&&c.cat!=="xiamen";}},
  market:{label:"想逛市場挖寶",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨")&&c.cat!=="xiamen";}},
  sea:{label:"想看海",pick:function(c){return c.t==="景觀"||c.t==="自然";}},
- rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="溫泉";}}
+ rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="溫泉";}},
+ drink:{label:"想喝飲料（近的先）",pick:function(c){return c.cat==="drinks"&&c.r!=="廈門";}}
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -150,12 +181,6 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
       +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋</a></li>';}).join("")
       +"</ol><p class='count'>出發前用高德確認春節營業；下午出門建議挑前 2–3 站，傍晚回村陪家人。</p>";
   });
-});
-var tabs=document.getElementById("tabs");
-CATS.forEach(function(c){
-  var b=document.createElement("button");b.type="button";b.textContent=c[1];b.dataset.cat=c[0];
-  b.addEventListener("click",function(){state.cat=c[0];render();});
-  tabs.appendChild(b);
 });
 var regions=[...new Set(CARDS.map(function(c){return c.r;}))];
 var types=[...new Set(CARDS.map(function(c){return c.t;}))];
