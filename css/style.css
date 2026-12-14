@@ -1,14 +1,14 @@
 /* 金廈小三通旅遊企劃 — 全部樣式（亮／暗色、卡片、導覽、手機版面） */
 :root{
-  --bg:#eef1ee; --panel:#fbfcfa; --panel2:#e3eae4; --ink:#22302a; --muted:#5d6f66;
-  --line:#c9d4cb; --accent:#17604a; --accent-ink:#fff; --brick:#b4502e; --gold:#9a7414;
-  --local:#17604a; --tourist:#b4502e; --mixed:#7a5a12; --warn-bg:#fdf3e3; --warn-ink:#7a5410;
-  --chip:#e7ede8; --shadow:0 1px 3px rgba(30,50,40,.10);
+  --bg:#faf6ee; --panel:#fffdf7; --panel2:#f1e8d8; --ink:#2e2a24; --muted:#71665a;
+  --line:#e0d5c0; --accent:#1d5c4d; --accent-ink:#fff; --brick:#b4502e; --gold:#9a7414;
+  --local:#1d5c4d; --tourist:#b4502e; --mixed:#7a5a12; --warn-bg:#fdf3e3; --warn-ink:#7a5410;
+  --chip:#f3ead9; --shadow:0 1px 3px rgba(90,70,40,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#141a17;--panel:#1d2621;--panel2:#26322b;--ink:#e6ede8;--muted:#a7b8ad;--line:#35443b;
-  --accent:#3fa37f;--brick:#e08a63;--gold:#d9b45c;--local:#5cc79c;--tourist:#e08a63;--mixed:#d9b45c;
-  --warn-bg:#33290f;--warn-ink:#e8c87a;--chip:#2a362f;--shadow:none;}
+  :root{--bg:#1c1915;--panel:#282219;--panel2:#332b1f;--ink:#f0e9dc;--muted:#b8ab97;--line:#453a2c;
+  --accent:#4db894;--brick:#e08a63;--gold:#d9b45c;--local:#5cc79c;--tourist:#e08a63;--mixed:#d9b45c;
+  --warn-bg:#33290f;--warn-ink:#e8c87a;--chip:#332b1f;--shadow:none;}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
