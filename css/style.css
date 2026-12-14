@@ -184,3 +184,21 @@ nav.tabs{border-radius:var(--radius);background:var(--panel)}
 .search-foot a{display:block;padding:8px 10px;border-radius:12px;color:var(--accent-d);font-weight:600;font-size:.88rem;text-decoration:none}
 .search-foot a:hover{background:var(--sage-soft)}
 .search-flash{outline:3px solid var(--brick);outline-offset:2px;transition:outline-color .4s}
+
+/* v2.5.1 首頁地圖縮小並排、導覽去框藥丸（比照福岡） */
+nav.tabs{background:transparent;border:none;box-shadow:none;padding:4px 0;border-radius:0}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.topnav::-webkit-scrollbar{display:none}
+.topnav button{flex:0 0 auto;text-align:center;padding:7px 16px;min-height:0}
+.topnav button b{display:inline;font-size:.94rem}
+.topnav button .subdesc{display:none}
+@media(min-width:721px){.topnav button .subdesc{display:inline;margin-left:6px;font-size:.78rem}}
+.mapgrid{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0}
+@media(min-width:860px){.mapgrid{grid-template-columns:1fr 1fr}}
+.mapfig{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px}
+.mapfig figcaption{font-family:var(--font-title);font-weight:700;font-size:.92rem;color:var(--accent-d);margin:0 0 6px}
+.geomap{width:100%;height:auto;display:block;border:none;border-radius:12px;background:#f3eee1}
+.mapsea{fill:#f3eee1}
+.maplabel{fill:#443d38}
+.mapsub{fill:#7a7268}
+.mapsea-label{fill:#8c6a4a}

@@ -179,15 +179,15 @@ function mapHTML(){
       +(sub?'<text x="'+x+'" y="'+(y+20)+'" class="mapsub">'+sub+'</text>':"")+'</g>';
   }
   var m='<h3>地理位置地圖（示意圖，點色塊看推薦）</h3>'
-  +'<p class="count">★ 是竹港村（陳岱鎮西北、東山灣邊）。車程從竹港村出發估算。</p>'
+  +'<p class="count">★ 是竹港村（陳岱鎮西北、東山灣邊）。車程從竹港村出發估算。</p><div class="mapgrid"><figure class="mapfig"><figcaption>周邊區域</figcaption>'
   +'<svg class="geomap" viewBox="0 0 800 540" role="img" aria-label="竹港村與周邊地理示意圖">'
   +'<rect x="0" y="0" width="800" height="540" class="mapsea"/>'
   +region("30,30 280,30 300,150 240,210 60,190 30,120","#e8dfc8","zz-gucheng","漳州市區",150,100,"古城 約100分")
   +region("300,30 500,30 520,130 430,190 300,150","#dfd3b4","zz-around","石碼",405,95,"五香沙茶麵")
   +region("520,60 650,90 640,230 520,270 470,180 520,130","#e8dfc8","zz-around","漳浦",560,170,"古堡火山島")
   +region("60,210 240,210 270,330 200,470 50,450 40,320","#dfd3b4","zz-around","詔安",140,340,"懸鐘古城")
-  +region("240,210 470,190 520,270 500,400 330,430 270,330","#cfe0d2","zz-yunxiao","雲霄縣",360,290,"縣城 約30分")
-  +region("400,320 500,300 540,380 470,460 380,430 370,370","#b9d3bd","zz-chendai","陳岱鎮",455,375,"鎮區 約10分")
+  +region("240,210 470,190 520,270 500,400 330,430 270,330","#eedfd4","zz-yunxiao","雲霄縣",360,290,"縣城 約30分")
+  +region("400,320 500,300 540,380 470,460 380,430 370,370","#e3c3ae","zz-chendai","陳岱鎮",455,375,"鎮區 約10分")
   +region("290,430 380,430 400,500 300,510 260,470","#e8dfc8","zz-chendai","常山開發區",330,475,"南洋早市")
   +region("580,350 720,340 750,430 660,500 570,450","#f0d9c2","zz-dongshan","東山島",660,415,"銅陵 約70分")
   +region("660,40 760,40 770,130 680,150 640,100","#e8dfc8","xiamen-trip","廈門",715,90,"初一住一晚")
@@ -198,28 +198,29 @@ function mapHTML(){
   +'<path d="M330,210 Q380,300 430,380" class="mapriver"/><text x="385" y="300" class="mapsub">漳江</text>'
   +'<text x="418" y="345" class="mapstar">★</text><text x="438" y="350" class="maplabel">竹港村</text>'
   +'<text x="40" y="525" class="mapsub">北 ↑　示意圖非精確比例，導航用卡片高德連結</text>'
-  +'</svg>';
+  +'</svg></figure>';
   function town(x,y,w,h,fill,go,label,sub){
     return '<g class="mapregion" data-go="'+go+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'
       +'<text x="'+(x+w/2)+'" y="'+(y+h/2-2)+'" class="maplabel">'+label+'</text>'
       +(sub?'<text x="'+(x+w/2)+'" y="'+(y+h/2+20)+'" class="mapsub">'+sub+'</text>':"")+'</g>';
   }
-  m+='<h3>雲霄縣鄉鎮分隔（示意）</h3>'
+  m+='<figure class="mapfig"><figcaption>雲霄縣鄉鎮分隔</figcaption>'
   +'<svg class="geomap" viewBox="0 0 800 420" role="img" aria-label="雲霄縣鄉鎮示意圖">'
   +'<rect x="0" y="0" width="800" height="420" class="mapsea"/>'
   +town(30,30,180,110,"#e8dfc8","zz-yunxiao","下河鄉","西北山區")
   +town(210,30,180,110,"#dfd3b4","zz-yunxiao","火田鎮","")
   +town(390,30,180,110,"#e8dfc8","zz-yunxiao","和平鄉","西部")
-  +town(570,30,200,110,"#cfe0d2","zz-yunxiao","東廈鎮","漳江口・距縣城5km")
+  +town(570,30,200,110,"#eedfd4","zz-yunxiao","東廈鎮","漳江口・距縣城5km")
   +town(30,140,180,110,"#dfd3b4","zz-yunxiao","馬鋪鄉","西南山區")
-  +town(210,140,180,110,"#b9d3bd","zz-yunxiao","雲陵鎮","老縣城")
-  +town(390,140,180,110,"#b9d3bd","zz-yunxiao","莆美鎮","縣政府現址")
+  +town(210,140,180,110,"#e3c3ae","zz-yunxiao","雲陵鎮","老縣城")
+  +town(390,140,180,110,"#e3c3ae","zz-yunxiao","莆美鎮","縣政府現址")
   +town(570,140,200,110,"#e8dfc8","zz-dongshan","列嶼鎮","東南沿海")
   +town(210,250,180,120,"#e8dfc8","zz-chendai","常山開發區","南洋味")
-  +town(390,250,380,120,"#9fc7a6","zz-chendai","陳岱鎮","東南部・海岸線21.5km")
+  +town(390,250,380,120,"#d9a583","zz-chendai","陳岱鎮","東南部・海岸線21.5km")
   +'<text x="425" y="300" class="mapstar">★</text><text x="448" y="306" class="maplabel">竹港村（陳岱西北）</text>'
   +'<text x="620" y="405" class="mapsea-label">東山灣 → 東山島</text>'
   +'</svg>'
+  +'</figure></div>'
   +'<p class="count">竹港村在陳岱鎮西北面，南邊常山開發區、西邊詔安、324國道穿村；去縣城往北約30分鐘，去東山往東南約70分鐘。</p>';
   return m;
 }
