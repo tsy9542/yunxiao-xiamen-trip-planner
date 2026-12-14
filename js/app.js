@@ -398,7 +398,8 @@ var QUICK={
  rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="超市"||c.t==="超商"||c.t==="溫泉"||isDrink(c);}},
  cheap:{label:"便宜餐廳・螺螄粉・烤串（近的先）",pick:function(c){return c.p<=2&&c.r!=="廈門"&&(c.t==="餐廳"||/螺螄粉|肉夾饃|水煎包|生煎|烤串|燒烤|四果湯|浮棗/.test(c.n+c.desc));}},
  super:{label:"超市／超商（近的先）",pick:function(c){return (c.t==="超市"||c.t==="超商")&&c.r!=="廈門";}},
- newplace:{label:"沒去過的新地方（由近到遠）",pick:function(c){return c.cat==="zz-around";}}
+ newplace:{label:"沒去過的新地方（由近到遠）",pick:function(c){return c.cat==="zz-around";}},
+ family:{label:"親子・長輩友善（平坦好走、節奏慢，近的先）",pick:function(c){return /親子|長輩|阿公|阿嬤|小孩|溫泉|公園|博物館|農場|遊船|平坦|好走/.test(c.n+c.desc+c.t);}}
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
