@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>金廈小三通旅遊企劃｜2027/2/6–2/14</title>
+<meta name="description" content="2027年春節金廈小三通探親行程：廈門一天、雲霄竹港村為基地的半日與一日遊、本地市場與便宜小吃清單。">
+<style>
+:root{
+  --bg:#eef1ee; --panel:#fbfcfa; --panel2:#e3eae4; --ink:#22302a; --muted:#5d6f66;
+  --line:#c9d4cb; --accent:#17604a; --accent-ink:#fff; --brick:#b4502e; --gold:#9a7414;
+  --local:#17604a; --tourist:#b4502e; --mixed:#7a5a12; --warn-bg:#fdf3e3; --warn-ink:#7a5410;
+  --chip:#e7ede8; --shadow:0 1px 3px rgba(30,50,40,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141a17;--panel:#1d2621;--panel2:#26322b;--ink:#e6ede8;--muted:#a7b8ad;--line:#35443b;
+  --accent:#3fa37f;--brick:#e08a63;--gold:#d9b45c;--local:#5cc79c;--tourist:#e08a63;--mixed:#d9b45c;
+  --warn-bg:#33290f;--warn-ink:#e8c87a;--chip:#2a362f;--shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;line-height:1.55;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:36px;font:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+h1{font-size:clamp(24px,4.5vw,34px);margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:15px}
+.fact span{color:var(--muted);font-size:13.5px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+nav.tabs{background:var(--bg);padding:10px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:721px){nav.tabs{position:sticky;top:0;z-index:20}}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14.5px}
+nav.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.tools{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 14px;box-shadow:var(--shadow)}
+.tools .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tools select{padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.tools label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.quick{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.quick p{margin:0 0 8px;font-weight:700;font-size:14.5px}
+.quick button{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;margin:0 6px 6px 0}
+.quick button:hover{background:var(--accent);color:var(--accent-ink)}
+#quickOut{font-size:14.5px}
+#quickOut ol{margin:8px 0;padding-left:22px}
+h2{font-size:21px;margin:26px 0 6px}
+h3{font-size:16.5px;margin:18px 0 6px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.card h3{margin:0;font-size:16.5px}
+.card p{margin:0;font-size:14.5px}
+.card .tip{color:var(--muted);font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;background:var(--chip);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.local{color:var(--local);font-weight:700}
+.tag.tourist{color:var(--tourist);font-weight:700}
+.tag.mixed{color:var(--mixed);font-weight:700}
+.meta{font-size:13px;color:var(--muted);display:grid;gap:2px}
+.card .gaode{margin-top:auto;padding-top:6px}
+.card .gaode a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2)}
+tr:last-child td{border-bottom:none}
+@media(max-width:720px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:6px 0}
+  td{border-bottom:none;padding:4px 12px}
+  td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:700}
+}
+.route{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:14px 0}
+.node{flex:1 1 130px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;cursor:pointer;color:var(--ink)}
+.node b{display:block;font-size:15px}
+.node span{font-size:12.5px;color:var(--muted)}
+.arrow{align-self:center;padding:0 4px;color:var(--muted)}
+@media(max-width:720px){.arrow{transform:rotate(90deg);width:100%;text-align:center;padding:2px 0}.node{flex:1 1 100%}}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.calc .row{display:flex;flex-wrap:wrap;gap:12px}
+.calc label{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.calc input{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#calcOut{margin-top:12px;font-size:15px}
+#calcOut b{color:var(--brick)}
+.count{color:var(--muted);font-size:13.5px;margin:4px 0 10px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+.hidden{display:none!important}
+.rank{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>金廈小三通旅遊企劃</h1>
+<p class="sub">2027 年春節探親行程 · 廈門住一晚，之後以雲霄縣竹港村為基地，半日／一日遊慢慢逛</p>
+<div class="facts">
+  <div class="fact"><b>2/6（六）初一 · 出發</b><span>08:00 松山飛金門，轉小三通船到廈門五通，當天住廈門、逛廈門</span></div>
+  <div class="fact"><b>2/7（日）初二 · 回村</b><span>廈門北站搭動車到雲霄站，接駁回竹港村探親</span></div>
+  <div class="fact"><b>2/8–2/13 · 基地生活</b><span>以竹港村為中心：雲霄縣城、陳岱、東山島、漳州古城半日／一日遊，下午或晚上回來陪家人</span></div>
+  <div class="fact"><b>2/14（日）初八 · 回程</b><span>晚上 20:00 抵達松山。船班與航班確認後，用下方「回程倒推」算最晚出發時間</span></div>
+</div>
+<div class="warn"><strong>先講清楚：</strong>2027 年 2/6 與 2/14 的金門水頭—廈門五通船班表，截至 2026 年 12 月尚未公布，本頁不編造船班時間，出發前請查官方公告再訂票。春節期間許多小店會休息，卡片上沒寫明營業時間的，一律標「春節營業未查證」，出發前用高德地圖或電話再確認。車程都是估算，春節車流大要再加緩衝。</div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="分類"></nav>
+
+<section class="tools" aria-label="搜尋與篩選">
+  <div class="row">
+    <input type="search" id="q" placeholder="全站搜尋：市場、水面、夜市、海底撈…" aria-label="全站搜尋">
+    <label>地區<select id="fRegion"><option value="">全部地區</option></select></label>
+    <label>類型<select id="fType"><option value="">全部類型</option></select></label>
+    <label>本地／觀光<select id="fAud"><option value="">全部</option><option value="local">本地人常去</option><option value="mixed">本地＋觀光客</option><option value="tourist">觀光客愛去</option></select></label>
+    <label>價格帶<select id="fPrice"><option value="">全部</option><option value="1">¥ 便宜</option><option value="2">¥¥ 中等</option><option value="3">¥¥¥ 較貴</option></select></label>
+    <label>時長<select id="fDur"><option value="">全部</option><option value="short">1–2 小時</option><option value="half">半日</option><option value="full">一日</option></select></label>
+    <label>車程上限<select id="fDrive"><option value="">不限</option><option value="30">30 分鐘內</option><option value="60">1 小時內</option><option value="90">1.5 小時內</option></select></label>
+  </div>
+  <div class="quick">
+    <p>臨時想出門？點一個情境，自動拼一條路線：</p>
+    <button type="button" data-quick="afternoon">只剩一下午</button>
+    <button type="button" data-quick="snack">想吃便宜小吃</button>
+    <button type="button" data-quick="market">想逛市場挖寶</button>
+    <button type="button" data-quick="sea">想看海</button>
+    <button type="button" data-quick="rain">下雨天備案</button>
+    <div id="quickOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<main id="main"></main>
+
+<footer>
+  <p>使用方式：每張卡片都有「高德搜尋」連結，點開可在高德地圖查即時營業時間、評價與導航；本頁不假裝有即時資料。價格帶是概念分級（¥ 便宜／¥¥ 中等／¥¥¥ 較貴），實際金額以現場為準。</p>
+  <p>金廈小三通旅遊企劃 v1.0.0 · 資料整理於 2026 年 12 月，出發前請再確認船班、車次與春節營業狀況。</p>
+</footer>
+</div>
+<script>
+"use strict";
+var CATS=[
+ ["overview","總覽行程"],["stay","廈門住宿"],["xiamen","廈門市場小吃"],["yunxiao","雲霄縣城"],
+ ["chendai","陳岱"],["dongshan","東山島"],["zhangzhou","漳州古城"],["chains","零食挖寶連鎖"],
+ ["nature","自然景觀"],["transport","交通"]
+];
+/* 卡片欄位: n名稱 r地區 cat分類 t類型 a:local/mixed/tourist p價格1-3 d:short/half/full
+   drive分鐘(估算) driveTxt車程說明 desc說明 tip提醒 spring春節風險 q高德搜尋詞 */
+var SPRING_H="春節營業未查證，出發前用高德／電話確認（小店初一至初三休息機率高）";
+var SPRING_M="春節營業未查證，出發前用高德確認（市場通常初二後逐步恢復）";
+var SPRING_L="春節多半照常營業，仍建議出發前用高德確認";
+var CARDS=[
+/* 廈門 */
+{n:"八市（第八市場）",r:"廈門",cat:"xiamen",t:"市場",a:"mixed",p:1,d:"half",drive:20,driveTxt:"思明老城住宿步行可達；集美出發約 40 分鐘",desc:"廈門最有名的老市場，開禾路、營平路一帶海鮮、熟食、小吃密密麻麻：阿杰五香、朱記手撕雞、鍾麗君滿煎糕、惠源麵包都在這裡。本地人買菜、觀光客打卡各半，往市場後段繞，老餅鋪、粿店、蜜餞調料更本地。",tip:"初一下午到廈門，適合傍晚來吃一輪再去中山路散步；海鮮現買現加工先問清加工費。",spring:SPRING_M,q:"厦门第八市场 八市"},
+{n:"七市（第七市場）",r:"廈門",cat:"xiamen",t:"市場",a:"local",p:1,d:"short",drive:25,driveTxt:"思明老城出發約 15–25 分鐘",desc:"離八市不遠，卻是真正廈門人買菜的市場，觀光客少很多。想看本地人日常買什麼、物價長怎樣，來這裡比八市準，周邊老店小吃也多是熟客生意。",tip:"適合跟八市排同一天對照著逛：八市吃名氣、七市看日常。",spring:SPRING_M,q:"厦门第七市场 七市"},
+{n:"溪岸路花鳥市場＋美仁宮市場",r:"廈門",cat:"xiamen",t:"市場",a:"local",p:1,d:"half",drive:20,driveTxt:"思明老城出發約 15–20 分鐘",desc:"二市一帶：溪岸路是廈門人買花的老地方，春節前最熱鬧；旁邊美仁宮菜市場是二市的延續，周邊藏著天河西門土筍凍等老店。花市＋菜市＋老城巷弄一次逛完。",tip:"初一花市可能提早收，建議下午早點去；土筍凍價格漲了不少，先看價再點。",spring:SPRING_M,q:"厦门溪岸路花鸟市场"},
+{n:"百家村",r:"廈門",cat:"xiamen",t:"小吃街區",a:"local",p:1,d:"short",drive:20,driveTxt:"中山公園對街，思明老城出發約 15–20 分鐘",desc:"民國時期就有的老市場街區，藏在高樓之間，街頭巷尾都是本地小吃：姜母鴨、煎餃、醬油芒果。廈門一中附近深田路一帶也是學生與校友的回憶小吃集中地。",tip:"傍晚來最有氣氛，適合當晚餐前的開胃散步。",spring:SPRING_H,q:"厦门百家村 深田路"},
+{n:"殿前夜市",r:"廈門",cat:"xiamen",t:"夜市",a:"local",p:1,d:"half",drive:35,driveTxt:"湖里殿前，地鐵 1 號線殿前站旁；思明出發約 35 分鐘",desc:"城中村夜市，物價明顯便宜：燒烤、炒飯、砂鍋、滷味、百元三件的衣服都有，營業到深夜。清水宮附近還能拍到飛機與廟宇同框，是很本地的夜生活。",tip:"如果住湖里／廈門站一帶，這是初一晚上的首選；住思明則要預留來回時間。",spring:SPRING_H,q:"厦门殿前夜市"},
+{n:"石鼓路（集美學村）",r:"廈門",cat:"xiamen",t:"小吃街區",a:"mixed",p:1,d:"half",drive:15,driveTxt:"集美住宿步行可達；思明出發地鐵約 40 分鐘",desc:"集美大學旁的學生美食街，雞動馬達、帕帕烘焙栗酥餅、烤苕皮、印度飛餅，價格是學生價。白天安靜、晚上熱鬧，順路逛龍舟池與嘉庚建築。",tip:"春節學生放假，部分小店可能休息，熱門店通常會開；初二早上搭動車前也能來吃早餐。",spring:SPRING_H,q:"集美石鼓路美食街"},
+{n:"集美學村＋十里長堤",r:"廈門",cat:"xiamen",t:"景觀",a:"mixed",p:1,d:"half",drive:15,driveTxt:"集美住宿步行可達",desc:"嘉庚建築紅磚燕尾脊、龍舟池、嘉庚公園，傍晚到十里長堤看海與跨海地鐵。節奏慢、不花錢，適合初一下午抵達後輕鬆走走。",tip:"學村是校區，拍照以建築外觀與公共區域為主。",spring:SPRING_L,q:"集美学村 十里长堤"},
+{n:"中山路步行街",r:"廈門",cat:"xiamen",t:"小吃街區",a:"tourist",p:2,d:"short",drive:15,driveTxt:"思明老城住宿步行可達",desc:"廈門最有名的商業街，騎樓好看、店家齊全，但小吃價格是觀光客價。適合晚上散步看街景、買伴手禮，認真吃東西建議去八市或百家村。",tip:"初一晚上人潮會很多，帶長輩的話走外圍巷子比較舒服。",spring:SPRING_L,q:"厦门中山路步行街"},
+{n:"沙坡尾",r:"廈門",cat:"xiamen",t:"街區",a:"tourist",p:2,d:"short",drive:25,driveTxt:"思明老城出發約 20–25 分鐘",desc:"老漁港改造的文創街區，拍照好看、小店多，但價格偏觀光客。只有半天在廈門的話，優先級排在市場與夜市之後。",tip:"想去的話跟演武大橋觀景台排一起，傍晚看海。",spring:SPRING_L,q:"厦门沙坡尾"},
+{n:"湖里步行街夜市",r:"廈門",cat:"xiamen",t:"夜市",a:"local",p:1,d:"short",drive:30,driveTxt:"湖里興隆路一帶，思明出發約 30 分鐘",desc:"小而精的本地夜市，周氏臭豆腐、四果湯、鐵板燒，滿滿煙火氣，幾乎沒有觀光客。",tip:"住湖里或去 SM 廣場順路時再排，不用專程跨區。",spring:SPRING_H,q:"厦门湖里步行街夜市 兴隆路"},
+{n:"後埔 506 夜市",r:"廈門",cat:"xiamen",t:"夜市",a:"local",p:1,d:"short",drive:35,driveTxt:"江頭後埔，思明出發約 35 分鐘",desc:"本地人下班覓食的夜市，臭豆腐、熏鴨麵、麻辣燙、炒粉，價格實在。後埔步行街一帶零食集合店也密集，趙一鳴、糖巢都在附近。",tip:"想一次體驗夜市＋零食店，這區很有效率。",spring:SPRING_H,q:"厦门后埔506夜市"},
+{n:"杏林夜市",r:"廈門",cat:"xiamen",t:"夜市",a:"local",p:1,d:"short",drive:25,driveTxt:"集美杏林，地鐵 1 號線杏錦路站；集美住宿約 25 分鐘",desc:"集美在地夜市，苑北路一帶攤販集中，價格是社區價。住集美又不想進島的晚上可以來這裡。",tip:"跟石鼓路二選一即可，石鼓路選擇更多。",spring:SPRING_H,q:"厦门杏林夜市 苑北路"},
+{n:"禾祥西路老店（吳再添、四里沙茶麵）",r:"廈門",cat:"xiamen",t:"小吃",a:"local",p:1,d:"short",drive:20,driveTxt:"思明禾祥西／湖濱四里一帶",desc:"吳再添是買餐票的老派小吃店，四里沙茶麵是本地人認可的沙茶湯頭。兩家都是熟客生意，價格親民，是「校門口等級」的日常美味。",tip:"沙茶麵加料先想好，熱門時段要排隊，初一可能休息先查高德。",spring:SPRING_H,q:"厦门吴再添风味小吃 禾祥西路"},
+{n:"SM 城市廣場",r:"廈門",cat:"xiamen",t:"便宜百貨",a:"mixed",p:2,d:"half",drive:30,driveTxt:"湖里嘉禾路，思明出發約 30 分鐘",desc:"廈門本地人逛的購物中心，品牌齊、餐飲多，MINISO、海底撈等連鎖都有。下雨或想吹冷氣挖寶時的備案，也順路去湖里夜市。",tip:"春節商場通常照常營業，是初一最穩的選擇之一。",spring:SPRING_L,q:"厦门SM城市广场"},
+{n:"明發商業廣場",r:"廈門",cat:"xiamen",t:"便宜百貨",a:"local",p:1,d:"half",drive:25,driveTxt:"思明蓮坂一帶，廈門站附近",desc:"老牌商業廣場，晚上是夜宵與平價小店的天下，價格比新商場親民很多，本地人聚餐常來。想看廈門人的夜生活又不想花大錢，來這裡。",tip:"環境比較市井，重點是吃與挖寶，不是逛精品。",spring:SPRING_M,q:"厦门明发商业广场"},
+/* 雲霄縣城 */
+{n:"將軍山公園＋山腰窯雞",r:"雲霄",cat:"yunxiao",t:"景觀",a:"mixed",p:1,d:"half",drive:35,driveTxt:"竹港村出發約 30–40 分鐘（估算）",desc:"雲霄地標，免費開放：爬山、歸德樓、陳政墓，傍晚看夕陽最舒服，本地人遛娃散步的地方。半山腰大排檔的燒窯雞是雲霄代表味，土雞窯烤金黃多汁。",tip:"去過很多次的話，改傍晚去看夕陽＋吃窯雞，跟白天爬山是不同體驗。",spring:SPRING_L,q:"云霄将军山公园"},
+{n:"金典爵士牛排（將軍山附近）",r:"雲霄",cat:"yunxiao",t:"餐廳",a:"local",p:2,d:"short",drive:35,driveTxt:"竹港村出發約 30–40 分鐘（估算）",desc:"家人常去的牛排店，排在將軍山行程的午餐或晚餐剛好。本頁未查證最新菜單與價格，出發前用高德確認營業與訂位。",tip:"春節家庭聚餐熱門，建議先電話訂位。",spring:SPRING_H,q:"云霄金典爵士牛排"},
+{n:"姑奶奶（雲霄將軍店／寶樓店）",r:"雲霄",cat:"yunxiao",t:"餐廳",a:"local",p:2,d:"short",drive:35,driveTxt:"將軍大道泰景新城／復興西路，竹港村出發約 30–40 分鐘",desc:"漳州在地連鎖家常菜，泉水手工豆腐、酸菜魚、脆皮烤雞、小炒肉，人均約 ¥40–50，茶水米飯水果自助。家庭聚餐穩妥的選擇，雲霄有兩家分店。",tip:"春節可能初二下午後才營業，先電話確認再出門。",spring:SPRING_H,q:"姑奶奶 云霄将军大道"},
+{n:"五板橋水面",r:"雲霄",cat:"yunxiao",t:"小吃",a:"local",p:1,d:"short",drive:30,driveTxt:"綏陽路與金興路交叉口，竹港村出發約 25–35 分鐘",desc:"雲霄水面是當地第一名片：扁扁的鹼水面燙過澆骨湯與澆頭、淋蔥油。五板橋這家總是人滿為患，是本地人早餐的日常。",tip:"早上來最對味，順路逛綏陽農貿市場。",spring:SPRING_H,q:"云霄五板桥水面"},
+{n:"老婆煎餃牛肉麵",r:"雲霄",cat:"yunxiao",t:"小吃",a:"local",p:1,d:"short",drive:30,driveTxt:"元光路一帶，竹港村出發約 25–35 分鐘",desc:"在地人推薦的煎餃配牛肉湯，店名是老闆名字的雲霄話諧音。煎餃、米梭、浮棗、楊桃清，湊一桌雲霄古早味早餐。",tip:"跟水面排同一天早上，二選一或分食。",spring:SPRING_H,q:"云霄老婆煎饺 元光路"},
+{n:"威惠廟＋廟會夜市美食廣場",r:"雲霄",cat:"yunxiao",t:"夜市",a:"local",p:1,d:"half",drive:30,driveTxt:"雲陵鎮老城，竹港村出發約 25–35 分鐘",desc:"開漳聖王祖廟，剪瓷雕華麗；廟前廣場是雲霄的廟會夜市文化街區，老店與傳統零食、地方小吃、燒烤大排檔集中，晚上食客如織。拜拜＋逛夜市一次完成。",tip:"春節廟裡香火旺，晚上來逛夜市、吃水面與手工糕餅，氣氛最好。",spring:SPRING_M,q:"云霄威惠庙美食广场"},
+{n:"和平路／中山路老街",r:"雲霄",cat:"yunxiao",t:"街區",a:"local",p:1,d:"half",drive:30,driveTxt:"雲霄縣城老城，竹港村出發約 25–35 分鐘",desc:"騎樓老街，百年老店、舊書局、手工藝，五步一廟。沒有刻意觀光化，就是小縣城從清晨喧鬧到深夜的日常，適合慢慢走、隨手買小吃。",tip:"跟威惠廟、雲山書院排同一條散步路線。",spring:SPRING_M,q:"云霄和平路老街"},
+{n:"綏陽（寶樹）農貿市場",r:"雲霄",cat:"yunxiao",t:"市場",a:"local",p:1,d:"short",drive:30,driveTxt:"寶城路商圈，竹港村出發約 25–35 分鐘",desc:"縣城重要農貿市場，覆蓋莆美鎮多個社區，海鮮、家禽、蔬果齊全。想看雲霄人買菜的物價與年貨，早上來這裡。",tip:"買海鮮回村裡加菜，先問家人想吃什麼再下手。",spring:SPRING_M,q:"云霄绥阳农贸市场"},
+{n:"雲霄西市場一帶",r:"雲霄",cat:"yunxiao",t:"市場",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城西側，竹港村出發約 25–35 分鐘",desc:"在地綜合市場與水果攤集中區，枇杷、楊桃等雲霄地標水果在這裡比景區便宜。具體攤位未逐一查證，現場看人潮挑攤。",tip:"2 月枇杷季剛開始，價格先比三家。",spring:SPRING_M,q:"云霄西市场"},
+{n:"雲山書院（文史公廟）",r:"雲霄",cat:"yunxiao",t:"景觀",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城老城，竹港村出發約 25–35 分鐘",desc:"清光緒年間建的文廟，祭祀林偕春，建築精美、香火鼎盛，春節很多家長帶孩子來拜拜。安靜有底蘊，適合老街散步中途停留。",tip:"保持安靜，拍照避開祭祀人群。",spring:SPRING_L,q:"云霄云山书院"},
+{n:"燕翼宮＋西林漳州郡衙遺址",r:"雲霄",cat:"yunxiao",t:"景觀",a:"local",p:1,d:"half",drive:40,driveTxt:"火田鎮一帶，竹港村出發約 35–45 分鐘（估算）",desc:"開漳文化路線：陳元光住過的燕翼宮、漳州最初州署遺址。先有雲霄、後有漳州，這條線把家族探親跟地方歷史連起來。",tip:"跟將軍山、威惠廟組成「開漳半日遊」，長輩通常會有興趣。",spring:SPRING_L,q:"云霄燕翼宫 西林"},
+{n:"公園炒冰＋四果湯",r:"雲霄",cat:"yunxiao",t:"小吃",a:"local",p:1,d:"short",drive:30,driveTxt:"雲平路一帶，竹港村出發約 25–35 分鐘",desc:"雲霄人的宵夜甜點：炒冰、四果湯、泡菜火鍋、燒烤大排檔，入夜後才是縣城真正的美食時間。",tip:"晚餐吃太飽就外帶回村裡分享。",spring:SPRING_H,q:"云霄公园炒冰 云平路"},
+{n:"鎮三雲煎餃（雲霄店）",r:"雲霄",cat:"yunxiao",t:"小吃",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城，竹港村出發約 25–35 分鐘",desc:"蘿蔔煎餃、韭菜煎餃、花生湯加蛋，平價連鎖小吃，適合當早餐或下午點心，不用排隊等名店。",tip:"春節營業未查證，先用高德確認。",spring:SPRING_H,q:"镇三云煎饺 云霄"},
+{n:"萬星廣場一帶（平價商場）",r:"雲霄",cat:"yunxiao",t:"便宜百貨",a:"local",p:1,d:"half",drive:30,driveTxt:"縣城，竹港村出發約 25–35 分鐘",desc:"縣城商場與周邊小店，周麻婆等平價連鎖餐飲在這裡。想逛便宜百貨、買日用品、吹冷氣，不用跑漳州。",tip:"零食店與奶茶店密度高，適合雨天備案。",spring:SPRING_L,q:"云霄万星广场"},
+{n:"坡兜畲族村＋楊桃島",r:"雲霄",cat:"yunxiao",t:"景觀",a:"local",p:1,d:"half",drive:45,driveTxt:"竹港村出發約 40–50 分鐘（估算）",desc:"畲鄉風情村落與向東渠、楊桃島一線，田園與民俗氛圍，觀光客少。適合想看不一樣的雲霄、又不想跑太遠的下午。",tip:"村落景點設施簡單，重點是散步與拍照。",spring:SPRING_L,q:"云霄坡兜村 杨桃岛"},
+/* 陳岱 */
+{n:"陳岱鎮集市（趕圩）",r:"陳岱",cat:"chendai",t:"市場",a:"local",p:1,d:"half",drive:12,driveTxt:"竹港村出發約 10–15 分鐘（估算）",desc:"陳岱是雲霄東部重要集市，農產品、海鮮、日用雜貨與小吃攤集中，價格親民、氛圍就是鄉鎮日常。趕圩日最熱鬧，非趕圩日也有固定攤位。",tip:"趕圩日期出發前問家人或用高德查，早上來選擇最多。",spring:SPRING_M,q:"云霄陈岱镇集市"},
+{n:"陳岱浮棗（蚝哆）老店",r:"陳岱",cat:"chendai",t:"小吃",a:"local",p:1,d:"short",drive:12,driveTxt:"陳岱鎮上，竹港村出發約 10–15 分鐘",desc:"陳岱代表小吃：鮮蚝、豬肉、蔥薑入模油炸，酥脆鮮香，傳承四十多年的老手藝，柴火現炸。來陳岱沒吃浮棗等於沒來。",tip:"現炸最好吃，多買幾份回村裡給家人。",spring:SPRING_H,q:"陈岱浮枣 云霄"},
+{n:"陳岱老街小吃散步",r:"陳岱",cat:"chendai",t:"小吃街區",a:"local",p:1,d:"half",drive:12,driveTxt:"陳岱鎮中心，竹港村出發約 10–15 分鐘",desc:"鎮中心街道兩旁的小吃攤、早餐店、雜貨店，價格比縣城與古城都親民。適合沒行程的上午：吃早餐、逛雜貨、買水果，慢慢晃。",tip:"具體店家未逐一查證，挑人多的攤位跟著本地人點。",spring:SPRING_H,q:"云霄陈岱镇 老街"},
+{n:"陳岱周邊漁港／海邊散步",r:"陳岱",cat:"chendai",t:"景觀",a:"local",p:1,d:"short",drive:15,driveTxt:"竹港村周邊約 10–20 分鐘（估算）",desc:"不用跑東山島，家門口就有海：漁船、灘塗、紅樹林邊緣的日常海岸。傍晚散步看漁船回港，是探親行程裡最放鬆的一段。",tip:"注意潮汐與路面濕滑，帶長輩走平坦路段。",spring:SPRING_L,q:"云霄陈岱 渔港"},
+{n:"竹塔村紅樹林一帶",r:"陳岱",cat:"chendai",t:"景觀",a:"local",p:1,d:"short",drive:20,driveTxt:"福岐北路竹塔村，竹港村出發約 15–25 分鐘（估算）",desc:"漳江口紅樹林外圍村落，有海鮮小飯店與濕地景觀。想吃海鮮又不想去東山島人擠人，這裡是本地選擇。",tip:"海鮮先問價再點，春節價格會浮動。",spring:SPRING_H,q:"云霄竹塔村 红树林"},
+/* 東山島 */
+{n:"銅陵人民市場（舊市場）",r:"東山島",cat:"dongshan",t:"市場",a:"mixed",p:1,d:"half",drive:70,driveTxt:"竹港村出發約 60–75 分鐘（估算）",desc:"銅陵人每天逛的老市場，海鮮與傳統小吃都在這：肖米、燒腱靈、金錢肉、麥仔煎、魚粥、狗母魚丸。早上或中午前來，好魚與小吃都還在。",tip:"這是東山島最值得的「便宜吃法」，勝過景區大排檔。",spring:SPRING_M,q:"东山铜陵人民市场"},
+{n:"帝業農貿市場（桂花市場）",r:"東山島",cat:"dongshan",t:"市場",a:"local",p:1,d:"short",drive:70,driveTxt:"銅陵鎮，竹港村出發約 60–75 分鐘",desc:"銅陵本地人買菜的新市場，觀光客比人民市場少，傳統小吃也買得到。兩個市場距離不遠，可以對照著逛。",tip:"想買海鮮回大阿姨家加菜，這裡價格更日常。",spring:SPRING_M,q:"东山帝业农贸市场 桂花市场"},
+{n:"西埔中心市場",r:"東山島",cat:"dongshan",t:"市場",a:"local",p:1,d:"half",drive:45,driveTxt:"西埔鎮，竹港村出發約 40–50 分鐘（估算）",desc:"東山島最大的海鮮市場，海鮮種類最全，十里八鄉的人都來採購，凌晨就開始交易。價格比銅陵景區一帶實在，是本地人的批發日常。",tip:"順路逛頂西東市場，環境更新、逛起來舒服。",spring:SPRING_M,q:"东山西埔中心市场"},
+{n:"頂西東市場",r:"東山島",cat:"dongshan",t:"市場",a:"local",p:1,d:"short",drive:45,driveTxt:"西埔鎮中心，竹港村出發約 40–50 分鐘",desc:"玻璃大樓裡的新式市場，一層活鮮與肉菜攤，整潔好逛。帶長輩來買海鮮，這裡比傳統市場輕鬆。",tip:"跟西埔中心市場排同一趟上午行程。",spring:SPRING_M,q:"东山顶西东市场"},
+{n:"銅陵夜市",r:"東山島",cat:"dongshan",t:"夜市",a:"mixed",p:2,d:"half",drive:70,driveTxt:"銅陵鎮，竹港村出發約 60–75 分鐘",desc:"晚上吃海鮮大排檔與小吃的集中地，選擇多但價格要挑：先看菜單標價、問清斤兩再點。南門灣海堤泡茶燒烤也是夜晚玩法。",tip:"避開沒標價的大排檔；小吃攤比海鮮大排檔更划算。",spring:SPRING_M,q:"东山铜陵夜市"},
+{n:"南門灣＋頂街",r:"東山島",cat:"dongshan",t:"景觀",a:"tourist",p:2,d:"half",drive:70,driveTxt:"銅陵鎮，竹港村出發約 60–75 分鐘",desc:"半邊小鎮半邊海的經典畫面，頂街文藝小店多。好看但人多、東西貴，適合散步拍照，吃東西回人民市場。",tip:"春節人潮大，建議平日上午或傍晚來。",spring:SPRING_L,q:"东山南门湾 顶街"},
+{n:"馬鑾灣",r:"東山島",cat:"dongshan",t:"景觀",a:"mixed",p:1,d:"half",drive:65,driveTxt:"康美鎮，竹港村出發約 55–70 分鐘（估算）",desc:"月牙形海灣，沙細水清，免費開放。2 月不能下水，但散步、看海、拍沙灘都舒服，人比南門灣少。",tip:"海邊風大，帶防風外套；周邊大排檔價格偏高。",spring:SPRING_L,q:"东山马銮湾"},
+{n:"金鑾灣（鏡面沙灘）",r:"東山島",cat:"dongshan",t:"景觀",a:"mixed",p:1,d:"half",drive:65,driveTxt:"竹港村出發約 55–70 分鐘（估算）",desc:"退潮後灘塗平整如鏡，看日出的首選，免費。清晨來最美，順便挖蛤蜊、看拉網。",tip:"查好潮汐再出發，退潮時段效果最好。",spring:SPRING_L,q:"东山金銮湾"},
+{n:"蘇峰山環島路＋岩雅村",r:"東山島",cat:"dongshan",t:"景觀",a:"mixed",p:1,d:"half",drive:60,driveTxt:"西埔鎮蘇峰山路，竹港村出發約 50–65 分鐘",desc:"一半山一半海的環島路，免費；岔路進岩雅村是依山面海的石頭古漁村，藤蔓老屋、幾乎沒商業化。下午光線最好。",tip:"環島路有單行與停車規則，騎電驢或包車比較輕鬆。",spring:SPRING_L,q:"东山苏峰山环岛路 岩雅村"},
+{n:"澳角村（天涯澳角）",r:"東山島",cat:"dongshan",t:"景觀",a:"local",p:1,d:"half",drive:75,driveTxt:"陳城鎮，竹港村出發約 65–80 分鐘（估算）",desc:"夾在兩個海灣之間的 X 型漁村，雙月灣、礁石、風車沙灘、漁港落日，免費且觀光客少。退潮時能走近礁石秘境。",tip:"查潮汐、穿防滑鞋；村裡吃食簡單，先在西埔吃飽。",spring:SPRING_L,q:"东山澳角村 天涯澳角"},
+{n:"宮前灣漁港",r:"東山島",cat:"dongshan",t:"景觀",a:"local",p:1,d:"short",drive:60,driveTxt:"陳城鎮宮前村，竹港村出發約 55–65 分鐘",desc:"東山最大的漁港，傍晚漁船回港最熱鬧，日落把海面染成橙紅，岸邊有剛卸下的海鮮。本地人的日常風景，不是景區。",tip:"傍晚來，看完日落回西埔吃晚餐。",spring:SPRING_L,q:"东山宫前湾渔港"},
+{n:"烏礁灣風車海灣",r:"東山島",cat:"dongshan",t:"景觀",a:"local",p:1,d:"short",drive:65,driveTxt:"竹港村出發約 55–70 分鐘（估算）",desc:"東山最長的海灣，黑礁石配巨大風車田，人少安靜，適合散步拍照。跟蘇峰山、澳角排同一條海岸線。",tip:"風大，拍照注意安全距離。",spring:SPRING_L,q:"东山乌礁湾"},
+{n:"風動石景區",r:"東山島",cat:"dongshan",t:"景觀",a:"tourist",p:2,d:"half",drive:70,driveTxt:"銅陵鎮，竹港村出發約 60–75 分鐘",desc:"東山招牌景點，門票約 ¥45。去過很多次的話可以跳過，把時間留給市場與澳角；第一次來的家人可以安排。",tip:"春節購票可能排隊，先查官方公告。",spring:SPRING_L,q:"东山风动石景区"},
+{n:"姑奶奶（東山店）",r:"東山島",cat:"dongshan",t:"餐廳",a:"local",p:2,d:"short",drive:50,driveTxt:"西埔鎮中心，竹港村出發約 45–55 分鐘",desc:"在東山想吃一頓價格透明的家常菜，姑奶奶東山店比景區大排檔穩妥。手工豆腐、酸菜魚、糖醋排骨都是招牌。",tip:"春節營業未查證，先電話確認。",spring:SPRING_H,q:"姑奶奶 东山店 西埔"},
+/* 漳州 */
+{n:"漳州古城",r:"漳州",cat:"zhangzhou",t:"街區",a:"tourist",p:2,d:"half",drive:100,driveTxt:"竹港村出發約 90–110 分鐘（估算）",desc:"氛圍很好：騎樓、牌坊、老街巷，適合慢慢逛、拍照、喝茶。但古城內小吃與文創店多是觀光客價，吃東西請走出古城去北橋、菜市路一帶。",tip:"策略：古城只逛氛圍，外圍市場負責吃飽。",spring:SPRING_L,q:"漳州古城"},
+{n:"北橋市場",r:"漳州",cat:"zhangzhou",t:"市場",a:"local",p:1,d:"half",drive:100,driveTxt:"大同路，竹港村出發約 90–110 分鐘",desc:"漳州市中心最大的菜市場，本地人味蕾地圖的中心。市場邊北橋鍋邊糊、原水仙花園豆花都是老店，便宜大碗。",tip:"早上來：鍋邊糊加油條、豆花粉絲，一次吃齊漳州早餐。",spring:SPRING_M,q:"漳州北桥市场"},
+{n:"菜市路早餐街",r:"漳州",cat:"zhangzhou",t:"小吃街區",a:"local",p:1,d:"short",drive:100,driveTxt:"菜市路與新華東路交匯，竹港村出發約 90–110 分鐘",desc:"御書牌坊旁騎樓老街，漳州煙火氣最濃的早餐聚集地：現炸油條、滷麵、鍋邊糊、豆花，種類多、風味正。",tip:"跟古城步行可達，先吃早餐再逛古城。",spring:SPRING_H,q:"漳州菜市路 早餐"},
+{n:"柑仔市",r:"漳州",cat:"zhangzhou",t:"市場",a:"local",p:1,d:"short",drive:100,driveTxt:"古城周邊，竹港村出發約 90–110 分鐘",desc:"閩南古早味藏寶庫，阿標鍋邊糊加花蛤的湯頭鮮甜。沒有刻意包裝，就是老漳州的日常市場。",tip:"鍋邊糊多是早餐時段，別太晚來。",spring:SPRING_H,q:"漳州柑仔市 锅边糊"},
+{n:"蒼園市場＋蒼園鍋邊糊",r:"漳州",cat:"zhangzhou",t:"市場",a:"local",p:1,d:"short",drive:100,driveTxt:"蒼園路，竹港村出發約 90–110 分鐘",desc:"社區菜市場邊的小店，熟客為主、老闆熱情。蒼園一帶還有干拌麵、四果湯、牛肉麵，是本地人的一日三餐圈。",tip:"適合古城逛累後走出來吃正餐。",spring:SPRING_H,q:"漳州苍园市场 锅边糊"},
+{n:"青年路鍋邊糊＋公園四果湯",r:"漳州",cat:"zhangzhou",t:"小吃",a:"local",p:1,d:"short",drive:100,driveTxt:"青年路／新華西路中山公園旁",desc:"青年路鍋邊糊是老漳州人的心頭好；中山公園後門四果湯配料十幾種，刨冰加蜜糖水，是漳州人的甜點執念。",tip:"2 月天涼，四果湯可以點常溫少冰。",spring:SPRING_H,q:"漳州青年路锅边糊 公园四果汤"},
+{n:"中山公園＋新華西路",r:"漳州",cat:"zhangzhou",t:"街區",a:"local",p:1,d:"short",drive:100,driveTxt:"古城西側，竹港村出發約 90–110 分鐘",desc:"本地人散步的公園，周邊小吃與老店密集，新華西路有 MINISO 等連鎖。逛古城中途來這裡歇腳、吃四果湯。",tip:"公園周邊停車不易，建議步行串連。",spring:SPRING_L,q:"漳州中山公园 新华西路"},
+{n:"姑奶奶（漳州延安店）",r:"漳州",cat:"zhangzhou",t:"餐廳",a:"local",p:2,d:"short",drive:100,driveTxt:"延安北路，竹港村出發約 90–110 分鐘",desc:"古城一日遊的正餐備案：位置方便、價格透明，人均約 ¥43，手工豆腐與小炒肉是招牌。比古城內餐廳划算。",tip:"往年春節曾初二下午起營業，今年未查證，先確認。",spring:SPRING_H,q:"姑奶奶 漳州延安北路"},
+/* 連鎖挖寶 */
+{n:"好想來品牌零食",r:"多地",cat:"chains",t:"零食店",a:"local",p:1,d:"short",drive:30,driveTxt:"漳州、廈門已有多家；雲霄門市未查證",desc:"量販零食集合店，幾千款零食拆零賣、價格低。漳州與廈門確定有店；雲霄縣城是否已開，本頁未查證，用高德搜「好想來 雲霄」確認最近門市。",tip:"買年貨零食回村裡分享，比超市划算；注意效期。",spring:SPRING_L,q:"好想来品牌零食 云霄"},
+{n:"趙一鳴零食",r:"多地",cat:"chains",t:"零食店",a:"local",p:1,d:"short",drive:30,driveTxt:"漳州、廈門已有多家；雲霄門市未查證",desc:"與好想來同類的量販零食店，廈門後埔步行街一帶密集。雲霄門市未查證，出發前用高德確認，不要專程跑空。",tip:"跟好想來、糖巢比價，同一商圈常三家打擂台。",spring:SPRING_L,q:"赵一鸣零食 云霄"},
+{n:"糖巢零食（福建本土）",r:"多地",cat:"chains",t:"零食店",a:"local",p:1,d:"short",drive:30,driveTxt:"福建本土品牌，漳州、廈門門市多",desc:"福建起家的量販零食品牌，在漳州、廈門密度很高，雲霄縣城也可先用高德搜尋。想體驗「零食店挖寶」，這家最容易遇到。",tip:"童年零食與大牌低價都有，適合買伴手禮。",spring:SPRING_L,q:"糖巢零食 云霄"},
+{n:"海底撈（廈門中山路店）",r:"廈門",cat:"chains",t:"餐廳",a:"mixed",p:3,d:"half",drive:15,driveTxt:"中山路步行街美都商廈，思明住宿步行可達",desc:"初一晚上想體驗海底撈，住思明的話這家最方便。春節排隊會很長，務必提前在官方管道訂位或取號。",tip:"價格是全程最貴的一餐，預算先講好；集美萬達也有分店。",spring:SPRING_L,q:"海底捞 厦门中山路店"},
+{n:"海底撈（漳州萬達廣場店）",r:"漳州",cat:"chains",t:"餐廳",a:"mixed",p:3,d:"half",drive:105,driveTxt:"龍文區建元東路萬達，竹港村出發約 95–115 分鐘",desc:"漳州古城一日遊的晚餐選項，萬達商圈停車方便。雲霄縣城沒有海底撈，想吃要排進漳州或廈門行程。",tip:"先訂位；吃完回村車程約 1.5 小時，別太晚。",spring:SPRING_L,q:"海底捞 漳州万达广场"},
+{n:"MINISO 名創優品（雲霄復興西路店）",r:"雲霄",cat:"chains",t:"挖寶店",a:"local",p:1,d:"short",drive:30,driveTxt:"雲陵鎮復興西路，竹港村出發約 25–35 分鐘",desc:"門市資料顯示雲霄縣城有 MINISO，資料年份較舊，出發前用高德確認是否仍在營業。挖寶小物、IP 聯名、生活用品價格親民。",tip:"跟姑奶奶寶樓店同在復興西路一帶，可排同一趟。",spring:SPRING_L,q:"MINISO名创优品 云霄复兴西路"},
+{n:"MINISO 名創優品（漳州新華西路店）",r:"漳州",cat:"chains",t:"挖寶店",a:"local",p:1,d:"short",drive:100,driveTxt:"芗城區新華西路，古城步行範圍",desc:"古城一日遊順路挖寶，印象匯、世紀廣場一帶也有分店。比古城文創店便宜很多。",tip:"買小禮物給家人，這裡比景區商店划算。",spring:SPRING_L,q:"MINISO名创优品 漳州新华西路"},
+{n:"MINISO 名創優品（廈門中山路／SM 店）",r:"廈門",cat:"chains",t:"挖寶店",a:"mixed",p:1,d:"short",drive:15,driveTxt:"中山路步行街或 SM 城市廣場",desc:"初一在廈門就能先逛一輪，門市大、品項全。住思明去中山路店，住湖里去 SM 店。",tip:"春節商場照常營業，是最穩的挖寶行程。",spring:SPRING_L,q:"MINISO名创优品 厦门中山路"},
+{n:"蜜雪冰城／古茗（雲霄縣城）",r:"雲霄",cat:"chains",t:"飲料",a:"local",p:1,d:"short",drive:30,driveTxt:"縣城多家分店，竹港村出發約 25–35 分鐘",desc:"雲霄縣城茶飲密度很高，蜜雪冰城與古茗各有十家左右。便宜大杯，逛縣城時隨手一杯，是本地年輕人的日常。",tip:"春節部分門市休息，挑有開的就好，不用專程找。",spring:SPRING_M,q:"蜜雪冰城 云霄县"},
+{n:"德克士（雲霄店）",r:"雲霄",cat:"chains",t:"餐廳",a:"local",p:2,d:"short",drive:30,driveTxt:"縣城，竹港村出發約 25–35 分鐘",desc:"縣城連鎖速食，手槍腿是招牌，評價不錯。想換口味或帶小朋友吃飯時的備案。",tip:"春節營業未查證，先用高德確認。",spring:SPRING_L,q:"德克士 云霄店"},
+/* 自然 */
+{n:"漳江口紅樹林國家級自然保護區",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:25,driveTxt:"東廈鎮漳江入海口，竹港村出發約 20–30 分鐘（估算）",desc:"北回歸線以北面積最大的天然紅樹林，國際重要濕地，水鳥兩百多種。離竹港村很近，是家門口的世界級自然景觀，適合清晨或傍晚看鳥。",tip:"保護區參觀方式與開放範圍出發前查公告；帶望遠鏡更值。",spring:SPRING_L,q:"漳江口红树林国家级自然保护区"},
+{n:"佳洲島",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:30,driveTxt:"漳江入海口，竹港村出發約 25–35 分鐘（估算）",desc:"田園與紅樹林相映的小島，農民創業園、花田、趕海拾貝。跟紅樹林排同一條濱海半日線，人少安靜。",tip:"花季與活動依季節而定，現場看公告。",spring:SPRING_L,q:"云霄佳洲岛"},
+{n:"烏山風景區＋烏山天池",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"full",drive:60,driveTxt:"雲霄、詔安、平和交界，縣城出發約 30 公里山路",desc:"奇峰、異石、曲洞、碧水、雲海，主峰海拔約 1050 米，天池水清如藍。未完全開發，登山有難度、部分路段訊號弱，適合體力好的一日遊。",tip:"自駕或包車前往，不要單獨走未開發路線；查天氣再出發。",spring:SPRING_L,q:"云霄乌山风景区 天池"},
+{n:"內洞村＋棪樹村（枇杷村）",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"half",drive:50,driveTxt:"和平鄉，竹港村出發約 45–60 分鐘（估算）",desc:"烏山腳下的古村落：內洞土樓與溪流、棪樹萬畝枇杷林與木棧道。2 月枇杷季，山村氛圍濃，觀光客少。",tip:"跟烏山排同一天，或單獨半日慢慢逛村子。",spring:SPRING_L,q:"云霄内洞村 棪树村"},
+{n:"七星山風景區",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"short",drive:35,driveTxt:"縣城周邊，竹港村出發約 30–40 分鐘（估算）",desc:"七座小山如北斗七星，山上有亭台與人文景觀，登高望遠。比將軍山安靜，適合想爬山又不想人擠人的早上。",tip:"設施簡單，帶水與防曬。",spring:SPRING_L,q:"云霄七星山风景区"},
+{n:"南湖生態園",r:"雲霄",cat:"nature",t:"自然",a:"local",p:1,d:"short",drive:35,driveTxt:"縣城周邊，竹港村出發約 30–40 分鐘（估算）",desc:"縣城邊的生態園與花田，本地人散步休閒的地方。跟佳洲島、紅樹林組成濱海浪漫線的一站。",tip:"花田依季節變化，適合傍晚散步。",spring:SPRING_L,q:"云霄南湖生态园"},
+{n:"金湯灣海水溫泉",r:"雲霄",cat:"nature",t:"溫泉",a:"tourist",p:3,d:"half",drive:40,driveTxt:"竹港村出發約 35–45 分鐘（估算）",desc:"海水溫泉度假酒店，2 月天冷泡湯舒服，但價格是度假區等級。想犒賞家人可以排，預算有限就跳過。",tip:"春節價格與開放先查官方公告，帶泳衣。",spring:SPRING_L,q:"云霄金汤湾海水温泉"},
+{n:"東山灣紅樹林濕地",r:"東山島",cat:"nature",t:"自然",a:"local",p:1,d:"short",drive:45,driveTxt:"西埔灣一帶，竹港村出發約 40–50 分鐘",desc:"免費木棧道濕地公園，退潮時看招潮蟹與彈涂魚。去西埔市場的路上順遊，不用專程。",tip:"退潮時段最有趣，查潮汐表。",spring:SPRING_L,q:"东山湾红树林湿地公园"}
+];
+</script>
+<script>
+"use strict";
+var state={cat:"overview"};
+var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客愛去"};
+var DUR={short:"1–2 小時",half:"半日",full:"一日"};
+var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function gaode(q){return "https://ditu.amap.com/search?query="+encodeURIComponent(q);}
+function cardHTML(c){
+  return '<article class="card"><h3>'+esc(c.n)+'</h3>'
+  +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
+  +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
+  +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
+  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">在高德搜尋「'+esc(c.n.split("（")[0])+'」</a></div></article>';
+}
+function filters(){
+  return {q:document.getElementById("q").value.trim(),region:document.getElementById("fRegion").value,
+  type:document.getElementById("fType").value,aud:document.getElementById("fAud").value,
+  price:document.getElementById("fPrice").value,dur:document.getElementById("fDur").value,
+  drive:document.getElementById("fDrive").value};
+}
+function match(c,f){
+  if(f.q && (c.n+c.r+c.t+c.desc+c.tip).indexOf(f.q)<0) return false;
+  if(f.region && c.r!==f.region) return false;
+  if(f.type && c.t!==f.type) return false;
+  if(f.aud && c.a!==f.aud) return false;
+  if(f.price && c.p!==+f.price) return false;
+  if(f.dur && c.d!==f.dur) return false;
+  if(f.drive && c.drive>+f.drive) return false;
+  return true;
+}
+function anyFilter(f){return f.q||f.region||f.type||f.aud||f.price||f.dur||f.drive;}
+var CATLEDE={
+ xiamen:"初一在廈門只有大半天到一晚：先吃市場與夜市，觀光客景點都標了標籤，自己取捨。住哪一區決定晚上去哪個夜市，見「廈門住宿」。",
+ yunxiao:"縣城是離竹港村最近的逛吃圈：水面早餐、威惠廟夜市、老街散步，半日就能來回，下午回村陪家人剛好。",
+ chendai:"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服。",
+ dongshan:"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的。",
+ zhangzhou:"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊。",
+ chains:"零食店、MINISO、海底撈的實際門市狀況：查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
+ nature:"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。"
+};
+function renderCards(cat){
+  var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(anyFilter(f)||c.cat===cat);});
+  var title=anyFilter(f)?"搜尋／篩選結果（全站）":CATS.filter(function(x){return x[0]===cat;})[0][1];
+  var html="<h2>"+esc(title)+"</h2>";
+  if(!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
+  html+='<p class="count">共 '+list.length+' 張卡片。觀光客愛去的都已加標籤，價格與車程為概念估算。</p>';
+  if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
+  else html+='<div class="grid">'+list.map(cardHTML).join("")+"</div>";
+  document.getElementById("main").innerHTML=html;
+}
+function overviewHTML(){
+  return '<h2>總覽行程</h2><p class="lede">骨幹先定下來，細節用各分類卡片自由組合。2/8–2/13 不用每天排滿：挑 3–4 個半日／一日遊，其餘時間留在村裡陪家人。</p>'
+  +'<div class="route" aria-label="路線示意">'
+  +'<button class="node" data-go="transport"><b>松山機場</b><span>2/6 08:00 起飛</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="transport"><b>金門水頭</b><span>轉小三通船</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="xiamen"><b>廈門五通</b><span>2/6 住一晚</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="transport"><b>廈門北站</b><span>2/7 動車</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="yunxiao"><b>雲霄站</b><span>接駁回村</span></button><span class="arrow">→</span>'
+  +'<button class="node" data-go="chendai"><b>竹港村</b><span>探親基地</span></button></div>'
+  +'<p class="count">路線示意（非比例地圖），點節點跳到對應分類；實際導航請用卡片的高德連結。</p>'
+  +'<table><thead><tr><th>日期</th><th>安排</th><th>重點</th></tr></thead><tbody>'
+  +'<tr><td data-l="日期"><b>2/6（六）初一</b></td><td data-l="安排">08:00 松山飛金門 → 水頭搭船到廈門五通 → 入住廈門。下午：八市／七市或集美學村＋石鼓路；晚上：夜市或海底撈（先訂位）</td><td data-l="重點">船班表未公布，先確認再訂住宿區域；初一小店多休息，夜市與商場最穩</td></tr>'
+  +'<tr><td data-l="日期"><b>2/7（日）初二</b></td><td data-l="安排">廈門北站搭動車到雲霄站（廈深鐵路，車程約 40–60 分鐘，以訂票為準），接駁回竹港村。下午在村裡陪家人，傍晚可去陳岱晃晃</td><td data-l="重點">春節車票熱門，開賣就訂；住集美離廈門北站最近</td></tr>'
+  +'<tr><td data-l="日期"><b>2/8–2/9</b></td><td data-l="安排">雲霄縣城半日遊：五板橋水面早餐 → 綏陽市場 → 和平路老街 → 威惠廟夜市；另一天陳岱集市＋浮棗＋紅樹林</td><td data-l="重點">近程先行，下午回村；初三後小店陸續恢復營業</td></tr>'
+  +'<tr><td data-l="日期"><b>2/10–2/11</b></td><td data-l="安排">東山島一日遊（探望大阿姨）：西埔中心市場 → 蘇峰山環島路／岩雅村 → 銅陵人民市場吃小吃 → 馬鑾灣或金鑾灣看海</td><td data-l="重點">市場吃小吃避開景區大排檔；查潮汐</td></tr>'
+  +'<tr><td data-l="日期"><b>2/12</b></td><td data-l="安排">漳州古城一日遊：北橋市場早餐 → 菜市路／柑仔市 → 古城逛氛圍 → 青年路四果湯 → 萬達海底撈或姑奶奶晚餐</td><td data-l="重點">車程約 1.5 小時，早上出發、傍晚回村</td></tr>'
+  +'<tr><td data-l="日期"><b>2/13</b></td><td data-l="安排">將軍山傍晚看夕陽＋窯雞，或金典爵士牛排／姑奶奶家庭聚餐；買零食與伴手禮（好想來／糖巢／MINISO）</td><td data-l="重點">最後採買日，行李先整理</td></tr>'
+  +'<tr><td data-l="日期"><b>2/14（日）初八</b></td><td data-l="安排">竹港村 → 廈門五通碼頭搭船 → 金門水頭 → 金門機場飛松山，20:00 抵達</td><td data-l="重點">用下方倒推工具算最晚出發時間，春節預留塞車與通關緩衝</td></tr>'
+  +'</tbody></table>'
+  +'<h3>回程倒推（2/14）</h3><div class="calc"><p style="margin-top:0">船班與航班確認後填入，自動算出最晚從竹港村出發的時間。預設值只是範例，不是實際班表。</p>'
+  +'<div class="row"><label>五通碼頭開船時間<input type="time" id="boatTime" value="14:00"></label>'
+  +'<label>竹港村到五通車程（分鐘）<input type="number" id="driveMin" value="150" min="60" max="300"></label>'
+  +'<label>碼頭通關提前（分鐘）<input type="number" id="bufferMin" value="90" min="30" max="240"></label></div>'
+  +'<div id="calcOut" aria-live="polite"></div></div>'
+  +'<h3>半日／一日遊組合速查</h3><table><thead><tr><th>組合</th><th>內容</th><th>車程（估算）</th></tr></thead><tbody>'
+  +'<tr><td data-l="組合">陳岱輕鬆半日</td><td data-l="內容">集市＋浮棗＋老街小吃＋海邊散步</td><td data-l="車程">單程約 15 分鐘</td></tr>'
+  +'<tr><td data-l="組合">雲霄縣城半日</td><td data-l="內容">水面早餐＋市場＋老街＋威惠廟夜市</td><td data-l="車程">單程約 30 分鐘</td></tr>'
+  +'<tr><td data-l="組合">紅樹林半日</td><td data-l="內容">漳江口紅樹林＋佳洲島＋竹塔海鮮</td><td data-l="車程">單程約 25 分鐘</td></tr>'
+  +'<tr><td data-l="組合">東山島一日</td><td data-l="內容">西埔市場＋蘇峰山＋銅陵人民市場＋海灘</td><td data-l="車程">單程約 45–70 分鐘</td></tr>'
+  +'<tr><td data-l="組合">漳州古城一日</td><td data-l="內容">北橋市場＋古城＋四果湯＋海底撈</td><td data-l="車程">單程約 100 分鐘</td></tr>'
+  +'<tr><td data-l="組合">烏山一日</td><td data-l="內容">內洞村＋棪樹村＋烏山天池</td><td data-l="車程">單程約 60 分鐘山路</td></tr>'
+  +'</tbody></table>';
+}
+function stayHTML(){
+  return '<h2>廈門住宿：三個區域怎麼選</h2><p class="lede">只住初一一晚，選區域比選飯店重要。2027 春節房價現在查不到準確數字，下表只給價格帶概念，訂房時再比價；春節熱門區域建議提早訂、可取消的方案優先。</p>'
+  +'<table><thead><tr><th>區域</th><th>優點</th><th>缺點</th><th>價格帶概念</th><th>適合</th></tr></thead><tbody>'
+  +'<tr><td data-l="區域"><span class="rank">推薦 2</span><b>思明老城</b><br>中山路／八市周邊</td><td data-l="優點">逛吃最方便：八市、百家村、中山路步行可達，海底撈中山路店在這裡</td><td data-l="缺點">觀光客多、春節房價最高；初二去廈門北站要跨海，約 50–60 分鐘</td><td data-l="價格帶">¥¥¥ 春節明顯上漲</td><td data-l="適合">想把初一晚上吃好逛滿</td></tr>'
+  +'<tr><td data-l="區域"><span class="rank">推薦 3</span><b>廈門站／湖里</b><br>殿前夜市、SM 廣場一帶</td><td data-l="優點">本地生活圈：殿前夜市、明發夜宵、SM 廣場；去五通碼頭與廈門站都折衷</td><td data-l="缺點">離老城景點與廈門北站都不算近，晚上逛街選擇以夜市為主</td><td data-l="價格帶">¥¥ 相對實在</td><td data-l="適合">想體驗本地夜市、預算優先</td></tr>'
+  +'<tr><td data-l="區域"><span class="rank">推薦 1</span><b>集美學村／石鼓路</b></td><td data-l="優點">學生價小吃、學村與十里長堤散步舒服；離廈門北站近，初二搭動車去雲霄最從容</td><td data-l="缺點">進島去八市／中山路要搭地鐵約 40 分鐘；初一小店可能休息</td><td data-l="價格帶">¥–¥¥ 三區最便宜</td><td data-l="適合">重視初二動線與性價比（本行程首選）</td></tr>'
+  +'</tbody></table>'
+  +'<div class="warn"><strong>推薦理由：</strong>這趟重點是探親與本地逛吃，廈門只停一晚。住集美，初一下午逛學村＋石鼓路吃學生價小吃，初二早上輕鬆到廈門北站搭動車；想吃八市與中山路，就改住思明老城，但要接受春節高房價與初二跨海趕車。五通碼頭到集美車程約 35–45 分鐘（估算），到思明老城約 30–40 分鐘，差異不大。</div>'
+  +'<h3>訂房檢查清單</h3><table><tbody>'
+  +'<tr><td>先確認 2/6 船班抵達五通的時間，再決定住宿區域與當晚行程</td></tr>'
+  +'<tr><td>選可免費取消的方案，春節行程變數多</td></tr>'
+  +'<tr><td>確認飯店離地鐵站步行距離，初二拖行李去廈門北站才輕鬆</td></tr>'
+  +'<tr><td>春節早餐可能簡化，石鼓路／八市的早餐店是備案（先查營業）</td></tr>'
+  +'</tbody></table>';
+}
+function transportHTML(){
+  return '<h2>交通</h2><p class="lede">骨幹：松山 → 金門 →（船）廈門五通 →（動車）雲霄站 → 竹港村。周邊半日／一日遊以自駕、包車或叫車估算，春節車流大，車程都要加緩衝。</p>'
+  +'<table><thead><tr><th>路段</th><th>方式</th><th>時間（估算）</th><th>提醒</th></tr></thead><tbody>'
+  +'<tr><td data-l="路段">松山 → 金門</td><td data-l="方式">國內線航班</td><td data-l="時間">2/6 08:00 起飛，飛行約 1 小時</td><td data-l="提醒">春節機位熱門，提早訂票與報到</td></tr>'
+  +'<tr><td data-l="路段">金門機場 → 水頭碼頭</td><td data-l="方式">計程車／接駁</td><td data-l="時間">約 20–30 分鐘</td><td data-l="提醒">預留提領行李時間，船班銜接不要抓太緊</td></tr>'
+  +'<tr><td data-l="路段">水頭 → 廈門五通</td><td data-l="方式">小三通船</td><td data-l="時間">航程約 30 分鐘</td><td data-l="提醒"><b>2027/2/6 與 2/14 班表尚未公布（截至 2026/12），出發前查官方公告</b>；通關提前 60–90 分鐘到碼頭</td></tr>'
+  +'<tr><td data-l="路段">五通碼頭 → 住宿</td><td data-l="方式">叫車／計程車</td><td data-l="時間">思明老城約 30–40 分、湖里約 20–30 分、集美約 35–45 分</td><td data-l="提醒">碼頭外叫車排隊，春節加緩衝</td></tr>'
+  +'<tr><td data-l="路段">廈門北站 → 雲霄站</td><td data-l="方式">動車（廈深鐵路）</td><td data-l="時間">約 40–60 分鐘，以訂票車次為準</td><td data-l="提醒">2/7 初二車票熱門，開賣即訂；證件隨身帶</td></tr>'
+  +'<tr><td data-l="路段">雲霄站 → 竹港村</td><td data-l="方式">家人接送／包車／叫車</td><td data-l="時間">約 35–50 分鐘（估算）</td><td data-l="提醒">先跟家人約好接站或先訂包車</td></tr>'
+  +'<tr><td data-l="路段">竹港村 → 雲霄縣城／陳岱</td><td data-l="方式">自駕／叫車／電動車</td><td data-l="時間">縣城約 30 分、陳岱約 15 分</td><td data-l="提醒">短程最適合臨時出門</td></tr>'
+  +'<tr><td data-l="路段">竹港村 → 東山島</td><td data-l="方式">自駕／包車</td><td data-l="時間">西埔約 45 分、銅陵約 70 分</td><td data-l="提醒">島內可租電動車逛海灣，春節先問價格</td></tr>'
+  +'<tr><td data-l="路段">竹港村 → 漳州古城</td><td data-l="方式">自駕／包車，或雲霄站動車到漳州站再轉車</td><td data-l="時間">開車約 100 分鐘</td><td data-l="提醒">一日遊早上出發；回程避開晚高峰</td></tr>'
+  +'<tr><td data-l="路段">2/14 回程</td><td data-l="方式">竹港村 → 五通（船）→ 水頭 → 金門機場 → 松山 20:00 抵達</td><td data-l="時間">全程抓 6–7 小時緩衝</td><td data-l="提醒">用總覽頁的倒推工具算最晚出發；船班未公布前先不要訂死接送</td></tr>'
+  +'</tbody></table>'
+  +'<div class="warn">證件提醒：小三通與動車訂票需要的證件（台胞證等）出發前逐一確認效期；春節期間碼頭與車站人潮大，重要銜接都提早到。</div>';
+}
+function render(){
+  document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.cat===state.cat?"true":"false");});
+  if(state.cat==="overview"&&!anyFilter(filters())){document.getElementById("main").innerHTML=overviewHTML();bindOverview();}
+  else if(state.cat==="stay"&&!anyFilter(filters())){document.getElementById("main").innerHTML=stayHTML();}
+  else if(state.cat==="transport"&&!anyFilter(filters())){document.getElementById("main").innerHTML=transportHTML();}
+  else renderCards(state.cat);
+}
+function bindOverview(){
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){state.cat=b.dataset.go;render();window.scrollTo(0,0);});});
+  ["boatTime","driveMin","bufferMin"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",calc);});
+  calc();
+}
+function calc(){
+  var t=document.getElementById("boatTime");if(!t)return;
+  var parts=t.value.split(":"),boat=+parts[0]*60+(+parts[1]||0);
+  var drive=+document.getElementById("driveMin").value||150,buf=+document.getElementById("bufferMin").value||90;
+  var leave=boat-drive-buf;
+  function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;}
+  document.getElementById("calcOut").innerHTML="若五通 <b>"+fmt(boat)+"</b> 開船、車程 "+drive+" 分鐘、提前 "+buf+" 分鐘通關：<b>最晚 "+fmt(leave)+" 從竹港村出發</b>。春節塞車風險高，建議再提早 30 分鐘。";
+}
+var QUICK={
+ afternoon:{label:"只剩一下午（近程優先）",pick:function(c){return c.drive<=35&&c.d!=="full"&&c.cat!=="xiamen";}},
+ snack:{label:"想吃便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市")&&c.cat!=="xiamen";}},
+ market:{label:"想逛市場挖寶",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨")&&c.cat!=="xiamen";}},
+ sea:{label:"想看海",pick:function(c){return c.t==="景觀"||c.t==="自然";}},
+ rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="溫泉";}}
+};
+document.querySelectorAll("[data-quick]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var q=QUICK[b.dataset.quick];
+    var list=CARDS.filter(q.pick).sort(function(x,y){return x.drive-y.drive;}).slice(0,4);
+    document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，建議路線（由近到遠）：</p><ol>"
+      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋</a></li>';}).join("")
+      +"</ol><p class='count'>出發前用高德確認春節營業；下午出門建議挑前 2–3 站，傍晚回村陪家人。</p>";
+  });
+});
+var tabs=document.getElementById("tabs");
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.type="button";b.textContent=c[1];b.dataset.cat=c[0];
+  b.addEventListener("click",function(){state.cat=c[0];render();});
+  tabs.appendChild(b);
+});
+var regions=[...new Set(CARDS.map(function(c){return c.r;}))];
+var types=[...new Set(CARDS.map(function(c){return c.t;}))];
+regions.forEach(function(r){var o=document.createElement("option");o.value=r;o.textContent=r;document.getElementById("fRegion").appendChild(o);});
+types.forEach(function(r){var o=document.createElement("option");o.value=r;o.textContent=r;document.getElementById("fType").appendChild(o);});
+["q","fRegion","fType","fAud","fPrice","fDur","fDrive"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",render);
+  document.getElementById(id).addEventListener("change",render);
+});
+render();
+</script>
+</body>
+</html>
