@@ -5,13 +5,14 @@ var AUD={local:"本地人常去",mixed:"本地＋觀光客",tourist:"觀光客�
 var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function gaode(q){return "https://ditu.amap.com/search?query="+encodeURIComponent(q);}
+function gaode(q){return "https://uri.amap.com/search?keyword="+encodeURIComponent(q)+"&src=yunxiao-trip";}
 function cardHTML(c){
   return '<article class="card"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
-  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋「'+esc(c.n.split("（")[0])+'」</a></div></article>';
+  +'<div class="gaode"><a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德地圖</a>'
+  +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
 function filters(){
   return {q:document.getElementById("q").value.trim(),region:document.getElementById("fRegion").value,
@@ -294,7 +295,7 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
     var q=QUICK[b.dataset.quick];
     var list=CARDS.filter(q.pick).sort(q.sort||function(x,y){return x.drive-y.drive;}).slice(0,4);
     document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，建議路線（由近到遠）：</p><ol>"
-      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德搜尋</a></li>';}).join("")
+      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
       +"</ol><p class='count'>出發前用高德確認春節營業。</p>";
   });
 });
@@ -319,3 +320,18 @@ types.forEach(function(r){var o=document.createElement("option");o.value=r;o.tex
   document.getElementById(id).addEventListener("change",render);
 });
 render();
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-copy]"):null;
+  if(!b)return;
+  var txt=b.dataset.copy,old=b.textContent;
+  function done(){b.textContent="已複製";setTimeout(function(){b.textContent=old;},1400);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(err){b.textContent="複製失敗";}
+    document.body.removeChild(ta);
+  }
+});
