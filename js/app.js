@@ -6,9 +6,36 @@ var DUR={short:"1–2 小時",half:"半日",full:"一日"};
 var PRICE={1:"¥ 便宜",2:"¥¥ 中等",3:"¥¥¥ 較貴"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function cleanQ(q){return q.replace(/\s*(美食|小吃|一带|周边|附近)(\s|$)/g," ").replace(/\s+/g," ").trim();}
-function gaode(q,r){
-  var city=(r==="廈門"||r==="同安")?"厦门市":"漳州市";
-  return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
+/* 座標定位優先（開源專案標準做法）：有座標直接 marker 定位，不經關鍵字搜尋；
+   OSM 座標為 WGS84，高德用 GCJ-02，需轉換否則偏幾百公尺。 */
+function wgs2gcj(lat,lon){
+  var a=6378245.0,ee=0.00669342162296594323;
+  function tLat(x,y){var r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));
+    r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+    r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;
+    r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;return r;}
+  function tLon(x,y){var r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));
+    r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+    r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;
+    r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;return r;}
+  var dLat=tLat(lon-105,lat-35),dLon=tLon(lon-105,lat-35);
+  var rad=lat/180*Math.PI,magic=Math.sin(rad);magic=1-ee*magic*magic;
+  var sq=Math.sqrt(magic);
+  dLat=(dLat*180)/((a*(1-ee))/(magic*sq)*Math.PI);
+  dLon=(dLon*180)/(a/sq*Math.cos(rad)*Math.PI);
+  return [lat+dLat,lon+dLon];
+}
+function gaode(c){
+  var co=(typeof COORDS!=="undefined")?COORDS[c.n]:null;
+  if(co){var g=wgs2gcj(co[0],co[1]);
+    return "https://uri.amap.com/marker?position="+g[1].toFixed(6)+","+g[0].toFixed(6)+"&name="+encodeURIComponent(cleanQ(c.q))+"&src=yunxiao-trip&callnative=1";}
+  var city=(c.r==="廈門"||c.r==="同安")?"厦门市":"漳州市";
+  return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(c.q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
+}
+function gmapsCard(c){
+  var co=(typeof COORDS!=="undefined")?COORDS[c.n]:null;
+  if(co) return "https://www.google.com/maps/search/?api=1&query="+co[0]+","+co[1];
+  return gmapsCard(c);
 }
 function xhs(q){return "https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent(cleanQ(q));}
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
@@ -17,8 +44,8 @@ function cardHTML(c){
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
-  +'<div class="gaode"><a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a>'
-  +'<a class="gmaps" href="'+gmaps(c.q)+'" target="_blank" rel="noopener">Google Maps</a>'
+  +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
+  +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
   +'<a class="xhs" href="'+xhs(c.q)+'" target="_blank" rel="noopener">小紅書查筆記</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
 }
@@ -378,7 +405,7 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
     var q=QUICK[b.dataset.quick];
     var list=CARDS.filter(q.pick).sort(q.sort||function(x,y){return x.drive-y.drive;}).slice(0,4);
     document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，建議路線（由近到遠）：</p><ol>"
-      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c.q,c.r)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
+      +list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，車程約 "+c.drive+" 分鐘）— "+esc(c.tip)+' <a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
       +"</ol><p class='count'>出發前用高德確認春節營業。</p>";
   });
 });
