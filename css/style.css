@@ -1,14 +1,14 @@
-/* 金廈小三通旅遊企劃 — 全部樣式（亮／暗色、卡片、導覽、手機版面） */
+/* 金廈小三通旅遊企劃 — 全部樣式（米白底＋深墨綠＋紅磚、亮／暗色、卡片、導覽、手機版面） */
 :root{
-  --bg:#faf6ee; --panel:#fffdf7; --panel2:#f1e8d8; --ink:#2e2a24; --muted:#71665a;
-  --line:#e0d5c0; --accent:#1d5c4d; --accent-ink:#fff; --brick:#b4502e; --gold:#9a7414;
-  --local:#1d5c4d; --tourist:#b4502e; --mixed:#7a5a12; --warn-bg:#fdf3e3; --warn-ink:#7a5410;
-  --chip:#f3ead9; --shadow:0 1px 3px rgba(90,70,40,.10);
+  --bg:#faf6ee; --panel:#fffdf8; --panel2:#f1e8d8; --ink:#2b2a24; --muted:#6f6a5c;
+  --line:#e2d7c3; --accent:#1d5c4d; --accent-ink:#fffdf8; --brick:#b4502e; --gold:#9a7414;
+  --local:#1d5c4d; --tourist:#b4502e; --mixed:#8a6414; --warn-bg:#fdf0dc; --warn-ink:#7a5410;
+  --chip:#f3ecdd; --shadow:0 1px 3px rgba(90,70,40,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#1c1915;--panel:#282219;--panel2:#332b1f;--ink:#f0e9dc;--muted:#b8ab97;--line:#453a2c;
-  --accent:#4db894;--brick:#e08a63;--gold:#d9b45c;--local:#5cc79c;--tourist:#e08a63;--mixed:#d9b45c;
-  --warn-bg:#33290f;--warn-ink:#e8c87a;--chip:#332b1f;--shadow:none;}
+  :root{--bg:#1c1a16;--panel:#26231d;--panel2:#322e26;--ink:#f2ecdf;--muted:#b8ae9a;--line:#454034;
+  --accent:#4db894;--accent-ink:#14201b;--brick:#e08a63;--gold:#d9b45c;--local:#6fd3ab;--tourist:#e08a63;--mixed:#d9b45c;
+  --warn-bg:#38300f;--warn-ink:#e8c87a;--chip:#353126;--shadow:none;}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,14 +26,30 @@ h1{font-size:clamp(24px,4.5vw,34px);margin:0 0 4px;letter-spacing:.02em}
 .fact span{color:var(--muted);font-size:13.5px}
 .warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14.5px}
 nav.tabs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
-@media(min-width:721px){nav.tabs{position:sticky;top:8px;z-index:20}}
+nav.tabs{position:sticky;top:6px;z-index:20}
 .topnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .topnav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left}
 .topnav button b{display:block;font-size:16px}
 .topnav button span{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
 .topnav button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .topnav button[aria-pressed="true"] span{color:var(--accent-ink);opacity:.88}
-@media(max-width:640px){.topnav{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  nav.tabs{padding:9px 10px;top:4px}
+  .topnav{gap:6px}
+  .topnav button{padding:8px 2px;text-align:center}
+  .topnav button b{font-size:14.5px}
+  .topnav button span{display:none}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav .sublabel{display:none}
+  .subnav button{flex:none;padding:7px 13px}
+  main{scroll-margin-top:118px}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact{padding:9px 11px}
+  .fact span{font-size:12.5px}
+  h1{font-size:23px}
+  .card p{font-size:14px}
+}
 .subnav{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .subnav .sublabel{color:var(--muted);font-size:13px;font-weight:700;margin-right:2px}
 .subnav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14.5px}
@@ -46,7 +62,7 @@ nav.tabs{background:var(--panel);border:1px solid var(--line);border-radius:14px
 .subcard b{font-size:16.5px;display:block;margin-bottom:3px}
 .subcard span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block}
 .subcard .n{color:var(--accent);font-weight:700;font-size:13px;margin-top:7px}
-main{scroll-margin-top:14px}
+main{scroll-margin-top:170px}
 @media(min-width:721px){main{scroll-margin-top:175px}}
 .clearbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;align-self:flex-end}
 .tools{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 14px;box-shadow:var(--shadow)}

@@ -35,25 +35,35 @@ function anyFilter(f){return f.q||f.region||f.type||f.aud||f.price||f.dur||f.dri
 var CATLEDE={
  "xm-food":"初一在廈門只有大半天到一晚：先吃市場與夜市，順路散步的景點也放在這裡。觀光客愛去的都標了標籤，自己取捨；住哪一區決定晚上去哪個夜市，見「住宿推薦」。",
  "xm-drinks":"廈門這一晚的飲料：瑞幸先喝起來，再試福建本土的一樹一葉與壺見。門市以高德與品牌小程序的即時資訊為準，春節先下單再去拿。",
- "xm-shop":"廈門的零食店、MINISO、便宜百貨與海底撈。初一商場多半照常營業，是最穩的挖寶行程；查不到門市的標未查證，用高德連結現場確認。",
+ "xm-shop":"廈門的便宜餐廳、超市、超商、零食店與 MINISO。初一商場與超市多半照常營業，是最穩的挖寶行程；螺螄粉、肉夾饃、水煎包、烤串在「市場・小吃・夜市」也有專卡，搜尋框直接打品項名最快。查不到門市的標未查證，用高德連結現場確認。",
  "zz-yunxiao":"縣城是離竹港村最近的逛吃圈：水面早餐、威惠廟夜市、老街散步，飲料店與餐廳也都在這頁，半日就能來回，下午回村陪家人剛好。",
  "zz-chendai":"離家最近、價格最親民的一圈。集市、浮棗、老街小吃，沒行程的日子來這裡晃半天最舒服；飲料目前只查證到蜜雪冰城。",
  "zz-dongshan":"大阿姨在東山，順路玩但避開景區高價：主攻銅陵與西埔的本地市場吃小吃，海灘挑免費的、人少的，飲料與餐廳也收在這頁。",
  "zz-gucheng":"古城逛氛圍、吃東西走出古城：北橋市場、菜市路、柑仔市才是本地價。車程約 1.5 小時，排一日遊；古城邊的飲料店也在這頁。",
  "zz-drinks":"漳州行程的飲料店集中在這裡，依雲霄縣城、陳岱、東山島、漳州古城分段。瑞幸在雲霄、東山、漳州都有門市；福建本土的茵菲樂、萃春瘋、快樂番薯也值得試。門市以高德與小程序為準。",
- "zz-shop":"漳州行程的零食店、MINISO、便宜百貨與正餐餐廳，依地區分段。查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
- "zz-nature":"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。"
+ "zz-shop":"漳州行程的便宜餐廳、超市、超商、零食店與 MINISO，依地區分段。螺螄粉、肉夾饃、水煎包、浮棗、四果湯、烤串在各區頁面都有專卡，搜尋框直接打品項名最快。查得到的寫清楚，查不到的標未查證，用高德連結現場確認。",
+ "zz-nature":"紅樹林、烏山、東山海岸線。2 月海邊風大不能下水，散步看景剛好；登山行程先查天氣。",
+ "xm-outer":"廈門不只島內：同安老城吃古早味、竹壩吃南洋風味，翔安大嶝／小嶝看海島與對台小額貿易，海滄嵩嶼、青礁慈濟宮、天竺山慢慢逛。初一只有一晚的話先收藏，適合下次來廈門或回程前多留半天；車程以廈門住宿出發估算。",
+ "zz-around":"不只漳州古城：漳浦看海、詔安吃小吃看古城、龍海石碼吃五香沙茶麵、平和爬靈通山，南靖土樓與泉州、潮汕則是動車／長車程的一日遊。車程以竹港村出發估算，遠的誠實標遠，春節人潮風險高的也標了，挑一條最想去的排進 2/10–2/12 即可，不要全塞。"
 };
 var TYPE_GROUPS=[
  ["市場・夜市・小吃",["市場","夜市","小吃","小吃街區"]],
  ["飲料・咖啡",["咖啡","茶飲"]],
  ["正餐餐廳",["餐廳"]],
  ["零食・挖寶・百貨",["零食店","挖寶店","便宜百貨"]],
+ ["超市・超商",["超市","超商"]],
  ["景觀・散步",["景觀","街區","自然","溫泉"]]
 ];
 function groupedHTML(list,cat){
   var groups=[];
-  if(cat==="zz-drinks"||cat==="zz-shop"){
+  if(cat==="zz-around"||cat==="xm-outer"){
+    var seen=[];
+    list.forEach(function(c){if(seen.indexOf(c.r)<0)seen.push(c.r);});
+    seen.forEach(function(r){
+      var items=list.filter(function(c){return c.r===r;});
+      if(items.length) groups.push([r,items]);
+    });
+  }else if(cat==="zz-drinks"||cat==="zz-shop"){
     ["雲霄","陳岱","東山島","漳州","多地"].forEach(function(r){
       var items=list.filter(function(c){return c.r===r;});
       if(items.length) groups.push([r==="多地"?"多地連鎖（雲霄／漳州／廈門）":r,items]);
@@ -86,20 +96,22 @@ var SUBDESC={
  "xm-stay":"集美、思明老城、湖里三區怎麼選，首推集美學村",
  "xm-food":"八市、七市、殿前夜市、石鼓路與順路散步景點",
  "xm-drinks":"瑞幸、一樹一葉、壺見、古茗、蜜雪冰城",
- "xm-shop":"好想來、趙一鳴、MINISO、海底撈與便宜百貨",
+ "xm-shop":"便宜餐廳、沃爾瑪／大潤發／永輝、見福超商、零食與 MINISO",
+ "xm-outer":"同安老城、竹壩南洋味、大嶝小嶝、海滄嵩嶼與天竺山",
  "zz-yunxiao":"水面早餐、威惠廟夜市、老街，半日來回",
  "zz-chendai":"家附近的集市、浮棗與海邊，價格最親民",
  "zz-dongshan":"探望大阿姨順路玩，市場吃小吃避開景區高價",
  "zz-gucheng":"古城逛氛圍，市場吃本地價，排一日遊",
  "zz-drinks":"瑞幸、古茗、蜜雪、霸王茶姬、喜茶與福建本土茶飲",
- "zz-shop":"零食店、MINISO、姑奶奶、海底撈與便宜百貨",
- "zz-nature":"紅樹林、烏山、佳洲島與海岸濕地"
+ "zz-shop":"便宜餐廳、恒晟／大潤發／永輝、美宜佳超商、零食與 MINISO",
+ "zz-nature":"紅樹林、烏山、佳洲島與海岸濕地",
+ "zz-around":"漳浦、詔安、石碼、平和、南靖土樓、泉州與潮汕"
 };
 function sectionHTML(secId){
   var sec=sectionOf(secId);
   var lede=secId==="xiamen-trip"
-    ?"初一早上松山飛金門、搭船到廈門五通，當天住一晚，初二再搭動車回雲霄。時間只有大半天到一晚：先定住哪一區，再決定晚上吃哪個市場或夜市，飲料先喝瑞幸與福建本土茶飲。"
-    :"初二回到竹港村後，以村裡為基地慢慢逛：陳岱與雲霄縣城是半日圈，東山島與漳州古城排一日遊，下午或晚上回來陪家人。點下面子分類看各區推薦，飲料店與零食挖寶另外集中成頁方便比。";
+    ?"初一早上松山飛金門、搭船到廈門五通，當天住一晚，初二再搭動車回雲霄。時間只有大半天到一晚：先定住哪一區，再決定晚上吃哪個市場或夜市，飲料先喝瑞幸與福建本土茶飲；同安、大嶝、海滄等島外探索也收在這裡，下次多留半天再去。"
+    :"初二回到竹港村後，以村裡為基地慢慢逛：陳岱與雲霄縣城是半日圈，東山島與漳州古城排一日遊，下午或晚上回來陪家人。點下面子分類看各區推薦，飲料店與餐廳超市另外集中成頁方便比；不想只逛漳州古城的話，「周邊一日遊」有漳浦、詔安、石碼、泉州、潮汕等沒去過的新地方。";
   var html="<h2>"+esc(sec.label)+"（"+esc(sec.sub)+"）</h2><p class='lede'>"+lede+"</p><div class='subcards'>";
   sec.subs.forEach(function(cat){
     var n=cat==="xm-stay"?"3 個區域比較":CARDS.filter(function(c){return inCat(c,cat);}).length+" 張卡片";
@@ -171,9 +183,9 @@ function transportHTML(){
   +'</tbody></table>'
   +'<div class="warn">證件提醒：小三通與動車訂票需要的證件（台胞證等）出發前逐一確認效期；春節期間碼頭與車站人潮大，重要銜接都提早到。</div>';
 }
-function goCat(cat){
+function goCat(cat,scroll){
   state.cat=cat;render();
-  document.getElementById("main").scrollIntoView({block:"start"});
+  if(scroll)document.getElementById("main").scrollIntoView({block:"start"});
 }
 function buildNav(){
   var sec=sectionOf(state.cat);
@@ -192,8 +204,8 @@ function buildNav(){
   }
   var tabs=document.getElementById("tabs");
   tabs.innerHTML=html;
-  tabs.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.top);});});
-  tabs.querySelectorAll("[data-sub]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.sub);});});
+  tabs.querySelectorAll("[data-top]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.top,false);});});
+  tabs.querySelectorAll("[data-sub]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.sub,true);});});
 }
 function render(){
   buildNav();
@@ -205,7 +217,7 @@ function render(){
   else renderCards(state.cat);
 }
 function bindGo(){
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go);});});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){goCat(b.dataset.go,true);});});
 }
 function bindOverview(){
   bindGo();
@@ -227,7 +239,10 @@ var QUICK={
    sort:function(x,y){var rx=x.n.indexOf("瑞幸")>=0?0:1,ry=y.n.indexOf("瑞幸")>=0?0:1;return x.drive-y.drive||rx-ry;}},
  market:{label:"想逛市場挖寶",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨")&&c.r!=="廈門";}},
  sea:{label:"想看海",pick:function(c){return (c.t==="景觀"||c.t==="自然")&&c.r!=="廈門";}},
- rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="溫泉"||isDrink(c);}}
+ rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="超市"||c.t==="超商"||c.t==="溫泉"||isDrink(c);}},
+ cheap:{label:"便宜餐廳／螺螄粉・肉夾饃・水煎包・烤串（以竹港村為起點，廈門的在廈門行程）",pick:function(c){return c.p<=2&&c.r!=="廈門"&&(c.t==="餐廳"||/螺螄粉|肉夾饃|水煎包|生煎|烤串|燒烤|四果湯|浮棗/.test(c.n+c.desc));}},
+ super:{label:"逛超市／超商（以竹港村為起點，近的先）",pick:function(c){return (c.t==="超市"||c.t==="超商")&&c.r!=="廈門";}},
+ newplace:{label:"沒去過的新地方（周邊一日遊，車程由近到遠）",pick:function(c){return c.cat==="zz-around";}}
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
