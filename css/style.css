@@ -202,3 +202,8 @@ nav.tabs{background:transparent;border:none;box-shadow:none;padding:4px 0;border
 .maplabel{fill:#443d38}
 .mapsub{fill:#7a7268}
 .mapsea-label{fill:#8c6a4a}
+
+/* v2.5.3 修跑板：sticky 導覽展開時實底不透疊 */
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 6px;margin:6px 0 4px}
+.subnav{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-top:8px}
+.tools{position:relative;z-index:1}
