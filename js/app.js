@@ -39,7 +39,7 @@ function gmapsCard(c){
 }
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
-  return '<article class="card"><h3>'+esc(c.n)+'</h3>'
+  return '<article class="card" data-name="'+esc(c.n)+'"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +'<p>'+esc(c.desc)+'</p><p class="tip">'+esc(c.tip)+'</p>'
   +'<div class="meta"><span>車程：'+esc(c.driveTxt)+'</span><span>春節：'+esc(c.spring)+'</span></div>'
@@ -53,8 +53,9 @@ function filters(){
   price:document.getElementById("fPrice").value,dur:document.getElementById("fDur").value,
   drive:document.getElementById("fDrive").value};
 }
+function normQ(t){return String(t).toLowerCase().replace(/麵/g,"面").replace(/餅/g,"饼").replace(/餃/g,"饺").replace(/湯/g,"汤").replace(/雞/g,"鸡").replace(/鴨/g,"鸭").replace(/燒/g,"烧").replace(/烤/g,"烤").replace(/藥/g,"药").replace(/莊/g,"庄").replace(/廈/g,"厦").replace(/漳/g,"漳").replace(/雲/g,"云").replace(/東/g,"东").replace(/島/g,"岛").replace(/灣/g,"湾").replace(/園/g,"园").replace(/場/g,"场").replace(/廣/g,"广").replace(/國/g,"国").replace(/華/g,"华").replace(/僑/g,"侨").replace(/將/g,"将").replace(/軍/g,"军").replace(/陳/g,"陈").replace(/廟/g,"庙").replace(/龍/g,"龙").replace(/鳳/g,"凤").replace(/龜/g,"龟").replace(/蝦/g,"虾").replace(/蟹/g,"蟹").replace(/魚/g,"鱼").replace(/豬/g,"猪").replace(/腸/g,"肠").replace(/饃/g,"馍").replace(/餅/g,"饼").replace(/粽/g,"粽").replace(/糰/g,"团").replace(/糍/g,"糍").replace(/臺/g,"台").replace(/灣/g,"湾").replace(/門/g,"门").replace(/開/g,"开").replace(/關/g,"关").replace(/時/g,"时").replace(/間/g,"间").replace(/點/g,"点").replace(/飲/g,"饮").replace(/樂/g,"乐").replace(/歡/g,"欢").replace(/螺/g,"螺").replace(/螄/g,"蛳").replace(/獅/g,"狮");}
 function match(c,f){
-  if(f.q && (c.n+c.r+c.t+c.desc+c.tip).indexOf(f.q)<0) return false;
+  if(f.q && normQ(c.n+c.r+c.t+c.desc+c.tip+c.q).indexOf(normQ(f.q))<0) return false;
   if(f.region && c.r!==f.region) return false;
   if(f.type && c.t!==f.type) return false;
   if(f.aud && c.a!==f.aud) return false;
@@ -444,3 +445,74 @@ document.addEventListener("click",function(e){
     document.body.removeChild(ta);
   }
 });
+
+/* 全站搜尋（比照福岡工具） */
+(function(){
+  var input=document.getElementById("q"),box=document.getElementById("searchResults"),clear=document.getElementById("searchClear");
+  if(!input||!box)return;
+  var items=[],active=-1;
+  function hide(){box.classList.add("hidden");input.setAttribute("aria-expanded","false");active=-1;}
+  function search(q){
+    var nq=normQ(q);
+    return CARDS.map(function(c){
+      var score=-1;
+      if(normQ(c.n).indexOf(nq)>=0)score=3;
+      else if(normQ(c.r+c.t).indexOf(nq)>=0)score=2;
+      else if(normQ(c.desc+c.tip+c.q).indexOf(nq)>=0)score=1;
+      return {c:c,score:score};
+    }).filter(function(x){return x.score>=0;})
+      .sort(function(a,b){return b.score-a.score||a.c.drive-b.c.drive;})
+      .slice(0,12).map(function(x){return x.c;});
+  }
+  function choose(c){
+    input.value=c.n;hide();render();scrollToMain();
+    setTimeout(function(){
+      var els=document.querySelectorAll("[data-name]");
+      for(var i=0;i<els.length;i++){if(els[i].dataset.name===c.n){
+        els[i].scrollIntoView({behavior:"smooth",block:"center"});
+        els[i].classList.add("search-flash");
+        setTimeout(function(el){return function(){el.classList.remove("search-flash");};}(els[i]),2500);
+        break;}}
+    },60);
+  }
+  function draw(){
+    var q=input.value.trim();
+    clear.classList.toggle("show",!!q);
+    if(!q){hide();return;}
+    items=search(q);active=-1;box.innerHTML="";
+    var meta=document.createElement("div");meta.className="search-meta";
+    meta.textContent=items.length?("找到 "+CARDS.filter(function(c){return match(c,{q:q});}).length+" 張，先顯示前 "+items.length+" 張"):"站內沒有符合的";
+    box.appendChild(meta);
+    if(!items.length){
+      var em=document.createElement("div");em.className="search-empty";
+      em.textContent="換個關鍵字試試（例如：螺螄粉、瑞幸、超市、將軍山、常山），或用下面的站外搜尋。";
+      box.appendChild(em);
+    }
+    items.forEach(function(c,idx){
+      var b=document.createElement("button");b.type="button";b.className="search-item";b.setAttribute("role","option");b.id="searchOpt"+idx;
+      b.innerHTML='<span class="search-item-top"><span class="search-item-title">'+esc(c.n)+'</span><span class="search-item-page">'+esc(c.r)+'・'+esc(c.t)+'</span></span><span class="search-item-snip">'+esc(c.desc)+'</span>';
+      b.addEventListener("click",function(){choose(c);});
+      box.appendChild(b);
+    });
+    var foot=document.createElement("div");foot.className="search-foot";
+    foot.innerHTML='<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(q+" 雲霄 漳州 廈門")+'">用 Google 搜尋「'+esc(q)+'」</a>'
+      +'<a target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&city='+encodeURIComponent("漳州市")+'&src=yunxiao-trip">用高德地圖搜尋「'+esc(q)+'」</a>';
+    box.appendChild(foot);
+    box.classList.remove("hidden");input.setAttribute("aria-expanded","true");
+  }
+  input.addEventListener("input",draw);
+  input.addEventListener("focus",draw);
+  input.addEventListener("keydown",function(e){
+    if(box.classList.contains("hidden"))return;
+    var nodes=box.querySelectorAll(".search-item");
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      active=e.key==="ArrowDown"?Math.min(active+1,nodes.length-1):Math.max(active-1,0);
+      nodes.forEach(function(n,i){n.classList.toggle("active",i===active);});
+      if(nodes[active]){input.setAttribute("aria-activedescendant","searchOpt"+active);nodes[active].scrollIntoView({block:"nearest"});}
+    }else if(e.key==="Enter"&&active>=0&&items[active]){e.preventDefault();choose(items[active]);}
+    else if(e.key==="Escape"){hide();}
+  });
+  clear.addEventListener("click",function(){input.value="";clear.classList.remove("show");hide();render();input.focus();});
+  document.addEventListener("click",function(e){if(!e.target.closest(".site-search"))hide();});
+})();
