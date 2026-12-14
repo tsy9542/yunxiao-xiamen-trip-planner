@@ -127,3 +127,14 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;color:v
 
 .subgroup{flex-basis:100%;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:4px}
 .grouphead{flex-basis:100%;margin:14px 0 2px;color:var(--muted);font-size:14px}
+
+.geomap{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#dcebe2}
+.mapsea{fill:#dcebe2}
+.mapregion{cursor:pointer}
+.mapregion polygon,.mapregion rect{stroke:#fffdf8;stroke-width:3}
+.mapregion:hover polygon,.mapregion:hover rect{filter:brightness(.94)}
+.maplabel{font-size:21px;font-weight:800;fill:#24352b;text-anchor:middle}
+.mapsub{font-size:15px;fill:#5c6658;text-anchor:middle}
+.mapsea-label{font-size:17px;fill:#4a7a8c;text-anchor:middle;font-weight:700}
+.mapstar{font-size:30px;fill:#b4502e;text-anchor:middle}
+.mapriver{fill:none;stroke:#7fb3c8;stroke-width:5;stroke-linecap:round}

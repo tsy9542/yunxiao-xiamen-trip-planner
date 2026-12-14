@@ -136,6 +136,59 @@ function sectionHTML(secId){
   });
   return html+"</div>";
 }
+
+function mapHTML(){
+  function region(points,fill,go,label,x,y,sub){
+    return '<g class="mapregion" data-go="'+go+'" tabindex="0" role="button" aria-label="'+label+'">'
+      +'<polygon points="'+points+'" fill="'+fill+'"/>'
+      +'<text x="'+x+'" y="'+y+'" class="maplabel">'+label+'</text>'
+      +(sub?'<text x="'+x+'" y="'+(y+20)+'" class="mapsub">'+sub+'</text>':"")+'</g>';
+  }
+  var m='<h3>地理位置地圖（示意圖，點色塊看推薦）</h3>'
+  +'<p class="count">★ 是竹港村（陳岱鎮西北、東山灣邊）。車程從竹港村出發估算。</p>'
+  +'<svg class="geomap" viewBox="0 0 800 540" role="img" aria-label="竹港村與周邊地理示意圖">'
+  +'<rect x="0" y="0" width="800" height="540" class="mapsea"/>'
+  +region("30,30 280,30 300,150 240,210 60,190 30,120","#e8dfc8","zz-gucheng","漳州市區",150,100,"古城 約100分")
+  +region("300,30 500,30 520,130 430,190 300,150","#dfd3b4","zz-around","石碼",405,95,"五香沙茶麵")
+  +region("520,60 650,90 640,230 520,270 470,180 520,130","#e8dfc8","zz-around","漳浦",560,170,"古堡火山島")
+  +region("60,210 240,210 270,330 200,470 50,450 40,320","#dfd3b4","zz-around","詔安",140,340,"懸鐘古城")
+  +region("240,210 470,190 520,270 500,400 330,430 270,330","#cfe0d2","zz-yunxiao","雲霄縣",360,290,"縣城 約30分")
+  +region("400,320 500,300 540,380 470,460 380,430 370,370","#b9d3bd","zz-chendai","陳岱鎮",455,375,"鎮區 約10分")
+  +region("290,430 380,430 400,500 300,510 260,470","#e8dfc8","zz-chendai","常山開發區",330,475,"南洋早市")
+  +region("580,350 720,340 750,430 660,500 570,450","#f0d9c2","zz-dongshan","東山島",660,415,"銅陵 約70分")
+  +region("660,40 760,40 770,130 680,150 640,100","#e8dfc8","xiamen-trip","廈門",715,90,"初一住一晚")
+  +'<g class="mapregion" data-go="transport"><polygon points="770,150 795,145 798,180 775,185" fill="#dfd3b4"/><text x="782" y="205" class="mapsub">金門</text></g>'
+  +'<text x="730" y="300" class="mapsea-label">台灣海峽</text>'
+  +'<text x="545" y="320" class="mapsea-label">東山灣</text>'
+  +'<text x="770" y="470" class="mapsea-label">台灣 →</text>'
+  +'<path d="M330,210 Q380,300 430,380" class="mapriver"/><text x="385" y="300" class="mapsub">漳江</text>'
+  +'<text x="418" y="345" class="mapstar">★</text><text x="438" y="350" class="maplabel">竹港村</text>'
+  +'<text x="40" y="525" class="mapsub">北 ↑　示意圖非精確比例，導航用卡片高德連結</text>'
+  +'</svg>';
+  function town(x,y,w,h,fill,go,label,sub){
+    return '<g class="mapregion" data-go="'+go+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'
+      +'<text x="'+(x+w/2)+'" y="'+(y+h/2-2)+'" class="maplabel">'+label+'</text>'
+      +(sub?'<text x="'+(x+w/2)+'" y="'+(y+h/2+20)+'" class="mapsub">'+sub+'</text>':"")+'</g>';
+  }
+  m+='<h3>雲霄縣鄉鎮分隔（示意）</h3>'
+  +'<svg class="geomap" viewBox="0 0 800 420" role="img" aria-label="雲霄縣鄉鎮示意圖">'
+  +'<rect x="0" y="0" width="800" height="420" class="mapsea"/>'
+  +town(30,30,180,110,"#e8dfc8","zz-yunxiao","下河鄉","西北山區")
+  +town(210,30,180,110,"#dfd3b4","zz-yunxiao","火田鎮","")
+  +town(390,30,180,110,"#e8dfc8","zz-yunxiao","和平鄉","西部")
+  +town(570,30,200,110,"#cfe0d2","zz-yunxiao","東廈鎮","漳江口・距縣城5km")
+  +town(30,140,180,110,"#dfd3b4","zz-yunxiao","馬鋪鄉","西南山區")
+  +town(210,140,180,110,"#b9d3bd","zz-yunxiao","雲陵鎮","老縣城")
+  +town(390,140,180,110,"#b9d3bd","zz-yunxiao","莆美鎮","縣政府現址")
+  +town(570,140,200,110,"#e8dfc8","zz-dongshan","列嶼鎮","東南沿海")
+  +town(210,250,180,120,"#e8dfc8","zz-chendai","常山開發區","南洋味")
+  +town(390,250,380,120,"#9fc7a6","zz-chendai","陳岱鎮","東南部・海岸線21.5km")
+  +'<text x="425" y="300" class="mapstar">★</text><text x="448" y="306" class="maplabel">竹港村（陳岱西北）</text>'
+  +'<text x="620" y="405" class="mapsea-label">東山灣 → 東山島</text>'
+  +'</svg>'
+  +'<p class="count">竹港村在陳岱鎮西北面，南邊常山開發區、西邊詔安、324國道穿村；去縣城往北約30分鐘，去東山往東南約70分鐘。</p>';
+  return m;
+}
 function overviewHTML(){
   return '<h2>總覽行程</h2><p class="lede">2/8–2/13 挑 3–4 個半日／一日遊就好，其餘時間留村裡陪家人。</p>'
   +'<div class="route" aria-label="路線示意">'
@@ -145,7 +198,7 @@ function overviewHTML(){
   +'<button class="node" data-go="transport"><b>廈門北站</b><span>2/7 動車</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="zz-yunxiao"><b>雲霄站</b><span>接駁回村</span></button><span class="arrow">→</span>'
   +'<button class="node" data-go="zz-chendai"><b>竹港村</b><span>探親基地</span></button></div>'
-  +'<p class="count">點節點跳到對應分類；導航用卡片的高德連結。</p>'
+  +'<p class="count">點節點跳到對應分類；導航用卡片的高德連結。</p>'+mapHTML()
   +'<table><thead><tr><th>日期</th><th>安排</th><th>重點</th></tr></thead><tbody>'
   +'<tr><td data-l="日期"><b>2/6（六）初一</b></td><td data-l="安排">08:00 松山飛金門 → 水頭搭船到廈門五通 → 入住廈門。下午：八市／七市或集美學村＋石鼓路；晚上：夜市或海底撈（先訂位）</td><td data-l="重點">船班表未公布，先確認再訂住宿區域；初一小店多休息，夜市與商場最穩</td></tr>'
   +'<tr><td data-l="日期"><b>2/7（日）初二</b></td><td data-l="安排">廈門北站搭動車到雲霄站（廈深鐵路，車程約 40–60 分鐘，以訂票為準），接駁回竹港村。下午在村裡陪家人，傍晚可去陳岱晃晃</td><td data-l="重點">春節車票熱門，開賣就訂；住集美離廈門北站最近</td></tr>'
