@@ -225,7 +225,7 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 @media(max-width:900px){.mappanel{height:420px}}
 .mapgrid{align-items:stretch}.mapfig{margin:0;display:flex;flex-direction:column}.mapfig .geomap{flex:1}
 
-.mapregion.sel path{stroke:#a85638;stroke-width:3.5}
+.mapregion.sel path{stroke:#a85638;stroke-width:3.5;fill:#e3b393;fill-opacity:.75}
 .mapregion:hover path{filter:brightness(.94)}
 .mappanel .count{color:var(--muted);font-size:13px}
 
@@ -233,3 +233,5 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .panelitem{display:grid;grid-template-columns:44px 1fr;gap:10px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .panelitem .rank{text-align:center}.panelitem .rank b{font-size:22px;display:block}.panelitem .rank span{color:var(--muted);font-size:12px}
 .panelitem .drive{color:#a85638}
+
+.mappanel{background:#fffdf8}.panelitem{background:#faf3e7}.panelitem b{color:#3d2f28}.panelitem p{color:#7a6a5e}.mappanel h4{color:#a85638}
