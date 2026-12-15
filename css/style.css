@@ -235,3 +235,6 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .panelitem .drive{color:#a85638}
 
 .mappanel{background:#fffdf8}.panelitem{background:#faf3e7}.panelitem b{color:#3d2f28}.panelitem p{color:#7a6a5e}.mappanel h4{color:#a85638}
+
+.panelitem .rank{background:transparent;color:#3d2f28;border-radius:0}
+.panelitem .rank b{color:#3d2f28}
