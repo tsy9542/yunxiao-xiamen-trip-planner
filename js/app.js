@@ -358,7 +358,7 @@ function bindMapPanels(){
       var cat=g.dataset.panel;
       var panel=g.closest("figure").nextElementSibling;
       var list;
-      if(cat==="xiamen-trip")list=CARDS.filter(function(c){return c.r==="廈門"||c.r==="多地";});
+      if(cat==="xiamen-trip")list=CARDS.filter(function(c){return c.r==="廈門"||c.r==="多地";}); else if(cat==="quanzhou-trip")list=CARDS.filter(function(c){return c.r==="泉州";});
       else if(cat==="transport")list=[];
       else list=CARDS.filter(function(c){return inCat(c,cat);});
       var label=g.querySelector("text")?g.querySelector("text").textContent:"";
@@ -368,7 +368,7 @@ function bindMapPanels(){
         if(filtered.length)list=filtered;
       }
       list=list.sort(function(a,b){return a.drive-b.drive;}).slice(0,8);
-      var NAMES={"xiamen-trip":"廈門","transport":"金門・小三通轉乘"}; var html="<h4>"+esc(NAMES[cat]||catLabel(cat)||cat)+" 推薦</h4>";
+      var NAMES={"xiamen-trip":"廈門市","quanzhou-trip":"泉州市","transport":"金門・小三通轉乘"}; var html="<h4>"+esc(NAMES[cat]||catLabel(cat)||cat)+" 推薦</h4>";
       if(cat==="transport")html+='<p class="count">金門水頭搭小三通到廈門五通，2027年2月船班尚未公布，出發前查官方公告。</p>'; else if(!list.length)html+='<p class="count">此區暫無卡片。</p>';
       list.forEach(function(c,i){
         html+='<div class="panelitem"><b>'+(i+1)+'. '+esc(c.n)+'</b><span class="tag">'+esc(c.t)+'</span><p>'+esc(c.desc)+'</p><p>'+esc(c.driveTxt)+'</p></div>';
