@@ -224,3 +224,7 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .panelitem p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
 @media(max-width:900px){.mappanel{height:420px}}
 .mapgrid{align-items:stretch}.mapfig{margin:0;display:flex;flex-direction:column}.mapfig .geomap{flex:1}
+
+.mapregion.sel path{stroke:#a85638;stroke-width:3.5}
+.mapregion:hover path{filter:brightness(.94)}
+.mappanel .count{color:var(--muted);font-size:13px}

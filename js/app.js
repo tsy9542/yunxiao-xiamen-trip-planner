@@ -355,7 +355,7 @@ function bindMapPanels(){
   document.querySelectorAll("[data-panel]").forEach(function(g){
     g.style.cursor="pointer";
     g.addEventListener("click",function(){
-      var cat=g.dataset.panel;
+      var cat=g.dataset.panel; var fig=g.closest("figure"); fig.querySelectorAll(".mapregion").forEach(function(x){x.classList.remove("sel");}); g.classList.add("sel");
       var panel=g.closest("figure").nextElementSibling;
       var list;
       if(cat==="xiamen-trip")list=CARDS.filter(function(c){return c.r==="廈門"||c.r==="多地";}); else if(cat==="quanzhou-trip")list=CARDS.filter(function(c){return c.r==="泉州";});
@@ -367,8 +367,8 @@ function bindMapPanels(){
         var filtered=list.filter(function(c){return (c.n+c.desc+c.r).indexOf(key)>=0;});
         if(filtered.length)list=filtered;
       }
-      list=list.sort(function(a,b){return a.drive-b.drive;}).slice(0,8);
-      var NAMES={"xiamen-trip":"廈門市","quanzhou-trip":"泉州市","transport":"金門・小三通轉乘"}; var html="<h4>"+esc(NAMES[cat]||catLabel(cat)||cat)+" 推薦</h4>";
+      var total=list.length; list=list.slice().sort(function(a,b){return a.drive-b.drive;}).slice(0,8);
+      var NAMES={"xiamen-trip":"廈門市","quanzhou-trip":"泉州市","transport":"金門・小三通轉乘"}; var html="<h4>"+esc(NAMES[cat]||catLabel(cat)||cat)+" 推薦 · 該地共 "+total+" 張</h4>";
       if(cat==="transport")html+='<p class="count">金門水頭搭小三通到廈門五通，2027年2月船班尚未公布，出發前查官方公告。</p>'; else if(!list.length)html+='<p class="count">此區暫無卡片。</p>';
       list.forEach(function(c,i){
         html+='<div class="panelitem"><b>'+(i+1)+'. '+esc(c.n)+'</b><span class="tag">'+esc(c.t)+'</span><p>'+esc(c.desc)+'</p><p>'+esc(c.driveTxt)+'</p></div>';
