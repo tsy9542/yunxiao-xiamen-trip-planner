@@ -228,3 +228,8 @@ nav.tabs{position:static;background:transparent;padding:4px 0;margin:6px 0 4px}
 .mapregion.sel path{stroke:#a85638;stroke-width:3.5}
 .mapregion:hover path{filter:brightness(.94)}
 .mappanel .count{color:var(--muted);font-size:13px}
+
+.panelhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.panelhead h4{color:#a85638;font-size:19px}
+.panelitem{display:grid;grid-template-columns:44px 1fr;gap:10px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.panelitem .rank{text-align:center}.panelitem .rank b{font-size:22px;display:block}.panelitem .rank span{color:var(--muted);font-size:12px}
+.panelitem .drive{color:#a85638}
