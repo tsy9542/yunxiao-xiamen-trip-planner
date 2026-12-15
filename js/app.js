@@ -29,7 +29,7 @@ function gaode(c){
   var co=(typeof COORDS!=="undefined")?COORDS[c.n]:null;
   if(co){var g=wgs2gcj(co[0],co[1]);
     return "https://uri.amap.com/marker?position="+g[1].toFixed(6)+","+g[0].toFixed(6)+"&name="+encodeURIComponent(cleanQ(c.q))+"&src=yunxiao-trip&callnative=1";}
-  var city=(c.r==="廈門"||c.r==="同安")?"厦门市":"漳州市";
+  var city={"廈門":"厦门市","同安":"厦门市","翔安":"厦门市","海滄":"厦门市","泉州":"泉州市","龍岩":"龙岩市","汕頭":"汕头市","潮州":"潮州市","潮汕":"汕头市"}[c.r]||"漳州市";
   return "https://uri.amap.com/search?keyword="+encodeURIComponent(cleanQ(c.q))+"&city="+encodeURIComponent(city)+"&src=yunxiao-trip";
 }
 function gmapsCard(c){
@@ -169,12 +169,14 @@ var SUBDESC={
  "xm-sight-museum":"博物館、科技館、樂園","xm-sight-street":"老街、市場、夜市",
  "zz-sight-temple":"威惠廟、墓園、土樓","zz-sight-nature":"將軍山、紅樹林、海灣",
  "zz-sight-museum":"博物館、華僑展館","zz-sight-street":"古城、古村、市場夜市",
- "zz-around":"漳浦、詔安、石碼、泉州、潮汕、龍岩","xm-sweet":"蛋糕、麵包、糖水、雞蛋仔","zz-sweet":"蛋糕、麵包、糖水、雞蛋仔","xm-streetfood":"狼牙土豆、烤冷面、煎餅果子","zz-streetfood":"烤冷面、車輪餅、臭豆腐"
+ "zz-around":"漳浦、詔安、石碼、潮汕、龍岩","qz-sight-temple":"開元寺、關岳廟、清淨寺、天后宮","qz-sight-nature":"清源山、洛伽寺、崇武古城","qz-sight-museum":"閩台緣博物館、非遺館","qz-sight-street":"西街、五店市、梧林村落","qz-food-noodle":"麵線糊、沙茶麵、鹵麵","qz-food-bbq":"鐵板燒、燒烤夜宵","qz-food-hotpot":"沙茶火鍋、麻辣燙","qz-food-seafood":"海鮮排檔、魚卷","qz-food-breakfast":"潤餅、小籠包、扁食","qz-food-minnan":"薑母鴨、土筍凍、醋肉、肉粽","qz-food-chain":"連鎖品牌","qz-food-family":"牛排館、家常小炒","qz-market":"西街老菜場、大尾夜市","qz-cheap":"麵線糊、醋肉、四果湯","qz-streetfood":"街頭小吃攤","qz-sweet":"石花膏、麻糍、芋頭餅","qz-school":"校門口小吃","qz-drinks":"壺見、茶飲咖啡","qz-super":"超市、超商","qz-shop":"零食、挖寶、陶瓷","xm-sweet":"蛋糕、麵包、糖水、雞蛋仔","zz-sweet":"蛋糕、麵包、糖水、雞蛋仔","xm-streetfood":"狼牙土豆、烤冷面、煎餅果子","zz-streetfood":"烤冷面、車輪餅、臭豆腐"
 };
 function sectionHTML(secId){
   var sec=sectionOf(secId);
   var lede=secId==="xiamen-trip"
     ?"初一住一晚，初二搭動車回雲霄。先定住宿，再選晚上吃哪個市場或夜市。點子分類看推薦。"
+    :secId==="quanzhou-trip"
+    ?"雲霄站搭動車約 1 小時到泉州站，再轉車進古城，全天一日遊。西街、開元寺、關岳廟串一線，晉江、石獅、惠安另排半天。"
     :"以竹港村為基地：陳岱、雲霄是半日圈，東山、古城排一日遊。點子分類看各區推薦。";
   var html="<h2>"+esc(sec.label)+"（"+esc(sec.sub)+"）</h2><p class='lede'>"+lede+"</p><div class='subcards'>";
   var groups=sec.groups||[[null,sec.subs]];
