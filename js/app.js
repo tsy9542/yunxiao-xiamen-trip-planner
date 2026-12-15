@@ -367,8 +367,8 @@ function bindMapPanels(){
         var filtered=list.filter(function(c){return (c.n+c.desc+c.r).indexOf(key)>=0;});
         if(filtered.length)list=filtered;
       }
-      var total=list.length; list=list.slice().sort(function(a,b){return a.drive-b.drive;}).slice(0,8);
-      var NAMES={"xiamen-trip":"廈門市","quanzhou-trip":"泉州市","transport":"金門・小三通轉乘","zz-yunxiao":"雲霄縣・縣城","zz-chendai":"陳岱・常山","zz-dongshan":"東山縣（東山島）","zz-gucheng":"漳州市（芗城・龍文）"}; var SUBS={"zz-yunxiao":"離竹港村約 30 分鐘的半日逛吃圈。","zz-chendai":"離竹港村最近的日常圈。","xiamen-trip":"初一住一晚，隔天動車回雲霄。","quanzhou-trip":"雲霄站動車約 1 小時，全天一日遊。"}; var html='<div class="panelhead"><h4>'+esc(NAMES[cat]||catLabel(cat)||cat)+' 推薦</h4><span class="count">該地共 '+total+' 張 · 先列前 8 張</span></div>'+(SUBS[cat]?'<p class="count">'+SUBS[cat]+"</p>":"");
+      var total=list.length; list=list.slice(0,8);
+      var NAMES={"xiamen-trip":"廈門市","quanzhou-trip":"泉州市","transport":"金門・小三通轉乘","zz-yunxiao":"雲霄縣・縣城","zz-chendai":"陳岱鎮・竹港村","zz-dongshan":"東山縣（東山島）","zz-gucheng":"漳州市（芗城・龍文）"}; var SUBS={"zz-yunxiao":"離竹港村約 30 分鐘的半日逛吃圈。","zz-chendai":"竹港村就在陳岱鎮西北，離家最近、價格最親民。","xiamen-trip":"初一住一晚，隔天動車回雲霄。","quanzhou-trip":"雲霄站動車約 1 小時，全天一日遊。"}; var html='<div class="panelhead"><h4>'+esc(NAMES[cat]||catLabel(cat)||cat)+' 推薦</h4><span class="count">該地共 '+total+' 張 · 先列前 8 張</span></div>'+(SUBS[cat]?'<p class="count">'+SUBS[cat]+"</p>":"");
       if(cat==="transport")html+='<p class="count">金門水頭搭小三通到廈門五通，2027年2月船班尚未公布，出發前查官方公告。</p>'; else if(!list.length)html+='<p class="count">此區暫無卡片。</p>';
       list.forEach(function(c,i){
         html+='<div class="panelitem"><div class="rank"><b>'+(i+1)+'</b><span>'+esc(c.r)+'</span></div><div><b>'+esc(c.n)+'</b><span class="tag">'+esc(c.t)+'</span><p>'+esc(c.desc)+'</p><p class="drive">'+esc(c.driveTxt)+'</p></div></div>';
