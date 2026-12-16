@@ -13,12 +13,14 @@ function gaode(c){
 function gmapsCard(c){return gmaps(c.q)}
 function gmaps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(cleanQ(q));}
 function cardHTML(c){
+  const reminder=c.reminder||(c.closed?'開放資訊':isSchool(c)?'留意學校假期':isMarket(c)?'攤位時間各異':c.t==='景觀'?'開放狀況待確認':'假日營業請先確認')
+
   return '<article class="card" data-name="'+esc(c.n)+'"><h3>'+esc(c.n)+'</h3>'
   +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +(c.desc?'<p>'+esc(c.desc)+'</p>':'')
   +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
-  +(c.closed?'<p class="closed">公休／開放：'+esc(c.closed)+'</p>':"")
-  +'<p class="tip">'+esc(c.tip)+'</p>'
+  +'<div class="reminder"><span>'+esc(reminder)+'</span>'+(c.closed?esc(c.closed):'')+'</div>'
+  +(c.tip&&c.tip!=='出發前確認營業時間與位置。'?'<p class="tip">'+esc(c.tip)+'</p>':'')
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
@@ -31,7 +33,7 @@ function filters(){
 }
 function normQ(t){return String(t).toLowerCase().replace(/麵/g,"面").replace(/餅/g,"饼").replace(/餃/g,"饺").replace(/湯/g,"汤").replace(/雞/g,"鸡").replace(/鴨/g,"鸭").replace(/燒/g,"烧").replace(/烤/g,"烤").replace(/藥/g,"药").replace(/莊/g,"庄").replace(/廈/g,"厦").replace(/漳/g,"漳").replace(/雲/g,"云").replace(/東/g,"东").replace(/島/g,"岛").replace(/灣/g,"湾").replace(/園/g,"园").replace(/場/g,"场").replace(/廣/g,"广").replace(/國/g,"国").replace(/華/g,"华").replace(/僑/g,"侨").replace(/將/g,"将").replace(/軍/g,"军").replace(/陳/g,"陈").replace(/廟/g,"庙").replace(/龍/g,"龙").replace(/鳳/g,"凤").replace(/龜/g,"龟").replace(/蝦/g,"虾").replace(/蟹/g,"蟹").replace(/魚/g,"鱼").replace(/豬/g,"猪").replace(/腸/g,"肠").replace(/饃/g,"馍").replace(/餅/g,"饼").replace(/粽/g,"粽").replace(/糰/g,"团").replace(/糍/g,"糍").replace(/臺/g,"台").replace(/灣/g,"湾").replace(/門/g,"门").replace(/開/g,"开").replace(/關/g,"关").replace(/時/g,"时").replace(/間/g,"间").replace(/點/g,"点").replace(/飲/g,"饮").replace(/樂/g,"乐").replace(/歡/g,"欢").replace(/螺/g,"螺").replace(/螄/g,"蛳").replace(/獅/g,"狮");}
 function match(c,f){
-  if(f.q && normQ(c.n+c.r+c.t+c.desc+c.tip+c.q+(c.addr||"")).indexOf(normQ(f.q))<0) return false;
+  if(f.q && normQ(c.n+c.r+c.t+c.desc+c.tip+c.q+(c.addr||"")+(c.closed||"")).indexOf(normQ(f.q))<0) return false;
   if(f.region && c.r!==f.region) return false;
   if(f.type && c.t!==f.type) return false;
   if(f.aud && c.a!==f.aud) return false;
@@ -205,11 +207,19 @@ function overviewHTML(){
   +mapHTML();
 
 }
-function stayHTML(){
+function stayHTML(q=""){
   var areas=[['思明老城','中山路、八市周邊，適合想散步吃小吃的人。留意夜間噪音。','厦门中山路 酒店'],['湖里區','以五通碼頭或島內移動為主，可先比較轉乘和叫車距離。','厦门湖里 酒店'],['集美學村','適合逛石鼓路或轉往廈門北站，前往島內要多留通勤時間。','厦门集美学村 酒店']]
-  function entry(n,d,q){return '<article class="card"><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p><div class="gaode"><a href="'+gmaps(q)+'" target="_blank" rel="noopener">查看地圖 ↗</a></div></article>'}
-  return '<h2>住宿推薦</h2><p class="lede">先比較區位，再核對交通、近期評論、入住條件與取消政策。清單不代表即時房況。</p><h3>廈門選區</h3><div class="cards">'+areas.map(function(x){return entry(x[0],x[1],x[2])}).join('')+'</div><h3>雲霄住宿候選</h3><div class="cards">'+HOTELS.map(function(n){return entry(n,'雲霄縣 · 查看周邊交通與旅客評價',n)}).join('')+'</div>';
-
+  function entry(h){
+    return '<article class="card"><h3>'+esc(h.n)+'</h3><div class="tags"><span class="tag">'+esc(h.area)+'</span><span class="tag local">'+esc(h.tag)+'</span></div><p>'+esc(h.d)+'</p><div class="gaode"><a href="'+gaode(h)+'" target="_blank" rel="noopener">高德地圖</a><a class="gmaps" href="'+gmaps(h.q)+'" target="_blank" rel="noopener">Google Maps</a>'+(h.url?'<a href="'+h.url+'" target="_blank" rel="noopener">飯店官網 ↗</a>':'')+'</div></article>'
+  }
+  const matches=lodgings.filter(h=>q&&(h.n.includes(q)||h.q.includes(q)))
+  const list=matches.length?matches:lodgings
+  return '<h2>住宿推薦</h2><p class="lede">房價與空房依旅宿公告。訂房前先確認證件要求、交通與退改規則。</p>'
+    +['雲霄','廈門','泉州'].map(region=>{
+      const hotels=list.filter(h=>h.r===region)
+      return hotels.length?'<h3 class="stay-heading">'+region+' · '+hotels.length+' 間</h3><div class="cards">'+hotels.map(entry).join('')+'</div>':''
+    }).join('')
+    +(matches.length?'':'<h3 class="stay-heading">廈門選區</h3><div class="cards">'+areas.map(([n,d,q])=>entry({n,d,q,r:'廈門',area:'廈門',tag:'住宿區域'})).join('')+'</div>')
 }
 function transportHTML(){
   return '<h2>交通與轉乘</h2><p class="lede">依起點選擇需要的路段，預留行李與轉乘時間。船班、票價及通關要求請以出發日官方公告為準。</p>'
@@ -305,8 +315,8 @@ function render(){
   }
   if(anyFilter(filters())){
     const term=filters().q.trim()
-    if(term && (/^(住宿|住宿推薦|飯店|酒店|旅館)$/.test(term)||HOTELS.includes(term))){
-      document.getElementById("filterStatus").textContent="住宿推薦";document.getElementById("main").innerHTML=stayHTML();return
+    if(term && isStayQuery(term)){
+      document.getElementById("filterStatus").textContent="住宿推薦";document.getElementById("main").innerHTML=stayHTML(term);return
     }
     renderCards(state.cat);return
   }
@@ -454,7 +464,7 @@ document.addEventListener("click",function(e){
     var q=input.value.trim();
     clear.classList.toggle("show",!!q);
     if(!q){hide();return;}
-    if(/^(住宿|住宿推薦|飯店|酒店|旅館)$/.test(q)||HOTELS.includes(q)){hide();return}
+    if(isStayQuery(q)){hide();return}
     items=search(q);active=-1;box.innerHTML="";
     var meta=document.createElement("div");meta.className="search-meta";
     meta.textContent=items.length?("找到 "+CARDS.filter(function(c){return match(c,{q:q});}).length+" 張，先顯示前 "+items.length+" 張"):"站內沒有符合的";
