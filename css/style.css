@@ -300,3 +300,11 @@ footer{padding-bottom:90px}
  .topnav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
  .topnav button{padding:8px 1px}
 }
+
+.tools .quick{display:block;min-width:0;max-width:100%}
+.interest-row{display:flex;gap:7px;flex-wrap:wrap}
+.interest-row button{flex:none;margin:0}
+@media(max-width:760px){
+ .interest-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;padding:2px 0 6px}
+ .interest-row button{scroll-snap-align:start}
+}

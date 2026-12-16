@@ -31,7 +31,7 @@ function filters(){
 }
 function normQ(t){return String(t).toLowerCase().replace(/麵/g,"面").replace(/餅/g,"饼").replace(/餃/g,"饺").replace(/湯/g,"汤").replace(/雞/g,"鸡").replace(/鴨/g,"鸭").replace(/燒/g,"烧").replace(/烤/g,"烤").replace(/藥/g,"药").replace(/莊/g,"庄").replace(/廈/g,"厦").replace(/漳/g,"漳").replace(/雲/g,"云").replace(/東/g,"东").replace(/島/g,"岛").replace(/灣/g,"湾").replace(/園/g,"园").replace(/場/g,"场").replace(/廣/g,"广").replace(/國/g,"国").replace(/華/g,"华").replace(/僑/g,"侨").replace(/將/g,"将").replace(/軍/g,"军").replace(/陳/g,"陈").replace(/廟/g,"庙").replace(/龍/g,"龙").replace(/鳳/g,"凤").replace(/龜/g,"龟").replace(/蝦/g,"虾").replace(/蟹/g,"蟹").replace(/魚/g,"鱼").replace(/豬/g,"猪").replace(/腸/g,"肠").replace(/饃/g,"馍").replace(/餅/g,"饼").replace(/粽/g,"粽").replace(/糰/g,"团").replace(/糍/g,"糍").replace(/臺/g,"台").replace(/灣/g,"湾").replace(/門/g,"门").replace(/開/g,"开").replace(/關/g,"关").replace(/時/g,"时").replace(/間/g,"间").replace(/點/g,"点").replace(/飲/g,"饮").replace(/樂/g,"乐").replace(/歡/g,"欢").replace(/螺/g,"螺").replace(/螄/g,"蛳").replace(/獅/g,"狮");}
 function match(c,f){
-  if(f.q && normQ(c.n+c.r+c.t+c.desc+c.tip+c.q).indexOf(normQ(f.q))<0) return false;
+  if(f.q && normQ(c.n+c.r+c.t+c.desc+c.tip+c.q+(c.addr||"")).indexOf(normQ(f.q))<0) return false;
   if(f.region && c.r!==f.region) return false;
   if(f.type && c.t!==f.type) return false;
   if(f.aud && c.a!==f.aud) return false;
@@ -101,24 +101,34 @@ function groupedHTML(list,cat){
   }else{
     groups.push([null,list]);
   }
+  const included=new Set(groups.flatMap(g=>g[1]));
+  const other=list.filter(c=>!included.has(c));
+  if(other.length)groups.push(["其他地點",other]);
   return groups.map(function(g){
     return (g[0]?'<h3>'+esc(g[0])+'（'+g[1].length+'）</h3>':"")
       +'<div class="grid">'+g[1].map(cardHTML).join("")+"</div>";
   }).join("");
 }
 function renderCards(cat,limit=24){
-  var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(anyFilter(f)||inCat(c,cat));});
+  const q=QUICK && QUICK[state.quick];
+  var f=filters(),list=CARDS.filter(function(c){return match(c,f)&&(q?q.pick(c):(anyFilter(f)||inCat(c,cat)));});
+  if(q&&q.sort)list.sort(q.sort);
   var sec=sectionOf(cat);
-  var title=anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
+  var title=q?q.label:anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
   var html="<h2>"+esc(title)+"</h2>";
-  if(!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
+  if(!q&&!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
   html+='<p class="count">共 '+list.length+' 張</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
-  else html+=groupedHTML(list.slice(0,limit),anyFilter(f)?"":cat);
+  else html+=groupedHTML(list.slice(0,limit),q||anyFilter(f)?"":cat);
   if(list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
   document.getElementById("main").innerHTML=html;
   const more=document.getElementById('moreCards')
-  if(more)more.onclick=()=>renderCards(cat,limit+24)
+  if(more)more.onclick=()=>{
+    const first=document.getElementById("main").querySelectorAll("article.card").length;
+    renderCards(cat,limit+24);
+    const next=document.getElementById("main").querySelectorAll("article.card")[first];
+    if(next){next.tabIndex=-1;next.focus({preventScroll:true});next.scrollIntoView({block:"nearest"})}
+  }
 }
 var SUBDESC={
  "xm-stay":"集美、思明、湖里怎麼選",
@@ -227,7 +237,7 @@ function isSectionWithSubs(cat){
 /* 選定分類（子項或無子項的第一層）：捲到內容，導覽收合 */
 function goCat(cat){
   clearFilterInputs();
-  state.cat=cat;
+  state.quick=null;state.cat=cat;
   if((location.hash.slice(1)||'overview')!==cat)history.pushState(null,'','#'+cat)
   document.querySelector('#quickOut').textContent=''
   state.navOpen=false;
@@ -284,9 +294,15 @@ function updateFilterStatus(){
 }
 function render(){
   document.querySelector('#quickOut').textContent=''
-  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed','false'))
+  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick)))
   buildNav();
   updateFilterStatus();
+  if(state.quick){
+    renderCards(state.cat)
+    document.getElementById("clearFilters").classList.remove("hidden")
+    document.getElementById("filterStatus").textContent=QUICK[state.quick].label
+    return
+  }
   if(anyFilter(filters())){
     const term=filters().q.trim()
     if(term && (/^(住宿|住宿推薦|飯店|酒店|旅館)$/.test(term)||HOTELS.includes(term))){
@@ -352,7 +368,7 @@ var QUICK={
  drink:{label:"飲料／瑞幸",pick:function(c){return isDrink(c);},
    sort:function(x,y){var rx=x.n.indexOf("瑞幸")>=0?0:1,ry=y.n.indexOf("瑞幸")>=0?0:1;return rx-ry;}},
  market:{label:"市場挖寶",pick:function(c){return (c.t==="市場"||c.t==="零食店"||c.t==="挖寶店"||c.t==="便宜百貨");}},
- sea:{label:"看海",pick:function(c){return (c.t==="景觀"||c.t==="自然");}},
+ sea:{label:"看海",pick:function(c){return /海邊|沙灘|海灣|海濱|海岸|海景|海灘|看海|漁港|踏浪|海島/.test(c.n+c.desc)&&!isCheap(c);}},
  rain:{label:"下雨天備案（室內優先）",pick:function(c){return c.t==="便宜百貨"||c.t==="零食店"||c.t==="挖寶店"||c.t==="餐廳"||c.t==="超市"||c.t==="超商"||c.t==="溫泉"||isDrink(c);}},
  cheap:{label:"便宜餐廳・螺螄粉・烤串",pick:function(c){return c.p<=2&&(c.t==="餐廳"||/螺螄粉|肉夾饃|水煎包|生煎|烤串|燒烤|四果湯|浮棗/.test(c.n+c.desc));}},
  super:{label:"超市／超商",pick:function(c){return (c.t==="超市"||c.t==="超商");}},
@@ -361,12 +377,9 @@ var QUICK={
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
-    var q=QUICK[b.dataset.quick];
-    document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-    var f=filters();var list=CARDS.filter(function(c){return q.pick(c)&&match(c,f)}).sort(q.sort||function(x,y){return x.p-y.p;}).slice(0,4);
-    document.getElementById("quickOut").innerHTML="<p style='margin:10px 0 0'><b>"+q.label+"</b>，符合條件的地點：</p><ol>"
-      +(list.length?"":"<li>沒有符合的地點，請放寬篩選條件。</li>")+list.map(function(c){return "<li><b>"+esc(c.n)+"</b>（"+esc(c.r)+"，"+esc(c.t)+"）— "+esc(c.tip)+' <a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a></li>';}).join("")
-      +"</ol><p class='count'>出發前用高德確認假日營業。</p>";
+    state.quick=state.quick===b.dataset.quick?null:b.dataset.quick;
+    render();
+    scrollToMain();
   });
 });
 document.getElementById("filterToggle").addEventListener("click",function(){
@@ -377,6 +390,7 @@ document.getElementById("filterToggle").addEventListener("click",function(){
 });
 document.getElementById("jumpResults").addEventListener("click",scrollToMain);
 document.getElementById("clearFilters").addEventListener("click",function(){
+  state.quick=null;
   clearFilterInputs();
   document.getElementById("quickOut").innerHTML="";
   render();
@@ -426,7 +440,7 @@ document.addEventListener("click",function(e){
       .slice(0,12).map(function(x){return x.c;});
   }
   function choose(c){
-    input.value=c.n;hide();render();scrollToMain();
+    state.quick=null;input.value=c.n;hide();render();scrollToMain();
     setTimeout(function(){
       var els=document.querySelectorAll("[data-name]");
       for(var i=0;i<els.length;i++){if(els[i].dataset.name===c.n){
