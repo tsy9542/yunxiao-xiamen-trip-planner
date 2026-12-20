@@ -16,7 +16,7 @@ function cardHTML(c){
   const reminder=c.reminder||(c.closed?'開放資訊':isSchool(c)?'留意學校假期':isMarket(c)?'攤位時間各異':c.t==='景觀'?'開放狀況待確認':'假日營業請先確認')
 
   return '<article class="card" data-name="'+esc(c.n)+'"><h3>'+esc(c.n)+'</h3>'
-  +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+(PRICE[c.p]||'餐價待詢')+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
+  +(c.nail?'<div class="tags"><span class="tag">'+esc(c.r)+'</span><span class="tag">美甲</span><span class="tag">'+esc(c.nail.mode)+'</span></div>':'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+(PRICE[c.p]||'餐價待詢')+'</span><span class="tag">'+DUR[c.d]+'</span></div>')
   +(c.desc?'<p>'+esc(c.desc)+'</p>':'')
   +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
   +'<div class="reminder"><span>'+esc(reminder)+'</span>'+(c.closed?esc(c.closed):'')+'</div>'
@@ -79,6 +79,7 @@ var TYPE_GROUPS=[
  ["市場・夜市・小吃",["市場","夜市","小吃","小吃街區"]],
  ["飲料・咖啡",["咖啡","茶飲"]],
  ["正餐餐廳",["餐廳"]],
+ ["美甲工作室",["美甲"]],
  ["零食・挖寶・百貨",["零食店","挖寶店","便宜百貨"]],
  ["超市・超商",["超市","超商"]],
  ["景觀・散步",["景觀","街區","自然","溫泉"]]
@@ -120,6 +121,15 @@ function renderCards(cat,limit=24){
   var sec=sectionOf(cat);
   var title=q?q.label:anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
   var html="<h2>"+esc(title)+"</h2>";
+  if(state.quick==='nails'){
+    const tabs=(name,items,value)=>'<div class="quick">'+Object.entries(items).map(([key,label])=>
+      '<button type="button" data-nail="'+name+'" data-key="'+key+'" aria-pressed="'+(key===value)+'">'+label+'</button>').join(' ')+'</div>';
+    html+='<p class="lede">2026/12/20 整理｜價格為人民幣。活動價依貼文日期，平台人均只供估算。春節先問可用時段與加價。</p>';
+    html+=tabs('area',{'':'全部地區','廈門':'廈門','漳州':'漳州市區及龍海','雲霄':'雲霄','東山島':'東山島'},f.region);
+    html+=tabs('mode',{all:'全部店家',under:'百元內方案',priced:'有標價',phone:'可致電'},state.nailMode);
+    const msg='你好，请问春节期间还有空位吗？我想做图里的款式，请问本甲和贴片分别多少钱？含卸他店甲、修型、建构、手绘和钻饰吗？节日加价后总共多少钱，预计多久？可以发定位和近期作品吗？';
+    html+='<details><summary>預約前詢價｜展開複製簡體訊息</summary><p>'+msg+'</p><div class="quick"><button type="button" data-copy="'+msg+'">複製詢價訊息</button></div></details>';
+  }
   const mealTabs={feast:'全部葷食',seafoodBuffet:'海鮮查詢',grillBuffet:'燒烤',potBuffet:'火鍋'};
   if(Object.hasOwn(mealTabs,state.quick)){
     html+='<div class="quick">'+Object.entries(mealTabs).map(([key,label])=>
@@ -133,14 +143,29 @@ function renderCards(cat,limit=24){
   if(!q&&!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
   html+='<p class="count">共 '+list.length+' 張</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
+  else if(state.quick==='nails'){
+    for(const [mode,label] of [['方案','2026 年方案｜依每筆付款金額排序'],['人均','平台人均｜未指定款式'],['舊價','2024 年舊價｜需重新詢價'],['詢價','可查作品或門市位置｜價格待詢'],['登記','僅有登記資料｜營業待確認']]){
+      const group=list.filter(c=>c.nail.mode===mode);
+      if(group.length)html+='<h3>'+label+'（'+group.length+'）</h3>'+groupedHTML(group,'');
+    }
+  }
   else if(state.quick==='seafoodBuffet'){
     for(const [key,label] of [['menu','菜單明列可續｜百元內參考'],['mixed','人均參考在百元內｜海鮮續取待確認'],['past','曾有百元內方案｜先核對現價與供應'],['ask','先打電話｜餐價或海鮮供應待確認']]){
       const items=list.filter(c=>c.seaGroup===key);
       if(items.length)html+='<h3>'+label+'（'+items.length+'）</h3>'+groupedHTML(items,'');
     }
   }else html+=groupedHTML(list.slice(0,limit),q||anyFilter(f)?"":cat);
-  if(state.quick!=="seafoodBuffet"&&list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
+  if(!['seafoodBuffet','nails'].includes(state.quick)&&list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
   document.getElementById("main").innerHTML=html;
+  document.querySelectorAll('#main [data-nail]').forEach(button=>{
+    button.onclick=()=>{
+      const {nail,key}=button.dataset;
+      if(nail==='area')document.getElementById('fRegion').value=key;
+      else state.nailMode=key;
+      render();
+      document.querySelector('#main [data-nail="'+nail+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+  });
   document.querySelectorAll('#main [data-meal]').forEach(button=>{
     button.onclick=()=>{
       state.quick=button.dataset.meal;
@@ -282,6 +307,7 @@ function goCat(cat){
 function topClick(id){goCat(id)}
 function openSection(){
  const id=location.hash.slice(1)||'overview'
+ if(id==='nails'){clearFilterInputs();state.cat='overview';state.quick='nails';state.nailMode='all';render();scrollToMain();return}
  if(id==='seafood'){clearFilterInputs();state.cat='overview';state.quick='seafoodBuffet';render();scrollToMain();return}
  if(SECTIONS.some(x=>x.id===id||x.subs.includes(id)))goCat(id)
 }
@@ -328,8 +354,9 @@ function updateFilterStatus(){
   document.getElementById("clearFilters").classList.toggle("hidden",!active);
 }
 function render(){
-  if(state.quick==='seafoodBuffet' && location.hash!=='#seafood')history.pushState(null,'','#seafood');
-  else if(state.quick!=='seafoodBuffet' && location.hash==='#seafood')history.replaceState(null,'','#'+state.cat);
+  const specialHash=state.quick==='nails'?'#nails':state.quick==='seafoodBuffet'?'#seafood':'';
+  if(specialHash && location.hash!==specialHash)history.pushState(null,'',specialHash);
+  else if(!specialHash && ['#nails','#seafood'].includes(location.hash))history.replaceState(null,'','#'+state.cat);
   document.querySelector('#quickOut').textContent=''
   document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick || (x.dataset.quick==='feast' && ['grillBuffet','potBuffet'].includes(state.quick)))))
   buildNav();
@@ -407,6 +434,10 @@ function budgetBuffet(kind){
   }
 }
 var QUICK={
+ nails:{label:'美甲店｜廈門・漳州・雲霄・東山島',
+   pick:c=>!!c.nail && (state.nailMode==='under'?c.nail.mode==='方案'&&c.nail.amount<=100:
+     state.nailMode==='priced'?c.nail.amount>0:state.nailMode==='phone'?!!c.phone:true),
+   sort:(a,b)=>a.nail.amount-b.nail.amount},
  feast:budgetBuffet(),seafoodBuffet:{label:'海鮮吃到飽｜每人預算 ¥100',pick:c=>!!c.seaGroup},grillBuffet:budgetBuffet('燒烤'),potBuffet:budgetBuffet('火鍋'),
  buffet:{label:"吃到飽｜依每人參考價排序",pick:c=>!!c.review && !!c.budget,sort:(a,b)=>a.budget-b.budget},
  afternoon:{label:"只剩一下午",pick:function(c){return c.d!=="full";}},
@@ -423,6 +454,7 @@ var QUICK={
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
+    if(b.dataset.quick==='nails'){clearFilterInputs();state.nailMode='all'}
     state.quick=b.getAttribute('aria-pressed')==='true'?null:b.dataset.quick;
     render();
     scrollToMain();
@@ -449,7 +481,7 @@ types.forEach(function(r){var o=document.createElement("option");o.value=r;o.tex
   document.getElementById(id).addEventListener("input",render);
   document.getElementById(id).addEventListener("change",render);
 });
-if(location.hash==='#seafood')openSection();
+if(['#seafood','#nails'].includes(location.hash))openSection();
 else {render();if(location.hash)openSection();}
 
 document.addEventListener("click",function(e){
