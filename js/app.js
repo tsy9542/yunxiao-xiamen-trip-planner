@@ -16,11 +16,12 @@ function cardHTML(c){
   const reminder=c.reminder||(c.closed?'開放資訊':isSchool(c)?'留意學校假期':isMarket(c)?'攤位時間各異':c.t==='景觀'?'開放狀況待確認':'假日營業請先確認')
 
   return '<article class="card" data-name="'+esc(c.n)+'"><h3>'+esc(c.n)+'</h3>'
-  +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+PRICE[c.p]+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
+  +'<div class="tags"><span class="tag '+c.a+'">'+AUD[c.a]+'</span><span class="tag">'+esc(c.r)+'</span><span class="tag">'+esc(c.t)+'</span><span class="tag">'+(PRICE[c.p]||'餐價待詢')+'</span><span class="tag">'+DUR[c.d]+'</span></div>'
   +(c.desc?'<p>'+esc(c.desc)+'</p>':'')
   +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
   +'<div class="reminder"><span>'+esc(reminder)+'</span>'+(c.closed?esc(c.closed):'')+'</div>'
   +(c.tip&&c.tip!=='出發前確認營業時間與位置。'?'<p class="tip">'+esc(c.tip)+'</p>':'')
+  +(c.phone?'<p><a href="tel:+86'+c.phone.replace(/[^0-9]/g,'').replace(/^0/,'')+'">致電 '+esc(c.phone)+'</a></p>':'')
   +(c.review?'<p><a target="_blank" rel="noopener" href="'+esc(c.review)+'">查看來源</a>'+(c.report?' ・ <a target="_blank" rel="noopener" href="'+esc(c.report)+'">延伸資料</a>':'')+'</p>':'')
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
@@ -119,18 +120,26 @@ function renderCards(cat,limit=24){
   var sec=sectionOf(cat);
   var title=q?q.label:anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
   var html="<h2>"+esc(title)+"</h2>";
-  const mealTabs={feast:'全部葷食',seafoodBuffet:'有海鮮',grillBuffet:'燒烤',potBuffet:'火鍋'};
+  const mealTabs={feast:'全部葷食',seafoodBuffet:'海鮮查詢',grillBuffet:'燒烤',potBuffet:'火鍋'};
   if(Object.hasOwn(mealTabs,state.quick)){
     html+='<div class="quick">'+Object.entries(mealTabs).map(([key,label])=>
       '<button type="button" data-meal="'+key+'" aria-pressed="'+(key===state.quick)+'">'+label+'</button>'
     ).join(' ')+'</div>';
-    html+='<p class="lede">依每人參考價排序，包含平台人均及過往券價。春節先問含鍋底的總價。海鮮選項含供應海鮮的綜合自助餐，品項與續取規則依門市為準。</p>';
+    if(state.quick==='seafoodBuffet'){
+      html+='<p class="lede">查核日 2026/12/20。舊價和待詢店家分開列出，春節餐費尚未確認。可用地區篩選，竹港村請選「陳岱」。</p>'
+        +'<details><summary>問店家時可以直接這樣說</summary><p>请问春节不住宿也能吃自助吗？成人含锅底、服务费和节日加价，每人一百元以内吗？虾、蟹、生蚝哪些能不限量续？午餐和晚餐一样吗？要提前订位吗？</p></details>';
+    }else html+='<p class="lede">依每人參考價排序，包含平台人均及過往券價。春節先問含鍋底的總價。海鮮選項含供應海鮮的綜合自助餐，品項與續取規則依門市為準。</p>';
   }
   if(!q&&!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
   html+='<p class="count">共 '+list.length+' 張</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
-  else html+=groupedHTML(list.slice(0,limit),q||anyFilter(f)?"":cat);
-  if(list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
+  else if(state.quick==='seafoodBuffet'){
+    for(const [key,label] of [['menu','菜單明列可續｜百元內參考'],['mixed','人均參考在百元內｜海鮮續取待確認'],['past','曾有百元內方案｜先核對現價與供應'],['ask','先打電話｜餐價或海鮮供應待確認']]){
+      const items=list.filter(c=>c.seaGroup===key);
+      if(items.length)html+='<h3>'+label+'（'+items.length+'）</h3>'+groupedHTML(items,'');
+    }
+  }else html+=groupedHTML(list.slice(0,limit),q||anyFilter(f)?"":cat);
+  if(state.quick!=="seafoodBuffet"&&list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
   document.getElementById("main").innerHTML=html;
   document.querySelectorAll('#main [data-meal]').forEach(button=>{
     button.onclick=()=>{
@@ -273,6 +282,7 @@ function goCat(cat){
 function topClick(id){goCat(id)}
 function openSection(){
  const id=location.hash.slice(1)||'overview'
+ if(id==='seafood'){clearFilterInputs();state.cat='overview';state.quick='seafoodBuffet';render();scrollToMain();return}
  if(SECTIONS.some(x=>x.id===id||x.subs.includes(id)))goCat(id)
 }
 window.addEventListener('hashchange',openSection)
@@ -318,8 +328,10 @@ function updateFilterStatus(){
   document.getElementById("clearFilters").classList.toggle("hidden",!active);
 }
 function render(){
+  if(state.quick==='seafoodBuffet' && location.hash!=='#seafood')history.pushState(null,'','#seafood');
+  else if(state.quick!=='seafoodBuffet' && location.hash==='#seafood')history.replaceState(null,'','#'+state.cat);
   document.querySelector('#quickOut').textContent=''
-  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick || (x.dataset.quick==='feast' && ['seafoodBuffet','grillBuffet','potBuffet'].includes(state.quick)))))
+  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick || (x.dataset.quick==='feast' && ['grillBuffet','potBuffet'].includes(state.quick)))))
   buildNav();
   updateFilterStatus();
   if(state.quick){
@@ -395,7 +407,7 @@ function budgetBuffet(kind){
   }
 }
 var QUICK={
- feast:budgetBuffet(),seafoodBuffet:budgetBuffet('海鮮'),grillBuffet:budgetBuffet('燒烤'),potBuffet:budgetBuffet('火鍋'),
+ feast:budgetBuffet(),seafoodBuffet:{label:'海鮮吃到飽｜每人預算 ¥100',pick:c=>!!c.seaGroup},grillBuffet:budgetBuffet('燒烤'),potBuffet:budgetBuffet('火鍋'),
  buffet:{label:"吃到飽｜依每人參考價排序",pick:c=>!!c.review && !!c.budget,sort:(a,b)=>a.budget-b.budget},
  afternoon:{label:"只剩一下午",pick:function(c){return c.d!=="full";}},
  snack:{label:"便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市");}},
@@ -437,8 +449,8 @@ types.forEach(function(r){var o=document.createElement("option");o.value=r;o.tex
   document.getElementById(id).addEventListener("input",render);
   document.getElementById(id).addEventListener("change",render);
 });
-render();
-if(location.hash)openSection();
+if(location.hash==='#seafood')openSection();
+else {render();if(location.hash)openSection();}
 
 document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-copy]"):null;
