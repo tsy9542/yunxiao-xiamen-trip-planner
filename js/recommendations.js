@@ -246,3 +246,128 @@ for (const [r,n,q,budget,price,kinds,addr,food,tip,review,report] of grillAndPot
     reminder:'自助餐參考價',closed:'春節請先確認含鍋底、飲料及假日加價的每人總額。'
   })
 }
+
+// 2026-12-20。舊優惠與待詢價資料只在海鮮專頁分區呈現，不納入一般百元篩選。
+const seafoodLeads = [
+  [
+    "漳州",
+    "牛太郎自助烤肉（印象匯店）",
+    "漳州 牛太郎自助烤肉 印象汇店",
+    60,
+    "薌城區丹霞路 122 號，印象匯 4 樓",
+    "2026 年 10 月國慶探店提到印象匯 4 樓牛太郎每人 ¥60 多。2020 年漳州圈專題提到活蝦、焗生蠔、扇貝可續。",
+    "先確認現在的基本餐費是否含活蝦和焗蠔，舊活動已結束。",
+    "https://www.douyin.com/video/7691516843193857507",
+    "https://www.sohu.com/a/434457585_207616",
+    "",
+    "曾有海鮮不限量"
+  ],
+  [
+    "漳州",
+    "美而美牛排（新華西中閩店）",
+    "漳州 美而美牛排 新华西中闽店",
+    82,
+    "薌城區新華西路 10 棟 2 樓，中閩百匯對面",
+    "2022 年單人牛排套餐原價 ¥82，自助區曾有扇貝、螃蟹和生蠔。",
+    "舊資料涵蓋多家分店。先查門市是否仍營業及海鮮是否補菜，牛排為單份。",
+    "https://www.sohu.com/a/581612190_207616",
+    null,
+    "",
+    "歷史菜單與價格"
+  ],
+  [
+    "廈門",
+    "N牛潮汕鮮牛肉自助火鍋（中華城）",
+    "厦门 N牛自助潮汕鲜牛肉火锅 中华城",
+    89.9,
+    "思明南路中華城 A1 地塊 B 區 3 樓",
+    "2023 年曾有 ¥89.9 牛肉海鮮自助券。更早的菜單有蝦、竹蟶、螃蟹及蒸生蠔。",
+    "舊券已過期，門市現況待查。逛中山路時再核對商場名錄。",
+    "https://www.sohu.com/a/639899309_443483",
+    "https://www.sohu.com/a/416611961_157450",
+    "",
+    "歷史菜單與價格"
+  ],
+  [
+    "東山島",
+    "東山悅華酒店・自助晚餐",
+    "漳州东山悦华酒店",
+    null,
+    "銅陵鎮隆昌路 3 號",
+    "住客提到自助晚餐有海鮮。訂房頁的 ¥158 是成人早餐費，晚餐價格另詢。",
+    "問非住客能否只買晚餐、哪天開餐、哪些蝦蟹貝類不限量。",
+    "https://tw.trip.com/hotels/dongshan-county-hotel-detail-124965477/candd-hotel-dongshan-zhangzhou/?rankingId=100200084834",
+    "https://www.amap.com/place/B0H6PZNINA",
+    "0596-5876888",
+    "有海鮮晚餐紀錄"
+  ],
+  [
+    "雲霄",
+    "紅樹林之夢・螃蟹飯",
+    "云霄 东厦镇 红树林之梦民宿",
+    null,
+    "東廈鎮佳洲島",
+    "民宿有螃蟹飯。雲霄紅樹林一帶曾有 ¥38 自助食記，無法核對是否為這家或是否可續蟹。",
+    "先問散客是否要預訂，續飯時有沒有附蟹肉、蟹塊。",
+    "https://hotels.ctrip.com/hotels/62667221.html",
+    "https://www.douyin.com/video/7162820006911266055",
+    "13348485510",
+    "蟹肉能否續加待問"
+  ],
+  [
+    "雲霄",
+    "雲頂溫泉大酒店・日安西餐廳",
+    "云霄 云顶温泉大酒店 日安西餐厅",
+    null,
+    "陳政路 362 號",
+    "旅遊文章提到晚間有自助餐。二樓雲景中餐廳和日安西餐廳分開計價。",
+    "請總機轉日安西餐廳，問春節是否開自助、海鮮品項與每人總價。",
+    "https://weibo.com/2/detail/comos%3Aniqvvpa4507694",
+    "https://www.amap.com/place/B025402XL6",
+    "0596-8885666",
+    "海鮮與餐價待問"
+  ],
+  [
+    "漳州",
+    "牛太郎自助烤肉（延安北店）",
+    "漳州 牛太郎自助烤肉 延安北店",
+    null,
+    "薌城區延安北路 32–34 號，國美電器對面",
+    "舊專題列出本店與印象匯店，介紹活蝦與焗貝類。兩店價格及供應可能不同。",
+    "先問是否仍營業、是否還有海鮮無限供應及午晚餐差價。",
+    "https://poi.mapbar.com/zhangzhou/MAPAFPYMSWYNSEHMQEYMTOZ",
+    "https://www.sohu.com/a/434457585_207616",
+    "0596-2868777",
+    "分店餐價待問"
+  ],
+  [
+    "廈門",
+    "牛太郎自助烤肉海鮮火鍋（湖里萬達店）",
+    "厦门 牛太郎自助烤肉海鲜火锅 湖里万达广场店",
+    null,
+    "湖里區仙岳路 4666 號，湖里萬達廣場 3 樓",
+    "高德列為海鮮火鍋與烤肉自助。2026 年廈門牛太郎有 ¥89 探店紀錄，未標明分店。",
+    "先問本店百元內方案可續哪些海鮮，是否另收鍋底費。",
+    "https://www.amap.com/place/B0I3LSYK66",
+    "https://www.youtube.com/watch?v=RnuxOk3TSYM",
+    "0592-2207717",
+    "本店價格待問"
+  ]
+]
+for(const [r,n,q,historicalPrice,addr,desc,tip,review,report,phone,reminder] of seafoodLeads){
+  CARDS.push({n,r,q,addr,desc,tip,review,report,phone,reminder,
+    cat:({廈門:'xiamen',漳州:'zhangzhou',東山島:'dongshan',雲霄:'yunxiao'})[r],
+    t:'餐廳',a:'mixed',d:'short',p:4,seaGroup:historicalPrice?'past':'ask',
+    closed:historicalPrice?'非現行報價，先確認門市及海鮮續取規則。':'未確認成人餐費在 ¥100 內。'})
+}
+for(const place of CARDS){
+  if(place.n==='金湯灣溫泉酒店餐廳'){
+    Object.assign(place,{seaGroup:'ask',phone:'0596-6999999',review:'https://hotels.ctrip.com/hotels/700158.html',
+      report:'https://ditu.amap.com/place/B0254038J6',reminder:'竹港村周邊・同鎮',
+      closed:'¥68 為成人自助早餐。海鮮自助午晚餐及費用未確認。',
+      tip:'從竹港村出發前，先詢問有沒有不含泡湯、住宿的海鮮自助餐券。'})
+  }
+  if(place.n==='名鷺潮汕自助牛肉火鍋（杏前路）') Object.assign(place,{phone:'0592-6773386',seaGroup:'menu'})
+  if(place.n==='名鷺潮汕自助牛肉火鍋（湖里店）') place.seaGroup='mixed'
+  if(place.n==='瑰麗半島酒店・原素全日制餐廳') place.seaGroup='mixed'
+}
