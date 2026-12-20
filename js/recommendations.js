@@ -124,10 +124,125 @@ const buffetPicks = [
 ]
 for (const [r,n,q,budget,price,rating,addr,food,tip,review,report] of buffetPicks) {
   CARDS.push({
+    buffetKinds:n.includes('瑰麗半島')?['海鮮']:[],
     n,r,q,addr,tip,review,report,budget,cat:r==='廈門'?'xiamen':'zhangzhou',
     t:'餐廳',a:'mixed',d:'short',p:budget<30?1:budget<100?2:3,
     desc:'自助餐吃到飽｜'+price+'／人。攜程／Trip.com '+rating+'。'+food,
     reminder:budget<30?'舊價待確認':'春節餐價另詢',
     closed:'出發前確認營業、吃到飽方案與假日加價。'
+  })
+}
+
+// 每列按門市記錄參考價，午晚不同時按午餐排序。來源不等同可購買的餐券。
+const grillAndPot = [
+  [
+    "廈門",
+    "古魯特烤肉自助（加州廣場店）",
+    "厦门 古鲁特烤肉自助餐厅 加州广场店",
+    43.2,
+    "百度地圖人均 ¥43.2",
+    "燒烤",
+    "思明區蓮前東路 117–129 號，加州廣場 214 號",
+    "品牌主打黑豬五花與韓式烤肉。",
+    "地圖人均含不同消費方式，先問成人單人券價。",
+    "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E5%8E%A6%E9%97%A8%E5%B8%82%E6%80%9D%E6%98%8E%E5%8C%BA%E8%8E%B2%E5%89%8D%E4%B8%9C%E8%B7%AF117-129%E5%8F%B7%E5%8A%A0%E6%B4%B2%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA214%E5%8F%B7/",
+    "https://gulutezz.com/index.html"
+  ],
+  [
+    "廈門",
+    "古魯特烤肉自助（杏林萬科里）",
+    "厦门 杏林万科里 古鲁特烤肉自助",
+    50,
+    "2025 年 12 月影片報價 ¥50 多",
+    "燒烤",
+    "集美區杏林萬科里",
+    "逛杏林時可選，影片介紹單人烤肉不限量。",
+    "舊價僅供參考，確認分店營業及假日單人價。",
+    "https://www.douyin.com/video/7584857260640914747"
+  ],
+  [
+    "廈門",
+    "閩小寶牛排自助火鍋（江華里）",
+    "厦门 江华里57号 闽小宝超大块牛排自助火锅",
+    59.9,
+    "探店價 ¥59.9",
+    "火鍋",
+    "湖里區江華里 57 號",
+    "帶骨牛排、牛雜可續，喜歡大塊燉肉可優先考慮。",
+    "部分肉帶筋，想吃薄切牛肉可改選名鷺。請核對江華里店。",
+    "https://www.bilibili.com/video/BV1uwvkBRE81/",
+    "https://www.sina.cn/gc/article/niptaew0455836.html"
+  ],
+  [
+    "漳州",
+    "姜胖胖無限自助烤肉（碧湖萬達店）",
+    "漳州 姜胖胖无限自助烤肉 碧湖万达店",
+    69.9,
+    "2026 年 12 月報導 ¥69.9",
+    "燒烤／火鍋",
+    "龍文區碧湖萬達廣場 3 樓",
+    "韓式烤肉搭部隊鍋，還能吃牛肉、厚切五花和冷麵。",
+    "9 月宣傳價 ¥65.9，先按較高價抓預算，確認部隊鍋是否包含。",
+    "https://www.sina.cn/gc/article/nkcmecq6052330.html",
+    "https://www.douyin.com/video/7684452213367901503"
+  ],
+  [
+    "漳州",
+    "豬圈火鍋（漳州印象匯店）",
+    "漳州 猪圈火锅 印象汇店 沃尔玛",
+    80,
+    "大眾點評人均 ¥80",
+    "火鍋",
+    "薌城區丹霞路 122–124 號，印象匯 4 樓",
+    "沃爾瑪旁，2026 年 11 月曾推出午晚通用的單人涮肉暢吃券。",
+    "平台人均與暢吃券價可能不同，先問鍋底、活蝦是否另計。",
+    "https://www.dianping.com/shop/8070762/photos/album",
+    "https://www.douyin.com/video/7707405688377634216"
+  ],
+  [
+    "廈門",
+    "名鷺潮汕自助牛肉火鍋（杏前路）",
+    "厦门 名鹭潮汕自助牛肉火锅 杏前路189-103",
+    87,
+    "攜程人均 ¥87",
+    "火鍋／海鮮",
+    "集美區杏前路 189-103 號",
+    "牛肉鍋搭生蠔。攜程菜單列出生蠔任吃，另有牛舌、胸口油和牛肉丸。",
+    "先問生蠔是否限餐期或需升級。電話 0592-6773386。",
+    "https://gs.ctrip.com/html5/you/foods/fooddetail/21/122854984.html",
+    "https://you.ctrip.com/food/21/122854984.html"
+  ],
+  [
+    "廈門",
+    "名鷺潮汕自助牛肉火鍋（湖里店）",
+    "厦门 名鹭潮汕自助牛肉火锅 湖里店 联发欣悦里",
+    87,
+    "2026 年 1 月團購午 ¥87、晚 ¥97",
+    "火鍋／燒烤",
+    "湖里區園山南路，聯發欣悅里 3 樓",
+    "鮮切牛肉可以烤也可以涮。食客當時免另付鍋底費。",
+    "烤生蠔只見於晚餐告示，先問當天供應及券價。",
+    "https://www.bilibili.com/video/BV1b56mBSEBX/"
+  ],
+  [
+    "廈門",
+    "臻牛坊潮汕牛肉自助火鍋（湖里）",
+    "厦门 湖里 臻牛坊潮汕牛肉自助火锅",
+    93,
+    "2026 年 1 月探店價 ¥93",
+    "火鍋",
+    "湖里區，導航請核對店名",
+    "鮮切牛肉和烤榴槤。兩次探店都提到已取消蒸汽海鮮。",
+    "預算只剩 ¥7，確認門市位置及鍋底費後再前往。",
+    "https://www.bilibili.com/video/BV1jmi1ByEcw/",
+    "https://www.bilibili.com/video/BV1eUB5B8ECD/"
+  ]
+]
+for (const [r,n,q,budget,price,kinds,addr,food,tip,review,report] of grillAndPot) {
+  CARDS.push({
+    n,r,q,addr,tip,review,report,budget,buffetKinds:kinds.split('／'),
+    cat:r==='廈門'?'xiamen':'zhangzhou',t:'餐廳',a:'mixed',d:'short',p:budget<60?1:2,
+    desc:kinds+'吃到飽｜'+price+'／人。'+food,
+    reminder:'自助餐參考價',closed:'春節請先確認含鍋底、飲料及假日加價的每人總額。'
   })
 }
