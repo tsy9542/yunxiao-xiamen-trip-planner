@@ -21,7 +21,7 @@ function cardHTML(c){
   +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
   +'<div class="reminder"><span>'+esc(reminder)+'</span>'+(c.closed?esc(c.closed):'')+'</div>'
   +(c.tip&&c.tip!=='出發前確認營業時間與位置。'?'<p class="tip">'+esc(c.tip)+'</p>':'')
-  +(c.review?'<p><a target="_blank" rel="noopener" href="'+esc(c.review)+'">查看評價</a>'+(c.report?' ・ <a target="_blank" rel="noopener" href="'+esc(c.report)+'">價格出處</a>':'')+'</p>':'')
+  +(c.review?'<p><a target="_blank" rel="noopener" href="'+esc(c.review)+'">查看來源</a>'+(c.report?' ・ <a target="_blank" rel="noopener" href="'+esc(c.report)+'">延伸資料</a>':'')+'</p>':'')
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
@@ -119,12 +119,26 @@ function renderCards(cat,limit=24){
   var sec=sectionOf(cat);
   var title=q?q.label:anyFilter(f)?"搜尋結果":sec.label+"｜"+catLabel(cat);
   var html="<h2>"+esc(title)+"</h2>";
+  const mealTabs={feast:'全部葷食',seafoodBuffet:'有海鮮',grillBuffet:'燒烤',potBuffet:'火鍋'};
+  if(Object.hasOwn(mealTabs,state.quick)){
+    html+='<div class="quick">'+Object.entries(mealTabs).map(([key,label])=>
+      '<button type="button" data-meal="'+key+'" aria-pressed="'+(key===state.quick)+'">'+label+'</button>'
+    ).join(' ')+'</div>';
+    html+='<p class="lede">依每人參考價排序，包含平台人均及過往券價。春節先問含鍋底的總價。海鮮選項含供應海鮮的綜合自助餐，品項與續取規則依門市為準。</p>';
+  }
   if(!q&&!anyFilter(f)&&CATLEDE[cat]) html+='<p class="lede">'+CATLEDE[cat]+"</p>";
   html+='<p class="count">共 '+list.length+' 張</p>';
   if(!list.length) html+='<div class="warn">沒有符合的卡片，試著放寬篩選條件。</div>';
   else html+=groupedHTML(list.slice(0,limit),q||anyFilter(f)?"":cat);
   if(list.length>limit)html+='<button id="moreCards" type="button">再看 '+Math.min(24,list.length-limit)+' 筆　·　已顯示 '+limit+' / '+list.length+'</button>';
   document.getElementById("main").innerHTML=html;
+  document.querySelectorAll('#main [data-meal]').forEach(button=>{
+    button.onclick=()=>{
+      state.quick=button.dataset.meal;
+      render();
+      document.querySelector('#main [data-meal][aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+  });
   const more=document.getElementById('moreCards')
   if(more)more.onclick=()=>{
     const first=document.getElementById("main").querySelectorAll("article.card").length;
@@ -305,7 +319,7 @@ function updateFilterStatus(){
 }
 function render(){
   document.querySelector('#quickOut').textContent=''
-  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick)))
+  document.querySelectorAll('[data-quick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.quick===state.quick || (x.dataset.quick==='feast' && ['seafoodBuffet','grillBuffet','potBuffet'].includes(state.quick)))))
   buildNav();
   updateFilterStatus();
   if(state.quick){
@@ -373,7 +387,15 @@ function calc(){
  out.textContent='建議最晚於'+(leave<0?'前一天':'當天')+' '+String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')+' 出發。'
 }
 
+function budgetBuffet(kind){
+  return {
+    label:kind?kind+'｜每人 ¥100 內參考':'百元內吃到飽｜海鮮、燒烤、火鍋',
+    pick:c=>c.budget<=100 && !!c.buffetKinds?.length && (!kind || c.buffetKinds.includes(kind)),
+    sort:(a,b)=>a.budget-b.budget
+  }
+}
 var QUICK={
+ feast:budgetBuffet(),seafoodBuffet:budgetBuffet('海鮮'),grillBuffet:budgetBuffet('燒烤'),potBuffet:budgetBuffet('火鍋'),
  buffet:{label:"吃到飽｜依每人參考價排序",pick:c=>!!c.review && !!c.budget,sort:(a,b)=>a.budget-b.budget},
  afternoon:{label:"只剩一下午",pick:function(c){return c.d!=="full";}},
  snack:{label:"便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市");}},
@@ -389,7 +411,7 @@ var QUICK={
 };
 document.querySelectorAll("[data-quick]").forEach(function(b){
   b.addEventListener("click",function(){
-    state.quick=state.quick===b.dataset.quick?null:b.dataset.quick;
+    state.quick=b.getAttribute('aria-pressed')==='true'?null:b.dataset.quick;
     render();
     scrollToMain();
   });
