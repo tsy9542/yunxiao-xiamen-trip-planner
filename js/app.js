@@ -21,6 +21,7 @@ function cardHTML(c){
   +(c.addr?'<p class="addr">地址：'+esc(c.addr)+'</p>':"")
   +'<div class="reminder"><span>'+esc(reminder)+'</span>'+(c.closed?esc(c.closed):'')+'</div>'
   +(c.tip&&c.tip!=='出發前確認營業時間與位置。'?'<p class="tip">'+esc(c.tip)+'</p>':'')
+  +(c.review?'<p><a target="_blank" rel="noopener" href="'+esc(c.review)+'">查看評價</a>'+(c.report?' ・ <a target="_blank" rel="noopener" href="'+esc(c.report)+'">價格出處</a>':'')+'</p>':'')
   +'<div class="gaode"><a href="'+gaode(c)+'" target="_blank" rel="noopener">高德地圖</a>'
   +'<a class="gmaps" href="'+gmapsCard(c)+'" target="_blank" rel="noopener">Google Maps</a>'
   +'<button type="button" class="copybtn" data-copy="'+esc(c.q)+'">複製店名</button></div></article>';
@@ -373,6 +374,7 @@ function calc(){
 }
 
 var QUICK={
+ buffet:{label:"吃到飽｜依每人參考價排序",pick:c=>!!c.review && !!c.budget,sort:(a,b)=>a.budget-b.budget},
  afternoon:{label:"只剩一下午",pick:function(c){return c.d!=="full";}},
  snack:{label:"便宜小吃",pick:function(c){return c.p===1&&(c.t==="小吃"||c.t==="小吃街區"||c.t==="夜市");}},
  drink:{label:"飲料／瑞幸",pick:function(c){return isDrink(c);},
