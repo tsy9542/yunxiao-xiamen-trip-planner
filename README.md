@@ -1,5 +1,7 @@
 # 金廈小三通旅遊企劃
 
+[支持這個專案](https://sponsor.madebyseren.com/support?project=yunxiao-xiamen-trip-planner)
+
 自由搭配廈門、漳州、泉州的景點、市場與在地小吃，查找小三通轉乘與住宿選區。
 
 [開啟旅行工具](https://tsy9542.github.io/yunxiao-xiamen-trip-planner/)
